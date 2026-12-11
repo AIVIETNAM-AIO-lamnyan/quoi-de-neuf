@@ -1,0 +1,134 @@
+{
+  "experiment_name": "baseline_tfidf_svd_kmeans",
+  "timestamp": "2026-12-12T00:25:45+0700",
+  "elapsed_sec": 8.731,
+  "dataset": {
+    "input_csv": "src/data/preprocessed.csv",
+    "text_column_used": "clean_text",
+    "n_posts": 2161,
+    "posted_at_min": "2026-05-25T17:22:06.000000+00:00",
+    "posted_at_max": "2026-12-10T14:23:57.000000+00:00"
+  },
+  "features": {
+    "tfidf_vocab_size": 3112,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "svd_components": 50,
+    "svd_explained_variance_ratio": 0.1446,
+    "l2_normalized": true,
+    "pca_2d_explained_variance_ratio": [
+      0.0347,
+      0.0316
+    ]
+  },
+  "best_model": {
+    "k": 10,
+    "algorithm": "KMeans",
+    "init": "k-means++",
+    "silhouette_cosine": 0.0903,
+    "davies_bouldin": 3.7653,
+    "calinski_harabasz": 42.31,
+    "inertia": 1670.1843,
+    "intra_cluster_cosine": 0.5166,
+    "topic_diversity": 0.95,
+    "topic_coherence_npmi": 0.1677,
+    "composite_score": 0.7291,
+    "min_cluster_size": 97,
+    "max_cluster_size": 592,
+    "balance_ratio": 0.1639
+  },
+  "config": {
+    "project": {
+      "experiment_name": "baseline_tfidf_svd_kmeans",
+      "random_state": 42
+    },
+    "paths": {
+      "input_csv": "src/data/preprocessed.csv",
+      "stopwords_file": "src/pipeline/stopwords_vi.txt",
+      "results_dir": "results/baseline",
+      "saved_model_dir": "saved_model/baseline"
+    },
+    "data": {
+      "text_column": "clean_text",
+      "fallback_text_column": "text",
+      "min_words": 5
+    },
+    "features": {
+      "tfidf": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_df": 0.85,
+        "max_features": 5000,
+        "sublinear_tf": true,
+        "lowercase": true
+      },
+      "svd": {
+        "n_components": 50,
+        "n_iter": 10,
+        "l2_normalize": true
+      }
+    },
+    "hyperparams": {
+      "kmeans": {
+        "algorithm": "KMeans",
+        "init": "k-means++",
+        "n_init": 20,
+        "max_iter": 300,
+        "k_range": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    "topic_extraction": {
+      "method": "c-TF-IDF",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 1,
+      "max_df": 0.85,
+      "min_corpus_df": 3,
+      "max_features": 5000,
+      "top_k_words": 10,
+      "coherence_metric": "npmi"
+    },
+    "evaluation": {
+      "silhouette_metric": "cosine",
+      "target_min_topic_diversity": 0.5,
+      "validation_sample_ratio": 0.1,
+      "validation_sample_min_per_cluster": 3,
+      "representative_posts_per_cluster": 3
+    },
+    "projection": {
+      "compute_pca_2d": true,
+      "compute_tsne_2d": true,
+      "tsne_perplexity": 30
+    }
+  },
+  "artifacts": {
+    "metrics_by_k_json": "results/baseline/baseline_metrics_by_k.json",
+    "topics_best_json": "results/baseline/baseline_topics_best.json",
+    "topics_all_k_json": "results/baseline/baseline_topics_all_k.json",
+    "clustered_posts_json": "results/baseline/baseline_clustered_posts.json",
+    "weekly_trends_json": "results/baseline/baseline_weekly_trends.json",
+    "validation_sample_10pct_json": "results/baseline/baseline_validation_sample_10pct.json",
+    "saved_model_dir": "saved_model/baseline"
+  }
+}

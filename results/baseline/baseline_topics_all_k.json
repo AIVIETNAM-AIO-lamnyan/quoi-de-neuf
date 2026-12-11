@@ -1,0 +1,2056 @@
+{
+  "3": {
+    "k": 3,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 1195,
+        "coherence_npmi": 0.0702,
+        "keywords": [
+          "yêu",
+          "nhà",
+          "mẹ",
+          "đẹp",
+          "ảnh",
+          "nam",
+          "sau",
+          "chúc",
+          "hà",
+          "vui"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 344,
+        "coherence_npmi": 0.1978,
+        "keywords": [
+          "mua",
+          "nghìn",
+          "ngon",
+          "giá",
+          "sữa",
+          "trà",
+          "bán",
+          "bánh",
+          "nhà",
+          "quán"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 622,
+        "coherence_npmi": 0.1102,
+        "keywords": [
+          "học",
+          "việc",
+          "công",
+          "tiếng",
+          "trình",
+          "sinh",
+          "qua",
+          "cách",
+          "bài",
+          "trung"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "k": 4,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 182,
+        "coherence_npmi": 0.2127,
+        "keywords": [
+          "học",
+          "sinh",
+          "lớp",
+          "trường",
+          "học sinh",
+          "đại",
+          "đại học",
+          "thi",
+          "thêm",
+          "tiếng"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 335,
+        "coherence_npmi": 0.2035,
+        "keywords": [
+          "mua",
+          "nghìn",
+          "ngon",
+          "giá",
+          "sữa",
+          "trà",
+          "bánh",
+          "nhà",
+          "bán",
+          "thơm"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 1030,
+        "coherence_npmi": 0.0921,
+        "keywords": [
+          "yêu",
+          "đẹp",
+          "nhà",
+          "mẹ",
+          "nam",
+          "ảnh",
+          "chúc",
+          "văn",
+          "bình",
+          "việt"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 614,
+        "coherence_npmi": 0.14,
+        "keywords": [
+          "công",
+          "việc",
+          "tiền",
+          "nhận",
+          "trình",
+          "qua",
+          "hành",
+          "quan",
+          "động",
+          "hiểu"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "k": 5,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 191,
+        "coherence_npmi": 0.2945,
+        "keywords": [
+          "học",
+          "sinh",
+          "lớp",
+          "học sinh",
+          "trường",
+          "đại học",
+          "thi",
+          "thêm",
+          "viên",
+          "giáo"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 384,
+        "coherence_npmi": 0.096,
+        "keywords": [
+          "mua",
+          "nghìn",
+          "nhà",
+          "ngon",
+          "giá",
+          "máy",
+          "bánh",
+          "trà",
+          "sữa",
+          "nước"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 848,
+        "coherence_npmi": 0.1091,
+        "keywords": [
+          "yêu",
+          "mẹ",
+          "đẹp",
+          "ảnh",
+          "chúc",
+          "bình",
+          "vui",
+          "hà",
+          "sau",
+          "thật"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 626,
+        "coherence_npmi": 0.0373,
+        "keywords": [
+          "nhận",
+          "xin",
+          "trước",
+          "công",
+          "việc",
+          "tiền",
+          "da",
+          "đọc",
+          "hàng",
+          "trình"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 112,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "nam",
+          "việt",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "mừng",
+          "hóa việt",
+          "quốc"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "k": 6,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 106,
+        "coherence_npmi": 0.3485,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "mừng",
+          "hóa việt",
+          "hội"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 1001,
+        "coherence_npmi": 0.092,
+        "keywords": [
+          "mẹ",
+          "ảnh",
+          "đẹp",
+          "thành",
+          "công",
+          "nội",
+          "gia",
+          "sau",
+          "bình",
+          "trước"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 384,
+        "coherence_npmi": 0.1444,
+        "keywords": [
+          "mua",
+          "nghìn",
+          "nhận",
+          "tiền",
+          "giá",
+          "máy",
+          "hàng",
+          "điện",
+          "qua",
+          "bán"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 345,
+        "coherence_npmi": 0.0148,
+        "keywords": [
+          "nhà",
+          "ngon",
+          "da",
+          "nước",
+          "trà",
+          "thơm",
+          "sữa",
+          "quán",
+          "bánh",
+          "cà"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 141,
+        "coherence_npmi": -0.0835,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "tình",
+          "ảnh",
+          "cầu",
+          "thật",
+          "yêu cũ",
+          "xinh",
+          "yêu cầu"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 184,
+        "coherence_npmi": 0.2945,
+        "keywords": [
+          "học",
+          "sinh",
+          "trường",
+          "học sinh",
+          "đại học",
+          "lớp",
+          "thi",
+          "viên",
+          "giáo",
+          "thêm"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "k": 7,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 103,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 458,
+        "coherence_npmi": 0.1391,
+        "keywords": [
+          "công",
+          "việc",
+          "nhận",
+          "qua",
+          "động",
+          "quan",
+          "tiền",
+          "trình",
+          "điện",
+          "cách"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 169,
+        "coherence_npmi": 0.263,
+        "keywords": [
+          "học",
+          "sinh",
+          "trường",
+          "lớp",
+          "đại học",
+          "học sinh",
+          "thi",
+          "giáo",
+          "trung",
+          "thêm"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 135,
+        "coherence_npmi": 0.0516,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "tình",
+          "thật",
+          "yêu cũ",
+          "sau",
+          "tay",
+          "thêm",
+          "nhỏ"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 831,
+        "coherence_npmi": 0.0666,
+        "keywords": [
+          "mẹ",
+          "đẹp",
+          "chúc",
+          "xin",
+          "vui",
+          "nhà",
+          "trước",
+          "thành",
+          "bố",
+          "bình"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 316,
+        "coherence_npmi": 0.1235,
+        "keywords": [
+          "mua",
+          "nhà",
+          "nghìn",
+          "ngon",
+          "giá",
+          "sữa",
+          "trà",
+          "máy",
+          "quán",
+          "bán"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 149,
+        "coherence_npmi": 0.136,
+        "keywords": [
+          "ảnh",
+          "hà",
+          "chụp",
+          "nội",
+          "hà nội",
+          "chụp ảnh",
+          "đẹp",
+          "tấm",
+          "máy",
+          "hình"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "k": 8,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 261,
+        "coherence_npmi": 0.2361,
+        "keywords": [
+          "mua",
+          "nghìn",
+          "giá",
+          "ngon",
+          "trà",
+          "bán",
+          "sữa",
+          "bánh",
+          "quán",
+          "rẻ"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 168,
+        "coherence_npmi": 0.2216,
+        "keywords": [
+          "học",
+          "sinh",
+          "học sinh",
+          "trường",
+          "đại học",
+          "thi",
+          "lớp",
+          "viên",
+          "trung",
+          "tiếng"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 751,
+        "coherence_npmi": 0.0142,
+        "keywords": [
+          "công",
+          "nhận",
+          "xin",
+          "việc",
+          "tiền",
+          "da",
+          "đọc",
+          "gia",
+          "hiểu",
+          "cách"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 130,
+        "coherence_npmi": -0.077,
+        "keywords": [
+          "nhà",
+          "chạy",
+          "xe",
+          "máy",
+          "đường",
+          "bé",
+          "gọi",
+          "chỗ",
+          "thờ",
+          "nhà thờ"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 105,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 515,
+        "coherence_npmi": 0.1556,
+        "keywords": [
+          "ảnh",
+          "đẹp",
+          "hà",
+          "nội",
+          "bình",
+          "hoa",
+          "chụp",
+          "hà nội",
+          "qua",
+          "thành"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 101,
+        "coherence_npmi": 0.1899,
+        "keywords": [
+          "mẹ",
+          "bố",
+          "bố mẹ",
+          "trai",
+          "nhà",
+          "chúc",
+          "chồng",
+          "mừng",
+          "gia đình",
+          "gái"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 130,
+        "coherence_npmi": 0.0113,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "tình",
+          "thật",
+          "yêu cũ",
+          "sau",
+          "thêm",
+          "gia",
+          "cầu"
+        ]
+      }
+    ]
+  },
+  "9": {
+    "k": 9,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 167,
+        "coherence_npmi": 0.2163,
+        "keywords": [
+          "học",
+          "sinh",
+          "lớp",
+          "trường",
+          "đại học",
+          "học sinh",
+          "thi",
+          "thêm",
+          "tiếng",
+          "viên"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 143,
+        "coherence_npmi": -0.051,
+        "keywords": [
+          "nhà",
+          "xe",
+          "chạy",
+          "máy",
+          "gọi",
+          "đường",
+          "bé",
+          "thờ",
+          "tưởng",
+          "nhà thờ"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 261,
+        "coherence_npmi": 0.185,
+        "keywords": [
+          "yêu",
+          "mẹ",
+          "chúc",
+          "thương",
+          "bố",
+          "vui",
+          "thật",
+          "sinh",
+          "nhật",
+          "gia đình"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 659,
+        "coherence_npmi": 0.0696,
+        "keywords": [
+          "nội",
+          "xe",
+          "hà",
+          "thành",
+          "hoa",
+          "đọc",
+          "hà nội",
+          "tiếng",
+          "bình",
+          "cười"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 146,
+        "coherence_npmi": 0.1458,
+        "keywords": [
+          "ảnh",
+          "đẹp",
+          "chụp",
+          "chụp ảnh",
+          "hình",
+          "tấm",
+          "trai",
+          "máy",
+          "hà",
+          "xinh"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 100,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 327,
+        "coherence_npmi": 0.1565,
+        "keywords": [
+          "công",
+          "nhận",
+          "việc",
+          "tiền",
+          "hàng",
+          "quan",
+          "qua",
+          "tin",
+          "đăng",
+          "số"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 90,
+        "coherence_npmi": 0.0768,
+        "keywords": [
+          "nghìn",
+          "giá",
+          "bánh",
+          "bán",
+          "rẻ",
+          "khách",
+          "ngon",
+          "mua",
+          "kính",
+          "tiền"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 268,
+        "coherence_npmi": 0.1063,
+        "keywords": [
+          "mua",
+          "da",
+          "ngon",
+          "sữa",
+          "trà",
+          "thơm",
+          "thử",
+          "tóc",
+          "giá",
+          "hợp"
+        ]
+      }
+    ]
+  },
+  "10": {
+    "k": 10,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 276,
+        "coherence_npmi": 0.1607,
+        "keywords": [
+          "đọc",
+          "cách",
+          "tiền",
+          "đề",
+          "câu",
+          "chuyện",
+          "đúng",
+          "hiểu",
+          "bài",
+          "dụng"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 123,
+        "coherence_npmi": 0.0005,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "tình",
+          "yêu cũ",
+          "thật",
+          "tay",
+          "đời",
+          "sau",
+          "đáng yêu"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 97,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 276,
+        "coherence_npmi": 0.1506,
+        "keywords": [
+          "công",
+          "thành",
+          "việc",
+          "trình",
+          "hành",
+          "gia",
+          "cơ",
+          "đồng",
+          "sau",
+          "viên"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 162,
+        "coherence_npmi": 0.278,
+        "keywords": [
+          "học",
+          "sinh",
+          "lớp",
+          "trường",
+          "học sinh",
+          "đại học",
+          "thi",
+          "thêm",
+          "dạy",
+          "viên"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 592,
+        "coherence_npmi": 0.0148,
+        "keywords": [
+          "mẹ",
+          "hà",
+          "nội",
+          "chúc",
+          "tay",
+          "hà nội",
+          "vui",
+          "bố",
+          "nhận",
+          "xe"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 149,
+        "coherence_npmi": 0.1075,
+        "keywords": [
+          "nhà",
+          "máy",
+          "đường",
+          "xe",
+          "chạy",
+          "tưởng",
+          "bé",
+          "gọi",
+          "to",
+          "đồ"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 242,
+        "coherence_npmi": 0.2431,
+        "keywords": [
+          "mua",
+          "nghìn",
+          "giá",
+          "ngon",
+          "trà",
+          "sữa",
+          "bán",
+          "rẻ",
+          "bánh",
+          "thơm"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 105,
+        "coherence_npmi": 0.1549,
+        "keywords": [
+          "da",
+          "xin",
+          "dầu",
+          "mụn",
+          "nền",
+          "kem",
+          "da dầu",
+          "mặt",
+          "hợp",
+          "tóc"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "size": 139,
+        "coherence_npmi": 0.2062,
+        "keywords": [
+          "ảnh",
+          "đẹp",
+          "chụp",
+          "chụp ảnh",
+          "hình",
+          "trai",
+          "tấm",
+          "máy",
+          "tấm ảnh",
+          "đẹp trai"
+        ]
+      }
+    ]
+  },
+  "11": {
+    "k": 11,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 414,
+        "coherence_npmi": 0.1086,
+        "keywords": [
+          "trình",
+          "bài",
+          "hành",
+          "động",
+          "qua",
+          "thành",
+          "quan",
+          "cơ",
+          "hiểu",
+          "đọc"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 322,
+        "coherence_npmi": 0.0661,
+        "keywords": [
+          "mẹ",
+          "ảnh",
+          "công",
+          "chúc",
+          "bố",
+          "chụp",
+          "hà",
+          "vui",
+          "sau",
+          "nội"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 80,
+        "coherence_npmi": 0.02,
+        "keywords": [
+          "nghìn",
+          "giá",
+          "bánh",
+          "bán",
+          "khách",
+          "dừa",
+          "đơn",
+          "ship",
+          "ngon",
+          "dạy"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 128,
+        "coherence_npmi": -0.0062,
+        "keywords": [
+          "nhà",
+          "chạy",
+          "xe",
+          "đường",
+          "gọi",
+          "máy",
+          "bé",
+          "chỗ",
+          "thờ",
+          "tưởng"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 195,
+        "coherence_npmi": 0.145,
+        "keywords": [
+          "ngon",
+          "nước",
+          "sữa",
+          "cà",
+          "trà",
+          "thơm",
+          "quán",
+          "cà phê",
+          "thử",
+          "nhỏ"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 120,
+        "coherence_npmi": 0.0881,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "tình",
+          "yêu cũ",
+          "sau",
+          "tay",
+          "thật",
+          "mãi",
+          "phúc"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 102,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 54,
+        "coherence_npmi": 0.3798,
+        "keywords": [
+          "da",
+          "dầu",
+          "mụn",
+          "kem",
+          "da dầu",
+          "nền",
+          "mặt",
+          "tẩy",
+          "phẩm",
+          "sản phẩm"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 128,
+        "coherence_npmi": 0.0511,
+        "keywords": [
+          "mua",
+          "máy",
+          "giá",
+          "pro",
+          "claude",
+          "bán",
+          "triệu",
+          "vợ",
+          "hàng",
+          "qua"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "size": 450,
+        "coherence_npmi": -0.1745,
+        "keywords": [
+          "đẹp",
+          "hoa",
+          "xin",
+          "bình",
+          "nhận",
+          "cười",
+          "mùa",
+          "nhớ",
+          "tặng",
+          "make"
+        ]
+      },
+      {
+        "cluster_id": 10,
+        "size": 168,
+        "coherence_npmi": 0.2163,
+        "keywords": [
+          "học",
+          "sinh",
+          "học sinh",
+          "lớp",
+          "trường",
+          "đại học",
+          "thi",
+          "thêm",
+          "viên",
+          "tiếng"
+        ]
+      }
+    ]
+  },
+  "12": {
+    "k": 12,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 187,
+        "coherence_npmi": 0.1007,
+        "keywords": [
+          "ngon",
+          "nước",
+          "sữa",
+          "trà",
+          "thơm",
+          "cà",
+          "quán",
+          "thử",
+          "cà phê",
+          "quả"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 468,
+        "coherence_npmi": 0.0657,
+        "keywords": [
+          "mẹ",
+          "công",
+          "nội",
+          "hà",
+          "chúc",
+          "sinh",
+          "cười",
+          "bố",
+          "hà nội",
+          "thành"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 362,
+        "coherence_npmi": 0.1333,
+        "keywords": [
+          "đọc",
+          "nhận",
+          "qua",
+          "động",
+          "bài",
+          "việc",
+          "quan",
+          "hiểu",
+          "kinh",
+          "nghiệm"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 175,
+        "coherence_npmi": 0.0906,
+        "keywords": [
+          "nghìn",
+          "mua",
+          "giá",
+          "rẻ",
+          "bán",
+          "pro",
+          "triệu",
+          "vé",
+          "máy",
+          "hồng"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 161,
+        "coherence_npmi": 0.2945,
+        "keywords": [
+          "học",
+          "sinh",
+          "học sinh",
+          "trường",
+          "lớp",
+          "đại học",
+          "thi",
+          "thêm",
+          "viên",
+          "giáo"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 123,
+        "coherence_npmi": -0.1106,
+        "keywords": [
+          "nhà",
+          "chạy",
+          "xe",
+          "đường",
+          "gọi",
+          "máy",
+          "bé",
+          "chỗ",
+          "thờ",
+          "mèo"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 241,
+        "coherence_npmi": -0.1247,
+        "keywords": [
+          "đẹp",
+          "hoa",
+          "nhớ",
+          "điện thoại",
+          "chơi",
+          "mèo",
+          "vui",
+          "thầy",
+          "bình",
+          "vẻ"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 81,
+        "coherence_npmi": 0.1557,
+        "keywords": [
+          "ảnh",
+          "chụp",
+          "chụp ảnh",
+          "tấm",
+          "tấm ảnh",
+          "máy",
+          "đẹp",
+          "hình",
+          "nhận",
+          "cam"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 55,
+        "coherence_npmi": 0.3798,
+        "keywords": [
+          "da",
+          "dầu",
+          "mụn",
+          "kem",
+          "da dầu",
+          "nền",
+          "mặt",
+          "tẩy",
+          "phẩm",
+          "sản phẩm"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "size": 114,
+        "coherence_npmi": 0.0881,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "tình",
+          "yêu cũ",
+          "tay",
+          "sau",
+          "mãi",
+          "thật",
+          "phúc"
+        ]
+      },
+      {
+        "cluster_id": 10,
+        "size": 97,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "size": 97,
+        "coherence_npmi": 0.1115,
+        "keywords": [
+          "tiền",
+          "kiếm",
+          "khoản",
+          "trả",
+          "đủ",
+          "hàng",
+          "tài",
+          "số",
+          "thật",
+          "tài khoản"
+        ]
+      }
+    ]
+  },
+  "13": {
+    "k": 13,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 156,
+        "coherence_npmi": 0.2216,
+        "keywords": [
+          "học",
+          "sinh",
+          "học sinh",
+          "đại học",
+          "trường",
+          "thi",
+          "lớp",
+          "viên",
+          "tiếng",
+          "trung"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 226,
+        "coherence_npmi": 0.0804,
+        "keywords": [
+          "nhận",
+          "tiền",
+          "hàng",
+          "tin",
+          "việc",
+          "đăng",
+          "quan",
+          "số",
+          "dụng",
+          "vé"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 84,
+        "coherence_npmi": 0.0827,
+        "keywords": [
+          "nghìn",
+          "giá",
+          "bánh",
+          "bán",
+          "khách",
+          "kính",
+          "dừa",
+          "mua",
+          "rẻ",
+          "ngon"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 140,
+        "coherence_npmi": -0.0279,
+        "keywords": [
+          "nhà",
+          "mèo",
+          "xe",
+          "chạy",
+          "máy",
+          "đường",
+          "bé",
+          "gọi",
+          "to",
+          "chỗ"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 121,
+        "coherence_npmi": 0.1779,
+        "keywords": [
+          "ảnh",
+          "chụp",
+          "đẹp",
+          "chụp ảnh",
+          "hình",
+          "tấm",
+          "trai",
+          "tấm ảnh",
+          "máy",
+          "bình"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 455,
+        "coherence_npmi": 0.1195,
+        "keywords": [
+          "công",
+          "thành",
+          "gia",
+          "sinh",
+          "chúc",
+          "vui",
+          "viên",
+          "hoa",
+          "tại",
+          "đình"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 84,
+        "coherence_npmi": 0.104,
+        "keywords": [
+          "mẹ",
+          "bố",
+          "bố mẹ",
+          "trai",
+          "chồng",
+          "chúc",
+          "học",
+          "mừng",
+          "phòng",
+          "nhà"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 68,
+        "coherence_npmi": -0.1878,
+        "keywords": [
+          "hà",
+          "nội",
+          "hà nội",
+          "huy",
+          "an huy",
+          "đẹp",
+          "đông",
+          "hà an",
+          "hà giang",
+          "cuối"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 100,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hóa",
+          "văn hoá",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "size": 116,
+        "coherence_npmi": 0.0756,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "yêu cũ",
+          "tình",
+          "thật",
+          "tay",
+          "thêm",
+          "sau",
+          "phúc"
+        ]
+      },
+      {
+        "cluster_id": 10,
+        "size": 271,
+        "coherence_npmi": 0.0137,
+        "keywords": [
+          "đọc",
+          "ngủ",
+          "câu",
+          "đề",
+          "cười",
+          "bài",
+          "nhớ",
+          "chuyện",
+          "trường",
+          "đúng"
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "size": 169,
+        "coherence_npmi": -0.0242,
+        "keywords": [
+          "da",
+          "xin",
+          "make",
+          "tóc",
+          "mụn",
+          "dầu",
+          "đồ",
+          "nền",
+          "yếu",
+          "makeup"
+        ]
+      },
+      {
+        "cluster_id": 12,
+        "size": 171,
+        "coherence_npmi": 0.217,
+        "keywords": [
+          "mua",
+          "ngon",
+          "trà",
+          "sữa",
+          "cà",
+          "thơm",
+          "phê",
+          "hạt",
+          "giá",
+          "cà phê"
+        ]
+      }
+    ]
+  },
+  "14": {
+    "k": 14,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 368,
+        "coherence_npmi": 0.0826,
+        "keywords": [
+          "đọc",
+          "sau",
+          "cười",
+          "tay",
+          "ngủ",
+          "nhớ",
+          "thành",
+          "trước",
+          "bài",
+          "tiếng"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 226,
+        "coherence_npmi": 0.2892,
+        "keywords": [
+          "mẹ",
+          "chúc",
+          "sinh",
+          "bố",
+          "vui",
+          "nhật",
+          "mừng",
+          "sinh nhật",
+          "sống",
+          "chúc mừng"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 108,
+        "coherence_npmi": 0.0763,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "tình",
+          "yêu cũ",
+          "thật",
+          "sau",
+          "phúc",
+          "tay",
+          "nhỏ"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 63,
+        "coherence_npmi": -0.2229,
+        "keywords": [
+          "hà",
+          "nội",
+          "hà nội",
+          "huy",
+          "đông",
+          "an huy",
+          "hà giang",
+          "cuối",
+          "địa điểm",
+          "sách"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 350,
+        "coherence_npmi": 0.1341,
+        "keywords": [
+          "công",
+          "tiền",
+          "nhận",
+          "việc",
+          "động",
+          "điện",
+          "qua",
+          "quan",
+          "dụng",
+          "trình"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 124,
+        "coherence_npmi": 0.0934,
+        "keywords": [
+          "nhà",
+          "xe",
+          "máy",
+          "chạy",
+          "gọi",
+          "tưởng",
+          "đường",
+          "chỗ",
+          "đồ",
+          "nước"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 81,
+        "coherence_npmi": 0.1462,
+        "keywords": [
+          "ảnh",
+          "chụp",
+          "chụp ảnh",
+          "tấm",
+          "tấm ảnh",
+          "máy",
+          "hình",
+          "đẹp",
+          "nhận",
+          "ngại"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 100,
+        "coherence_npmi": 0.274,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hoá",
+          "văn hóa",
+          "hoá việt",
+          "hóa việt",
+          "quốc",
+          "nước"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 179,
+        "coherence_npmi": 0.1192,
+        "keywords": [
+          "nghìn",
+          "mua",
+          "giá",
+          "bán",
+          "rẻ",
+          "bánh",
+          "ngon",
+          "hồng",
+          "triệu",
+          "size"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "size": 158,
+        "coherence_npmi": 0.2945,
+        "keywords": [
+          "học",
+          "sinh",
+          "học sinh",
+          "trường",
+          "lớp",
+          "đại học",
+          "thi",
+          "thêm",
+          "giáo",
+          "viên"
+        ]
+      },
+      {
+        "cluster_id": 10,
+        "size": 64,
+        "coherence_npmi": -0.2608,
+        "keywords": [
+          "xin",
+          "lời",
+          "đừng",
+          "nghiệm",
+          "xin info",
+          "trồng",
+          "đồ",
+          "chê",
+          "kinh nghiệm",
+          "cao"
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "size": 239,
+        "coherence_npmi": 0.0694,
+        "keywords": [
+          "hoa",
+          "đẹp",
+          "mùa",
+          "cà",
+          "trà",
+          "nước",
+          "sữa",
+          "đất",
+          "cây",
+          "cà phê"
+        ]
+      },
+      {
+        "cluster_id": 12,
+        "size": 58,
+        "coherence_npmi": 0.1437,
+        "keywords": [
+          "da",
+          "dầu",
+          "mụn",
+          "kem",
+          "da dầu",
+          "nền",
+          "khô",
+          "môi",
+          "sản phẩm",
+          "tẩy"
+        ]
+      },
+      {
+        "cluster_id": 13,
+        "size": 43,
+        "coherence_npmi": -0.4748,
+        "keywords": [
+          "mèo",
+          "nuôi",
+          "chó",
+          "mèo nhà",
+          "meo",
+          "hổ",
+          "chơi",
+          "nuôi mèo",
+          "cá",
+          "hẳn"
+        ]
+      }
+    ]
+  },
+  "15": {
+    "k": 15,
+    "topics": [
+      {
+        "cluster_id": 0,
+        "size": 172,
+        "coherence_npmi": 0.0701,
+        "keywords": [
+          "mua",
+          "nhận",
+          "tặng",
+          "hàng",
+          "tay",
+          "máy",
+          "bán",
+          "giá",
+          "áo",
+          "size"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "size": 143,
+        "coherence_npmi": 0.1993,
+        "keywords": [
+          "trình",
+          "hành",
+          "tiếng",
+          "thành",
+          "hành trình",
+          "tập",
+          "đường",
+          "cơ",
+          "cố",
+          "lực"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 78,
+        "coherence_npmi": -0.0887,
+        "keywords": [
+          "mẹ",
+          "bố",
+          "bố mẹ",
+          "trai",
+          "chúc",
+          "chồng",
+          "mừng",
+          "phòng",
+          "ầm",
+          "gái"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 103,
+        "coherence_npmi": 0.0611,
+        "keywords": [
+          "da",
+          "xin",
+          "dầu",
+          "mụn",
+          "nền",
+          "kem",
+          "da dầu",
+          "mặt",
+          "môi",
+          "hợp"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 112,
+        "coherence_npmi": -0.0253,
+        "keywords": [
+          "nhà",
+          "xe",
+          "máy",
+          "đường",
+          "gọi",
+          "chỗ",
+          "chạy",
+          "thuốc",
+          "ánh",
+          "tưởng"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 126,
+        "coherence_npmi": 0.1667,
+        "keywords": [
+          "công",
+          "việc",
+          "tiền",
+          "công việc",
+          "công ty",
+          "khoản",
+          "tài",
+          "gia",
+          "sau",
+          "hiện"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 80,
+        "coherence_npmi": 0.1218,
+        "keywords": [
+          "nghìn",
+          "giá",
+          "bánh",
+          "bán",
+          "khách",
+          "ship",
+          "đơn",
+          "tiền",
+          "mua",
+          "dạy"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 70,
+        "coherence_npmi": -0.2782,
+        "keywords": [
+          "đẹp",
+          "bình",
+          "đèn",
+          "cảnh",
+          "niệm",
+          "cơ",
+          "đẹp trai",
+          "chữ",
+          "chúc",
+          "tuổi"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 368,
+        "coherence_npmi": 0.0545,
+        "keywords": [
+          "đọc",
+          "sống",
+          "đề",
+          "cách",
+          "mắc",
+          "hiểu",
+          "câu",
+          "điện",
+          "nghiệm",
+          "đúng"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "size": 107,
+        "coherence_npmi": 0.0584,
+        "keywords": [
+          "yêu",
+          "thương",
+          "yêu thương",
+          "yêu cũ",
+          "tình",
+          "thật",
+          "đời",
+          "sau",
+          "mãi",
+          "tay"
+        ]
+      },
+      {
+        "cluster_id": 10,
+        "size": 293,
+        "coherence_npmi": -0.0116,
+        "keywords": [
+          "vui",
+          "nhớ",
+          "trước",
+          "hoa",
+          "tóc",
+          "qua",
+          "sau",
+          "xe",
+          "ngủ",
+          "chơi"
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "size": 145,
+        "coherence_npmi": 0.2882,
+        "keywords": [
+          "học",
+          "sinh",
+          "học sinh",
+          "đại học",
+          "trường",
+          "thi",
+          "lớp",
+          "viên",
+          "thêm",
+          "ôn"
+        ]
+      },
+      {
+        "cluster_id": 12,
+        "size": 150,
+        "coherence_npmi": 0.2403,
+        "keywords": [
+          "ngon",
+          "trà",
+          "cà",
+          "sữa",
+          "phê",
+          "quán",
+          "thơm",
+          "cà phê",
+          "nước",
+          "vị"
+        ]
+      },
+      {
+        "cluster_id": 13,
+        "size": 119,
+        "coherence_npmi": -0.0059,
+        "keywords": [
+          "hà",
+          "ảnh",
+          "chụp",
+          "nội",
+          "hà nội",
+          "chụp ảnh",
+          "máy",
+          "tấm",
+          "huy",
+          "ngại"
+        ]
+      },
+      {
+        "cluster_id": 14,
+        "size": 95,
+        "coherence_npmi": 0.3608,
+        "keywords": [
+          "việt",
+          "nam",
+          "việt nam",
+          "văn",
+          "văn hoá",
+          "văn hóa",
+          "hoá việt",
+          "hóa việt",
+          "mừng",
+          "quốc"
+        ]
+      }
+    ]
+  }
+}

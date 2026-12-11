@@ -3,3 +3,7 @@
 *.tex
 .DS_Store
 /docs
+
+/.venv/
+__pycache__/
+.ipynb_checkpoints/

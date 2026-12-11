@@ -1,0 +1,61 @@
+# Unified project configuration for Quoi de Neuf?
+# All code-level configs ([paths], [data], [features], [hyperparams], ...) live here.
+
+[project]
+experiment_name = "baseline_tfidf_svd_kmeans"
+random_state = 42
+
+[paths]
+input_csv = "src/data/preprocessed.csv"
+stopwords_file = "src/pipeline/stopwords_vi.txt"
+results_dir = "results/baseline"
+saved_model_dir = "saved_model/baseline"
+
+[data]
+text_column = "clean_text"
+fallback_text_column = "text"
+min_words = 5
+
+[features.tfidf]
+ngram_range = [1, 2]
+min_df = 3
+max_df = 0.85
+max_features = 5000
+sublinear_tf = true
+lowercase = true
+
+[features.svd]
+n_components = 50
+n_iter = 10
+l2_normalize = true
+
+[hyperparams.kmeans]
+algorithm = "KMeans"
+init = "k-means++"
+n_init = 20
+max_iter = 300
+k_range = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+# Uncomment to force a single cluster count instead of sweeping k_range:
+# fixed_k = 10
+
+[topic_extraction]
+method = "c-TF-IDF"
+ngram_range = [1, 2]
+min_df = 1
+max_df = 0.85
+min_corpus_df = 3
+max_features = 5000
+top_k_words = 10
+coherence_metric = "npmi"
+
+[evaluation]
+silhouette_metric = "cosine"
+target_min_topic_diversity = 0.5
+validation_sample_ratio = 0.1
+validation_sample_min_per_cluster = 3
+representative_posts_per_cluster = 3
+
+[projection]
+compute_pca_2d = true
+compute_tsne_2d = true
+tsne_perplexity = 30

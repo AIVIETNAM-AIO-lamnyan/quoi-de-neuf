@@ -2,6 +2,11 @@
 
 > **Mục tiêu:** Phân cụm bài viết tiếng Việt trên mạng xã hội Threads để nhận diện các chủ đề đang được quan tâm, trích xuất từ khóa đại diện cho từng cụm (`c-TF-IDF`) và đánh giá khả năng mở rộng theo dòng thời gian với Dynamic Topic Modeling (DTM).
 
+### Cài đặt nhanh (`uv`)
+
+```bash
+uv sync --directory config
+```
 ---
 
 ## 1. Mục tiêu dự án

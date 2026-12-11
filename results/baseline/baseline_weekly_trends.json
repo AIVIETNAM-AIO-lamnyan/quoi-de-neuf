@@ -1,0 +1,602 @@
+[
+  {
+    "week_start":"2026-05-25",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":1,
+    "week_total":1,
+    "week_share":1.0
+  },
+  {
+    "week_start":"2026-09-07",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":1,
+    "week_total":1,
+    "week_share":1.0
+  },
+  {
+    "week_start":"2026-09-14",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":1,
+    "week_total":1,
+    "week_share":1.0
+  },
+  {
+    "week_start":"2026-10-19",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":1,
+    "week_total":2,
+    "week_share":0.5
+  },
+  {
+    "week_start":"2026-10-19",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":1,
+    "week_total":2,
+    "week_share":0.5
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":55,
+    "week_total":337,
+    "week_share":0.1632
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":1,
+    "topic_label":"C1: yêu, thương, yêu thương, tình, yêu cũ",
+    "post_count":11,
+    "week_total":337,
+    "week_share":0.0326
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":2,
+    "topic_label":"C2: việt, nam, việt nam, văn, văn hóa",
+    "post_count":7,
+    "week_total":337,
+    "week_share":0.0208
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":3,
+    "topic_label":"C3: công, thành, việc, trình, hành",
+    "post_count":50,
+    "week_total":337,
+    "week_share":0.1484
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":4,
+    "topic_label":"C4: học, sinh, lớp, trường, học sinh",
+    "post_count":16,
+    "week_total":337,
+    "week_share":0.0475
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":5,
+    "topic_label":"C5: mẹ, hà, nội, chúc, tay",
+    "post_count":117,
+    "week_total":337,
+    "week_share":0.3472
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":6,
+    "topic_label":"C6: nhà, máy, đường, xe, chạy",
+    "post_count":15,
+    "week_total":337,
+    "week_share":0.0445
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":45,
+    "week_total":337,
+    "week_share":0.1335
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":8,
+    "topic_label":"C8: da, xin, dầu, mụn, nền",
+    "post_count":11,
+    "week_total":337,
+    "week_share":0.0326
+  },
+  {
+    "week_start":"2026-10-26",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":10,
+    "week_total":337,
+    "week_share":0.0297
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":81,
+    "week_total":408,
+    "week_share":0.1985
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":1,
+    "topic_label":"C1: yêu, thương, yêu thương, tình, yêu cũ",
+    "post_count":15,
+    "week_total":408,
+    "week_share":0.0368
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":2,
+    "topic_label":"C2: việt, nam, việt nam, văn, văn hóa",
+    "post_count":13,
+    "week_total":408,
+    "week_share":0.0319
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":3,
+    "topic_label":"C3: công, thành, việc, trình, hành",
+    "post_count":52,
+    "week_total":408,
+    "week_share":0.1275
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":4,
+    "topic_label":"C4: học, sinh, lớp, trường, học sinh",
+    "post_count":57,
+    "week_total":408,
+    "week_share":0.1397
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":5,
+    "topic_label":"C5: mẹ, hà, nội, chúc, tay",
+    "post_count":91,
+    "week_total":408,
+    "week_share":0.223
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":6,
+    "topic_label":"C6: nhà, máy, đường, xe, chạy",
+    "post_count":23,
+    "week_total":408,
+    "week_share":0.0564
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":42,
+    "week_total":408,
+    "week_share":0.1029
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":8,
+    "topic_label":"C8: da, xin, dầu, mụn, nền",
+    "post_count":13,
+    "week_total":408,
+    "week_share":0.0319
+  },
+  {
+    "week_start":"2026-11-02",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":21,
+    "week_total":408,
+    "week_share":0.0515
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":9,
+    "week_total":78,
+    "week_share":0.1154
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":1,
+    "topic_label":"C1: yêu, thương, yêu thương, tình, yêu cũ",
+    "post_count":4,
+    "week_total":78,
+    "week_share":0.0513
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":2,
+    "topic_label":"C2: việt, nam, việt nam, văn, văn hóa",
+    "post_count":5,
+    "week_total":78,
+    "week_share":0.0641
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":3,
+    "topic_label":"C3: công, thành, việc, trình, hành",
+    "post_count":6,
+    "week_total":78,
+    "week_share":0.0769
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":4,
+    "topic_label":"C4: học, sinh, lớp, trường, học sinh",
+    "post_count":13,
+    "week_total":78,
+    "week_share":0.1667
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":5,
+    "topic_label":"C5: mẹ, hà, nội, chúc, tay",
+    "post_count":20,
+    "week_total":78,
+    "week_share":0.2564
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":6,
+    "topic_label":"C6: nhà, máy, đường, xe, chạy",
+    "post_count":4,
+    "week_total":78,
+    "week_share":0.0513
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":5,
+    "week_total":78,
+    "week_share":0.0641
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":8,
+    "topic_label":"C8: da, xin, dầu, mụn, nền",
+    "post_count":3,
+    "week_total":78,
+    "week_share":0.0385
+  },
+  {
+    "week_start":"2026-11-09",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":9,
+    "week_total":78,
+    "week_share":0.1154
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":26,
+    "week_total":182,
+    "week_share":0.1429
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":1,
+    "topic_label":"C1: yêu, thương, yêu thương, tình, yêu cũ",
+    "post_count":14,
+    "week_total":182,
+    "week_share":0.0769
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":2,
+    "topic_label":"C2: việt, nam, việt nam, văn, văn hóa",
+    "post_count":10,
+    "week_total":182,
+    "week_share":0.0549
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":3,
+    "topic_label":"C3: công, thành, việc, trình, hành",
+    "post_count":20,
+    "week_total":182,
+    "week_share":0.1099
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":4,
+    "topic_label":"C4: học, sinh, lớp, trường, học sinh",
+    "post_count":19,
+    "week_total":182,
+    "week_share":0.1044
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":5,
+    "topic_label":"C5: mẹ, hà, nội, chúc, tay",
+    "post_count":47,
+    "week_total":182,
+    "week_share":0.2582
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":6,
+    "topic_label":"C6: nhà, máy, đường, xe, chạy",
+    "post_count":13,
+    "week_total":182,
+    "week_share":0.0714
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":15,
+    "week_total":182,
+    "week_share":0.0824
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":8,
+    "topic_label":"C8: da, xin, dầu, mụn, nền",
+    "post_count":4,
+    "week_total":182,
+    "week_share":0.022
+  },
+  {
+    "week_start":"2026-11-16",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":14,
+    "week_total":182,
+    "week_share":0.0769
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":42,
+    "week_total":478,
+    "week_share":0.0879
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":1,
+    "topic_label":"C1: yêu, thương, yêu thương, tình, yêu cũ",
+    "post_count":27,
+    "week_total":478,
+    "week_share":0.0565
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":2,
+    "topic_label":"C2: việt, nam, việt nam, văn, văn hóa",
+    "post_count":50,
+    "week_total":478,
+    "week_share":0.1046
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":3,
+    "topic_label":"C3: công, thành, việc, trình, hành",
+    "post_count":67,
+    "week_total":478,
+    "week_share":0.1402
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":4,
+    "topic_label":"C4: học, sinh, lớp, trường, học sinh",
+    "post_count":31,
+    "week_total":478,
+    "week_share":0.0649
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":5,
+    "topic_label":"C5: mẹ, hà, nội, chúc, tay",
+    "post_count":142,
+    "week_total":478,
+    "week_share":0.2971
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":6,
+    "topic_label":"C6: nhà, máy, đường, xe, chạy",
+    "post_count":39,
+    "week_total":478,
+    "week_share":0.0816
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":30,
+    "week_total":478,
+    "week_share":0.0628
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":8,
+    "topic_label":"C8: da, xin, dầu, mụn, nền",
+    "post_count":12,
+    "week_total":478,
+    "week_share":0.0251
+  },
+  {
+    "week_start":"2026-11-23",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":38,
+    "week_total":478,
+    "week_share":0.0795
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":51,
+    "week_total":443,
+    "week_share":0.1151
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":1,
+    "topic_label":"C1: yêu, thương, yêu thương, tình, yêu cũ",
+    "post_count":35,
+    "week_total":443,
+    "week_share":0.079
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":2,
+    "topic_label":"C2: việt, nam, việt nam, văn, văn hóa",
+    "post_count":8,
+    "week_total":443,
+    "week_share":0.0181
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":3,
+    "topic_label":"C3: công, thành, việc, trình, hành",
+    "post_count":68,
+    "week_total":443,
+    "week_share":0.1535
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":4,
+    "topic_label":"C4: học, sinh, lớp, trường, học sinh",
+    "post_count":22,
+    "week_total":443,
+    "week_share":0.0497
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":5,
+    "topic_label":"C5: mẹ, hà, nội, chúc, tay",
+    "post_count":108,
+    "week_total":443,
+    "week_share":0.2438
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":6,
+    "topic_label":"C6: nhà, máy, đường, xe, chạy",
+    "post_count":46,
+    "week_total":443,
+    "week_share":0.1038
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":63,
+    "week_total":443,
+    "week_share":0.1422
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":8,
+    "topic_label":"C8: da, xin, dầu, mụn, nền",
+    "post_count":9,
+    "week_total":443,
+    "week_share":0.0203
+  },
+  {
+    "week_start":"2026-11-30",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":33,
+    "week_total":443,
+    "week_share":0.0745
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":0,
+    "topic_label":"C0: đọc, cách, tiền, đề, câu",
+    "post_count":10,
+    "week_total":230,
+    "week_share":0.0435
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":1,
+    "topic_label":"C1: yêu, thương, yêu thương, tình, yêu cũ",
+    "post_count":17,
+    "week_total":230,
+    "week_share":0.0739
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":2,
+    "topic_label":"C2: việt, nam, việt nam, văn, văn hóa",
+    "post_count":4,
+    "week_total":230,
+    "week_share":0.0174
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":3,
+    "topic_label":"C3: công, thành, việc, trình, hành",
+    "post_count":13,
+    "week_total":230,
+    "week_share":0.0565
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":4,
+    "topic_label":"C4: học, sinh, lớp, trường, học sinh",
+    "post_count":4,
+    "week_total":230,
+    "week_share":0.0174
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":5,
+    "topic_label":"C5: mẹ, hà, nội, chúc, tay",
+    "post_count":67,
+    "week_total":230,
+    "week_share":0.2913
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":6,
+    "topic_label":"C6: nhà, máy, đường, xe, chạy",
+    "post_count":9,
+    "week_total":230,
+    "week_share":0.0391
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":7,
+    "topic_label":"C7: mua, nghìn, giá, ngon, trà",
+    "post_count":41,
+    "week_total":230,
+    "week_share":0.1783
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":8,
+    "topic_label":"C8: da, xin, dầu, mụn, nền",
+    "post_count":53,
+    "week_total":230,
+    "week_share":0.2304
+  },
+  {
+    "week_start":"2026-12-07",
+    "cluster_id":9,
+    "topic_label":"C9: ảnh, đẹp, chụp, chụp ảnh, hình",
+    "post_count":12,
+    "week_total":230,
+    "week_share":0.0522
+  }
+]

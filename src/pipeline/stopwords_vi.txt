@@ -1,0 +1,325 @@
+# Danh sách từ dừng tiếng Việt & nhiễu Threads cho Baseline
+# Hỗ trợ cả từ đơn (unigram) và cụm từ dừng (multi-word phrase).
+# Các dòng bắt đầu bằng # là ghi chú.
+
+# 1. Hư từ, đại từ, quan hệ từ, phó từ phổ biến
+và
+mà
+là
+thì
+có
+đó
+đi
+về
+ra
+vào
+ở
+trên
+dưới
+với
+cho
+để
+từ
+đến
+khi
+nếu
+vì
+như
+tôi
+ta
+mình
+bạn
+em
+anh
+chị
+ông
+bà
+cô
+chú
+bác
+nó
+họ
+chúng
+ai
+gì
+sao
+đâu
+nào
+mấy
+bao
+nhiêu
+này
+kia
+đây
+đấy
+rồi
+chưa
+đang
+sẽ
+đã
+cũng
+vẫn
+cứ
+lại
+chỉ
+mới
+rất
+quá
+lắm
+hơn
+nhất
+được
+bị
+phải
+nên
+cần
+muốn
+biết
+thấy
+nghe
+nói
+bảo
+làm
+cái
+con
+thôi
+luôn
+ngay
+cả
+tất
+mọi
+mỗi
+từng
+vài
+một
+hai
+ba
+không
+chẳng
+ơi
+ạ
+nhé
+nha
+chứ
+người
+của
+các
+nhưng
+trong
+những
+theo
+do
+còn
+vừa
+hay
+nữa
+vậy
+khác
+bởi
+tuy
+dù
+đều
+chính
+nếu
+hoặc
+hay là
+bởi vì
+mặc dù
+ngoài ra
+thậm chí
+như vậy
+thế nào
+như thế
+tại sao
+vì sao
+
+# 2. Artifact crawl & thuật ngữ nền tảng mạng xã hội
+translate
+com
+vn
+net
+org
+http
+https
+www
+html
+link
+bio
+thread
+threads
+post
+cmt
+comment
+up
+inbox
+ib
+page
+acc
+fl
+follow
+admin
+ad
+sub
+share
+tag
+clip
+video
+
+# 3. Từ đệm hội thoại, động từ chung chung không phân biệt chủ đề
+dùng
+xong
+nhìn
+lên
+xuống
+ngồi
+phát
+toàn
+nhiều
+ít
+thích
+gặp
+hỏi
+xem
+ăn
+uống
+nghĩ
+tự
+thứ
+bên
+tìm
+tới
+nay
+nhau
+xíu
+vụ
+tính
+chắc
+coi
+đem
+mang
+giữ
+hết
+chung
+riêng
+cùng
+có thể
+làm sao
+thực sự
+hãy
+bắt đầu
+cảm thấy
+biết đâu
+để ý
+bảo sao
+ra sao
+cho hỏi
+ai biết
+hình như
+dường như
+nào đó
+ai đó
+không biết
+cảm ơn
+
+# 4. Từ chỉ thời gian chung chung
+ngày
+hôm nay
+hôm qua
+hôm
+sáng
+trưa
+chiều
+tối
+đêm
+năm
+tháng
+tuần
+giờ
+lúc
+lần
+lần đầu
+dạo này
+bây giờ
+ngày xưa
+thời gian
+mấy hôm
+bữa
+bữa nay
+
+# 5. Thán từ khẩu ngữ, từ cảm thán, từ đệm Threads
+á
+à
+nè
+nhen
+nhở
+hả
+ủa
+thế
+ha
+hì
+hic
+ôi
+trời
+má
+vãi
+lồn
+vl
+vcl
+mày
+tao
+bọn
+đứa
+ấy
+nhỉ
+ghê
+địt
+đụ
+đm
+đmm
+đéo
+hộ
+sời
+kìa
+ổng
+bả
+hí
+haha
+hihi
+huhu
+kaka
+trời ơi
+chèn ơi
+úi
+ối
+
+# 6. Lượng từ & danh từ chỉ chung
+cuốn
+cốc
+chiếc
+bức
+đoạn
+phần
+kiểu
+anh em
+mọi người
+cả nhà
+bản thân
+tô
+miếng
+bộ
+loại
+món
+chút
+tí
+chút xíu
+
+# 7. Cụm từ đệm hội thoại / trạng từ chung phổ biến trên Threads
+bình thường
+thật sự
+trung bình
+xin phép
+xin chào
+xin lỗi
+tầm
+sự
+recommend
