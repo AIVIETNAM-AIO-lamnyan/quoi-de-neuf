@@ -1,0 +1,8 @@
+[project]
+name = "quoi-de-neuf"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "emoji>=2.16.0",
+    "pandas>=3.1.2",
+]
