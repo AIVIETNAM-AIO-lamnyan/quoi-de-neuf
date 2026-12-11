@@ -103,10 +103,10 @@ kậu	cậu
 kqua	kết quả
 htrc	hôm trước
 địh	định
-gđình	gia đinh
+gđình	gia đình
 giốg	giống
 csống	cuộc sống
-xug	xùng
+xug	xung
 zùi	rồi
 bnhiêu	bao nhiêu
 cbị	chuẩn bị
@@ -194,13 +194,10 @@ mớj	mới
 hsơ	hồ sơ
 ctraj	con trai
 nyêu	người yêu
-điiiiiii	đi
 rồii	rồi
 kih	kinh
 kb	kết bạn
-hixxx	hích
 dthương	dễ thương
-nhiềuuu	nhiều
 ctrình	chương trình
 mìnk	mình
 mjh	mình
@@ -251,13 +248,11 @@ vn	việt nam
 nhaa	nha
 cũg	cũng
 đag	đang
-ơiii	ơi
 ace	anh chị em
 àk	à
 uh	ừ
 cmm	con mẹ mày
 cmnr	con mẹ nó rồi
-ơiiii	ơi
 hnay	hôm nay
 ukm	ừm
 tq	trung quốc
@@ -285,10 +280,9 @@ fb	facebook
 insta	instagram
 z	vậy
 thich	thích
-vcl	vờ cờ lờ
+vcl	vãi cả lồn
 đt	điện thoại
 acc	account
-lol	lồn
 loz	lồn
 lozz	lồn
 trc	trước
@@ -309,7 +303,7 @@ hjhj	hi hi
 vv	vui vẻ
 ns	nói
 iu	yêu
-vcđ	vãi cải đái
+vcđ	vãi cả đái
 in4	info
 qq	quằn què
 kh	không
@@ -345,7 +339,6 @@ kô	không
 đtqg	đội tuyển quốc gia
 hqua	hôm qua
 xog	xong
-uh	ừ
 uk	ừ
 nhoé	nhé
 biet	biết
@@ -363,21 +356,16 @@ fải	phải
 nguời	người
 tđn	thế đéo nào
 bth	bình thường
-vcđ	vãi cả đái
 tgdd	thế giới di động
 khg	không
 nhưg	nhưng
 thpt	trung học phổ thông
 thằg	thằng
 đuợc	được
-dc	được
-đc	được
-ah	à
 àh	à
 ku	cu
 thým	thím
 onl	online
-zô	dô
 zú	vú
 cmnd	chứng minh nhân dân
 sđt	số điện thoại
@@ -449,7 +437,6 @@ bùn	buồn
 thặc	thật
 chời	trời
 trùi	trời
-kkk	ha ha ha
 tr ơi	trời ơi
 tr đấc cơi	trời đất ơi
 nc ngoài	nước ngoài
