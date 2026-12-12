@@ -11,7 +11,7 @@ uv sync --directory config
 ### Chạy nhanh
 
 ```bash
-./script/pipeline.sh   # Gộp file CSV theo ngày trong data/ và tiền xử lý -> data/combined.csv, data/preprocessed.csv
+./script/pipeline.sh   # Gộp file CSV theo ngày, tiền xử lý và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}_{train,val}.csv, data/test.csv
 ./script/train.sh      # Chạy baseline (tự chạy pipeline.sh nếu chưa có data/preprocessed.csv)
 uv run --project config python -m src.analyze.plot_baseline   # Vẽ biểu đồ từ kết quả baseline
 ```
@@ -40,7 +40,7 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 
 ### 2.1. Dữ liệu đầu vào và quy tắc tiền xử lý
 
-**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu theo từng ngày tại `data/<ngày>-<tháng>.csv` (ví dụ `data/3-11.csv`). [`script/pipeline.sh`](script/pipeline.sh) gộp chúng thành `data/combined.csv` (hiện có **3.093 bài viết**) và tiền xử lý thành `data/preprocessed.csv` (hiện có **2.256 bài viết tiếng Việt** với mốc `posted_at` từ `2026-05-25` đến `2026-12-12`).
+**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu theo từng ngày tại `data/<ngày>-<tháng>.csv` (ví dụ `data/3-11.csv`). [`script/pipeline.sh`](script/pipeline.sh) gộp chúng thành `data/combined.csv` (hiện có **3.093 bài viết**) và tiền xử lý thành `data/preprocessed.csv` (hiện có **2.654 bài viết tiếng Việt và tiếng Anh**: 2.256 `vi` + 398 `en`, với mốc `posted_at` từ `2026-05-25` đến `2026-12-12`).
 
 | Cột | Kiểu / Định dạng | Mô tả |
 | :--- | :--- | :--- |
@@ -148,12 +148,13 @@ quoi-de-neuf/
 ├── data/                     # Không có trong git
 │   ├── <ngày>-<tháng>.csv    # Dữ liệu crawl theo từng ngày
 │   ├── combined.csv          # Tạo bởi concat.py
-│   └── preprocessed.csv      # Tạo bởi preprocess.py, đầu vào của baseline
+│   ├── preprocessed.csv      # Tạo bởi preprocess.py, đầu vào của baseline
+│   ├── fold{1,2,3}_{train,val}.csv, test.csv   # Tạo bởi split.py (chia theo thời gian)
 ├── docs/
 ├── saved_model/
 ├── src/
 │   ├── analyze/              # Vẽ biểu đồ từ kết quả baseline
-│   ├── data/                 # concat.py, preprocess.py, teencode.txt
+│   ├── data/                 # concat.py, preprocess.py, split.py, teencode.txt
 │   ├── pipeline/             # Pipeline vector hóa, phân cụm, trích xuất từ khóa & đánh giá
 ├── script/                   # pipeline.sh, train.sh
 ├── .gitignore

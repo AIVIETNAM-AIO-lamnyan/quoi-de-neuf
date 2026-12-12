@@ -1,91 +1,334 @@
 [
   {
     "cluster_id": 0,
-    "topic_label": "C0: đọc, cách, tiền, đề, câu",
-    "size": 276,
-    "size_pct": 12.77,
-    "coherence_npmi": 0.1607,
+    "topic_label": "C0: công, xin, nhận, vui, quà",
+    "size": 612,
+    "size_pct": 23.06,
+    "coherence_npmi": -0.0205,
     "keywords": [
+      "công",
+      "xin",
+      "nhận",
+      "vui",
+      "quà",
+      "gia",
       "đọc",
-      "cách",
-      "tiền",
-      "đề",
-      "câu",
-      "chuyện",
-      "đúng",
-      "hiểu",
-      "bài",
-      "dụng"
+      "sau",
+      "tặng",
+      "chúc"
     ],
     "keywords_scored": [
       {
+        "term": "công",
+        "score": 0.029957
+      },
+      {
+        "term": "xin",
+        "score": 0.023803
+      },
+      {
+        "term": "nhận",
+        "score": 0.02315
+      },
+      {
+        "term": "vui",
+        "score": 0.021401
+      },
+      {
+        "term": "quà",
+        "score": 0.018934
+      },
+      {
+        "term": "gia",
+        "score": 0.018434
+      },
+      {
         "term": "đọc",
-        "score": 0.039554
+        "score": 0.018234
       },
       {
-        "term": "cách",
-        "score": 0.03265
+        "term": "sau",
+        "score": 0.018134
       },
       {
-        "term": "tiền",
-        "score": 0.029297
+        "term": "tặng",
+        "score": 0.017555
       },
       {
-        "term": "đề",
-        "score": 0.029212
-      },
-      {
-        "term": "câu",
-        "score": 0.027292
-      },
-      {
-        "term": "chuyện",
-        "score": 0.024618
-      },
-      {
-        "term": "đúng",
-        "score": 0.023433
-      },
-      {
-        "term": "hiểu",
-        "score": 0.023426
-      },
-      {
-        "term": "bài",
-        "score": 0.021981
-      },
-      {
-        "term": "dụng",
-        "score": 0.02049
+        "term": "chúc",
+        "score": 0.017299
       }
     ],
     "representative_posts": [
       {
-        "url": "https://www.threads.com/@na12q48/post/DfT2uHLlMyh",
-        "posted_at": "2026-11-04T06:51:38.000000+00:00",
-        "cosine_sim_to_centroid": 0.7536,
-        "text": "Bầu cử Mỹ : tất cả đã nằm trong tay Dân Chủ, như vậy những quyết sách của ông Trump {Cộng Hòa} trong thời gian tới sẽ khó mà được thông qua, ngoại trừ khi nó có lợi cho nước Mỹ và các giới tài phiệt, nhưng còn đối với Israel thì chắc chắn sẽ là không rồi.\nNhư vậy với kết quả này sẽ khó xảy ra Thế chiến thứ 3 ngoại trừ khi Trump bị mất kiểm soát bằng cách phá hết tất cả. Như vậy quyền và lệnh trong nội bộ nước Mỹ thời gian tới sẽ vã nhau, các nước khác sẽ khó đề phòng hơn.\nTranslate\n\n1\n/\n2"
+        "url": "https://www.threads.com/@minniehjhj/post/Dg2vU2lE4L6",
+        "posted_at": "2026-12-12T16:31:50.000000+00:00",
+        "cosine_sim_to_centroid": 0.602,
+        "text": "Và cuối cùng, tại Xin Chào Thứ Bảy, chú bảo vệ Thái Lê Minh Hiếu có lời nhắn gửi:\nĐể việc dỗ dành cho anh\nNguôi cho thật nhanh, gương vỡ tanh bành :)))))\nTranslate\n\n1\n/\n2"
       },
       {
-        "url": "https://www.threads.com/@lovya_95/post/DgnFcfnoG9a",
-        "posted_at": "2026-12-06T14:37:16.000000+00:00",
-        "cosine_sim_to_centroid": 0.7391,
-        "text": "Không ai dạy mình cách làm người lớn: tiêu tiền, ký hợp đồng, đi khám bệnh, xử lý khi có biến. Mình sợ bị thiệt vì không biết. Nhưng mình không có thời gian đọc cả chục cuốn sách, và chán những lời khuyên chung chung kiểu 'hãy tiết kiệm'. Mình muốn ai đó đã lọc sẵn những điều thật sự đáng làm. Và mình đúng là tìm đc 1 cuốn như thế thật - CẨM NANG SỐNG 1 ĐỜI HIỆU QUẢ, cuốn này rất viral bên Trung, mk đã tự dịch và biên soạn lại phù hợp với người Việt Nam mình, ai cần thì ib mk gửi nha\nTranslate"
+        "url": "https://www.threads.com/@lanpham3886/post/DgKmUX6E4fS",
+        "posted_at": "2026-11-25T13:06:33.000000+00:00",
+        "cosine_sim_to_centroid": 0.5766,
+        "text": "CÓ NHỮNG CHUYỆN NHÌN THẬT HAM. CÓ NHIỀU GĐ THẬT MÊ. KO BA HOA. KO MÀU MÈ. QUA MỌI GIÔNG BÃO NG TA CHỌN SỰ YÊN ẮNG. ĐIỀM ĐẠM. ÂN CẦN. KO GIÀU NHƯNG ĐỦ LỰC. ĐÚNG DUYÊN AI NẤY HƯỞNG. ĐÔI KHI TU CẢ GẦN HẾT ĐỜI VẪN KO ĐƯỢC DUYÊN.\nNGƯỠNG MỘ SỰ DUYÊN PHẦN CỦA NGƯỜI CHÁU TÔI.\nVÀ CHÚNG TA 1 NĂM MỚI GẶP NHAU 1 LẦN.\nVÀ XIN KHÔNG TRẢ LỜI ĐƯỢC CÂU CHÁU HỎI .KKK\nTranslate"
       },
       {
-        "url": "https://www.threads.com/@lailhsiejebe/post/DfKRNQ7ky8M",
-        "posted_at": "2026-10-31T13:30:41.000000+00:00",
-        "cosine_sim_to_centroid": 0.7139,
-        "text": "Mọi người có câu lệnh nào để con chat gpt với Gemini nó giản lí thuyết đúng không ạ ? Em hỏi gí giải thích lúc thì sai lúc thì chung chung không hiểu ạ.\nTranslate"
+        "url": "https://www.threads.com/@taidinhtang/post/DgnKdw-kovm",
+        "posted_at": "2026-12-06T15:21:08.000000+00:00",
+        "cosine_sim_to_centroid": 0.5604,
+        "text": "Cuối năm bận rộn mấy thì cũng nên dành một buổi tối dạo chơi, ngắm đèn hoa cho nhẹ đầu.\n​Thích cái cảm giác vừa có không khí Giáng sinh rộn ràng, vừa có nét dịu dàng của sắc hoa hồng. Mong rằng những ngày cuối năm của tất cả chúng ta sẽ trôi qua thật nhẹ nhàng, nhiều tin vui và bình an. 🎄🌸\n​#CuoiNam #GiangSinh #NangLuongTichCuc\nTranslate"
       }
     ]
   },
   {
     "cluster_id": 1,
-    "topic_label": "C1: yêu, thương, yêu thương, tình, yêu cũ",
-    "size": 123,
-    "size_pct": 5.69,
-    "coherence_npmi": 0.0005,
+    "topic_label": "C1: people, black, face, white, right",
+    "size": 241,
+    "size_pct": 9.08,
+    "coherence_npmi": 0.2155,
+    "keywords": [
+      "people",
+      "black",
+      "face",
+      "white",
+      "right",
+      "good",
+      "woman",
+      "year",
+      "hair",
+      "dark"
+    ],
+    "keywords_scored": [
+      {
+        "term": "people",
+        "score": 0.059314
+      },
+      {
+        "term": "black",
+        "score": 0.054047
+      },
+      {
+        "term": "face",
+        "score": 0.0486
+      },
+      {
+        "term": "white",
+        "score": 0.047039
+      },
+      {
+        "term": "right",
+        "score": 0.045474
+      },
+      {
+        "term": "good",
+        "score": 0.044142
+      },
+      {
+        "term": "woman",
+        "score": 0.040861
+      },
+      {
+        "term": "year",
+        "score": 0.039947
+      },
+      {
+        "term": "hair",
+        "score": 0.037895
+      },
+      {
+        "term": "dark",
+        "score": 0.037895
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@simply_botanical/post/DgVUO4Klq52",
+        "posted_at": "2026-11-29T17:00:09.000000+00:00",
+        "cosine_sim_to_centroid": 0.9629,
+        "text": "Watched 👀episode 4 of the kdrama 'Good Partner 2'. During this episode, the rookie lawyer aquires her first perspective divorce client. 🫂\nThe client is a very successful business woman married to a lay about husband who married for money. 👰💤\nAdjusting to being a divorce lawyer offers the rookie lawyer some challenges.🤔\nEpisode also offer a chance to see the senior lawyer legally tangle in court with her nemesis in the Office above her.🧑‍⚖️\nStill loving this drama.😍 How about you ⁉️"
+      },
+      {
+        "url": "https://www.threads.com/@njlongo/post/DgXwga4oZ88",
+        "posted_at": "2026-11-30T15:45:42.000000+00:00",
+        "cosine_sim_to_centroid": 0.9622,
+        "text": "This is on Texas & Trump. -- Nearly 3,000 children passed through ICE's Dilley Detention Center about 2-hour drive from me in its first year after reopening. Over half of the kids were held for more than the legal 20 days, while at least 60 remained detained for over 100+ days under conditions families say included rotting food, unsafe water, no showers, and inadequate medical care. -- First act of Governor Hinojosa & Senator Talarico: #CloseDilley\n1\n/\n2"
+      },
+      {
+        "url": "https://www.threads.com/@georebekahjones/post/Dgc2xtjkYK6",
+        "posted_at": "2026-12-02T15:16:41.000000+00:00",
+        "cosine_sim_to_centroid": 0.9604,
+        "text": "The shows are the problem. They are too much to keep up with & you have to watch 300 hours of them to know what's going on in the movies.\nAnd many were completely wasted and inconsequential to the larger story.\nWhere is Moon Knight? Why did we throw that away? We loved that. We were invested.\nBut he's right that racism/misogyny comes into play even within that context.\nLoki, Daredevil, Wanda Vision & VisionQuest were hugely successful and critically praised - and all led by white men & women"
+      }
+    ]
+  },
+  {
+    "cluster_id": 2,
+    "topic_label": "C2: học, sinh, đại học, học sinh, thi",
+    "size": 164,
+    "size_pct": 6.18,
+    "coherence_npmi": 0.2434,
+    "keywords": [
+      "học",
+      "sinh",
+      "đại học",
+      "học sinh",
+      "thi",
+      "trường",
+      "lớp",
+      "tiếng",
+      "viên",
+      "trung"
+    ],
+    "keywords_scored": [
+      {
+        "term": "học",
+        "score": 0.157225
+      },
+      {
+        "term": "sinh",
+        "score": 0.03306
+      },
+      {
+        "term": "đại học",
+        "score": 0.030581
+      },
+      {
+        "term": "học sinh",
+        "score": 0.029099
+      },
+      {
+        "term": "thi",
+        "score": 0.028265
+      },
+      {
+        "term": "trường",
+        "score": 0.027659
+      },
+      {
+        "term": "lớp",
+        "score": 0.023933
+      },
+      {
+        "term": "tiếng",
+        "score": 0.022828
+      },
+      {
+        "term": "viên",
+        "score": 0.021983
+      },
+      {
+        "term": "trung",
+        "score": 0.019802
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@_hfnah/post/Df4_hDgkg_7",
+        "posted_at": "2026-11-18T17:00:24.000000+00:00",
+        "cosine_sim_to_centroid": 0.8937,
+        "text": "ai noi học đc toán là học đc lý 11 bước ra đây coi\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@agsu_36/post/Dgel8n4o45-",
+        "posted_at": "2026-12-03T07:28:07.000000+00:00",
+        "cosine_sim_to_centroid": 0.8871,
+        "text": "Cả nhà cho e hỏi học HSK1 sẽ là học những gì vậy ạ , và nếu thi tới H4,5 thường học thi trong bao lâu v ạ #HSK\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@ng.nghh/post/DgIfiy3jw7R",
+        "posted_at": "2026-11-24T17:28:52.000000+00:00",
+        "cosine_sim_to_centroid": 0.8842,
+        "text": "Mn oi em kh dc học địa cả 3 năm cấp 3 , nhưng bây giờ em muốn chọn địa để làm môn t3 trong phần khoa học hsa thì học ntn nào ạ\nTranslate"
+      }
+    ]
+  },
+  {
+    "cluster_id": 3,
+    "topic_label": "C3: ảnh, đẹp, chụp, hình, chụp ảnh",
+    "size": 138,
+    "size_pct": 5.2,
+    "coherence_npmi": 0.2355,
+    "keywords": [
+      "ảnh",
+      "đẹp",
+      "chụp",
+      "hình",
+      "chụp ảnh",
+      "tấm",
+      "máy",
+      "trai",
+      "nhớ",
+      "tấm ảnh"
+    ],
+    "keywords_scored": [
+      {
+        "term": "ảnh",
+        "score": 0.106948
+      },
+      {
+        "term": "đẹp",
+        "score": 0.089813
+      },
+      {
+        "term": "chụp",
+        "score": 0.086658
+      },
+      {
+        "term": "hình",
+        "score": 0.035854
+      },
+      {
+        "term": "chụp ảnh",
+        "score": 0.034313
+      },
+      {
+        "term": "tấm",
+        "score": 0.026996
+      },
+      {
+        "term": "máy",
+        "score": 0.024097
+      },
+      {
+        "term": "trai",
+        "score": 0.019661
+      },
+      {
+        "term": "nhớ",
+        "score": 0.0187
+      },
+      {
+        "term": "tấm ảnh",
+        "score": 0.018653
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@_hthuog_g/post/DgKw0K9EXon",
+        "posted_at": "2026-11-25T14:38:16.000000+00:00",
+        "cosine_sim_to_centroid": 0.868,
+        "text": "Đi về chỉ lãi đc bọn chụp ảnh đẹp\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@tuanismetoichoiii/post/DgFyIEtEjHd",
+        "posted_at": "2026-11-23T16:13:31.000000+00:00",
+        "cosine_sim_to_centroid": 0.8395,
+        "text": "Các bạn lo lắng đi check-in một mình buồn?\nCác bạn sợ ra ấy chụp ảnh thì không có ảnh up mxh.\nYên tâm, mình đợi các cậu ra chụp nhó. Mình ở ngay đó đừng ngại nhờ nhén. Hình chưa đẹp, chưa ưng thì không cho về.\nNgoài ra nếu như muốn thì các bạn có thể ủng hộ các chú chụp máy cơ ở ngoài Bưu Điện nhé\nCòn không thì mình sẽ ra ngồi gần chiếc Xích Lô, thấy mình cứ “Bạn ơi, bạn có thể…” là okey thôi. Đừng ngại, ngại là không có hình mang về đâu.\nMấy ông, mấy bà ồn lên cho tui.\nTui đợi ae Homie\nTranslate\n\n1\n/\n2"
+      },
+      {
+        "url": "https://www.threads.com/@hathanthien.mola.1011/post/DgKvlflkgSY",
+        "posted_at": "2026-11-25T14:27:31.000000+00:00",
+        "cosine_sim_to_centroid": 0.8206,
+        "text": "Confirm là a Phương Nam ở ngoài đời đẹp trai nha mọi người. Trộm vía bắt lẻ được anh lúc ra về🤣\nCảm ơn vì đã cho e xin 1 tấm ảnh chụp chung hehe.\nCam thường samsung không chỉnh sửa luôn🤣\nTranslate"
+      }
+    ]
+  },
+  {
+    "cluster_id": 4,
+    "topic_label": "C4: yêu, thương, yêu thương, tình, yêu cũ",
+    "size": 129,
+    "size_pct": 4.86,
+    "coherence_npmi": 0.0308,
     "keywords": [
       "yêu",
       "thương",
@@ -93,719 +336,800 @@
       "tình",
       "yêu cũ",
       "thật",
-      "tay",
-      "đời",
       "sau",
+      "mong",
+      "đời",
       "đáng yêu"
     ],
     "keywords_scored": [
       {
         "term": "yêu",
-        "score": 0.183878
+        "score": 0.159705
       },
       {
         "term": "thương",
-        "score": 0.063373
+        "score": 0.05662
       },
       {
         "term": "yêu thương",
-        "score": 0.042762
+        "score": 0.037856
       },
       {
         "term": "tình",
-        "score": 0.031911
+        "score": 0.025172
       },
       {
         "term": "yêu cũ",
-        "score": 0.02747
+        "score": 0.023529
       },
       {
         "term": "thật",
-        "score": 0.023973
-      },
-      {
-        "term": "tay",
-        "score": 0.021385
-      },
-      {
-        "term": "đời",
-        "score": 0.021252
+        "score": 0.022236
       },
       {
         "term": "sau",
-        "score": 0.0209
+        "score": 0.020489
+      },
+      {
+        "term": "mong",
+        "score": 0.017916
+      },
+      {
+        "term": "đời",
+        "score": 0.017848
       },
       {
         "term": "đáng yêu",
-        "score": 0.020602
+        "score": 0.017647
       }
     ],
     "representative_posts": [
       {
+        "url": "https://www.threads.com/@b.nghivo/post/DgSvrihmf8S",
+        "posted_at": "2026-11-28T17:02:16.000000+00:00",
+        "cosine_sim_to_centroid": 0.8973,
+        "text": "iu lắm huhuhuhuhuu Taeyeon giỏi và siêu mạnh mẽ, thương rất nhìuuuuuuuuu\nTranslate"
+      },
+      {
         "url": "https://www.threads.com/@lnqanh_/post/DfLi1q6j9L1",
         "posted_at": "2026-11-01T01:23:59.000000+00:00",
-        "cosine_sim_to_centroid": 0.8802,
+        "cosine_sim_to_centroid": 0.891,
         "text": "Tròn 1 năm ẻm iu được lụm về 🐱\nTranslate"
       },
       {
-        "url": "https://www.threads.com/@nct.nhaccuatui/post/DgfcS8BEqPT",
-        "posted_at": "2026-12-03T15:23:01.000000+00:00",
-        "cosine_sim_to_centroid": 0.8762,
-        "text": "BẢO BỐI ƠI TUI CŨNG YÊU BÀ 🫶🏻\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@xyuanhengaoxing_/post/DguzZD4oDF9",
-        "posted_at": "2026-12-09T14:33:26.000000+00:00",
-        "cosine_sim_to_centroid": 0.8706,
-        "text": "Tiểu bảo bối đáng yêu núng nính của tôi ơi😭\nTranslate"
+        "url": "https://www.threads.com/@grit_m.anhhh/post/DfZOxVPo9h0",
+        "posted_at": "2026-11-06T08:58:00.000000+00:00",
+        "cosine_sim_to_centroid": 0.8867,
+        "text": "YÊU BẢN THÂN THÌ SẼ LÀM GÌ TRONG 2 THÁNG CUỐI NĂM ĐỂ GLOW UP VÀ GROW UP CHO 2027 NHỈ??\nTranslate\n\n1\n/\n3"
       }
     ]
   },
   {
-    "cluster_id": 2,
-    "topic_label": "C2: việt, nam, việt nam, văn, văn hóa",
-    "size": 97,
-    "size_pct": 4.49,
-    "coherence_npmi": 0.3608,
+    "cluster_id": 5,
+    "topic_label": "C5: nhà, xe, máy, điện, chạy",
+    "size": 182,
+    "size_pct": 6.86,
+    "coherence_npmi": 0.1037,
     "keywords": [
-      "việt",
-      "nam",
-      "việt nam",
-      "văn",
-      "văn hóa",
-      "văn hoá",
-      "hoá việt",
-      "hóa việt",
-      "mừng",
-      "quốc"
+      "nhà",
+      "xe",
+      "máy",
+      "điện",
+      "chạy",
+      "đường",
+      "qua",
+      "ngủ",
+      "điện thoại",
+      "bé"
     ],
     "keywords_scored": [
       {
-        "term": "việt",
-        "score": 0.14919
+        "term": "nhà",
+        "score": 0.107492
       },
       {
+        "term": "xe",
+        "score": 0.046489
+      },
+      {
+        "term": "máy",
+        "score": 0.039384
+      },
+      {
+        "term": "điện",
+        "score": 0.028776
+      },
+      {
+        "term": "chạy",
+        "score": 0.023076
+      },
+      {
+        "term": "đường",
+        "score": 0.020228
+      },
+      {
+        "term": "qua",
+        "score": 0.018713
+      },
+      {
+        "term": "ngủ",
+        "score": 0.018186
+      },
+      {
+        "term": "điện thoại",
+        "score": 0.017971
+      },
+      {
+        "term": "bé",
+        "score": 0.017766
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@_https.bellee__/post/DgK19vbgZna",
+        "posted_at": "2026-11-25T15:23:16.000000+00:00",
+        "cosine_sim_to_centroid": 0.8866,
+        "text": "Có ai ở Q7 mấy đường số gần Nguyễn Thị Thập mà nhà bị rung lắc k ạ? Đặc biệt là buổi tối, chỗ mình cũng k gần NVL lắm nên cũng k nghĩ là do xe lớn chạy qua gây rung lắc. Hay là do đặc trưng nền đất ở đây yếu vậy ạ? Mình mới ở 1 chỗ th nên cũng k biết mấy chỗ khác như nào. Lâu lâu nhà cứ rung lắc cũng sợ đang ngủ thì sập nhà 🥲\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@phuonghoa.1902/post/Dguzwxmn0vD",
+        "posted_at": "2026-12-09T14:36:41.000000+00:00",
+        "cosine_sim_to_centroid": 0.8219,
+        "text": "Mấy bà có giống tui không, cứ mỗi lần về nhà là chìa khóa xe, chìa khóa cửa tiện tay vứt mỗi nơi một cái. Đến lúc cần ra ngoài thì tìm muốn lòi con mắt vẫn chẳng thấy đâu 😭 Từ ngày có em treo chìa khóa xinh xắn này, về nhà cứ treo lên một chỗ là xong, vừa gọn gàng vừa khỏi mất công tìm kiếm mỗi ngày luôn á!\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@quxn.g/post/DgT8bKnH_Lv",
+        "posted_at": "2026-11-29T04:12:52.000000+00:00",
+        "cosine_sim_to_centroid": 0.8146,
+        "text": "wait wth có marshmallow root á t tưởng marshmallow chỉ là thứ dc mass produce trong 1 cái nhà máy với 300 tấn đường\nTranslate"
+      }
+    ]
+  },
+  {
+    "cluster_id": 6,
+    "topic_label": "C6: just, like, day, got, understand",
+    "size": 129,
+    "size_pct": 4.86,
+    "coherence_npmi": -0.0776,
+    "keywords": [
+      "just",
+      "like",
+      "day",
+      "got",
+      "understand",
+      "time",
+      "microsoft",
+      "went",
+      "turn",
+      "today"
+    ],
+    "keywords_scored": [
+      {
+        "term": "just",
+        "score": 0.204054
+      },
+      {
+        "term": "like",
+        "score": 0.202849
+      },
+      {
+        "term": "day",
+        "score": 0.170947
+      },
+      {
+        "term": "got",
+        "score": 0.075614
+      },
+      {
+        "term": "understand",
+        "score": 0.052975
+      },
+      {
+        "term": "time",
+        "score": 0.050194
+      },
+      {
+        "term": "microsoft",
+        "score": 0.047273
+      },
+      {
+        "term": "went",
+        "score": 0.046353
+      },
+      {
+        "term": "turn",
+        "score": 0.041414
+      },
+      {
+        "term": "today",
+        "score": 0.039747
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@its_eh.6776/post/DgUv9zskqdH",
+        "posted_at": "2026-11-29T12:02:12.000000+00:00",
+        "cosine_sim_to_centroid": 0.903,
+        "text": "𝑴𝒐𝒏𝒅𝒂𝒚 𝒊𝒔 𝒄𝒂𝒍𝒍𝒊𝒏𝒈...\nBesok kembali ke rutinitas, kembali sibuk dengan berbagai urusan dan memulai awal pekan dengan semangat (harusnya...😏)\nBut life goes on.\nSome memories linger longer than we'd like, and some feelings don't simply disappear just because we're busy.\nStill, there's a week ahead, and life keeps asking us to show up.\n(Curhat setitik 🤏)\n𝑯𝒂𝒗𝒆 𝒂 𝒈𝒐𝒐𝒅 𝒘𝒆𝒆𝒌 𝒂𝒉𝒆𝒂𝒅\n\n@promptopia_id\n\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@chanda.prescod.weinstein/post/DgfbzQWHGsX",
+        "posted_at": "2026-12-03T15:18:41.000000+00:00",
+        "cosine_sim_to_centroid": 0.8649,
+        "text": "The universe is REALLY BIG!"
+      },
+      {
+        "url": "https://www.threads.com/@bethany_baptiste/post/DggLX2Mn9oa",
+        "posted_at": "2026-12-03T22:14:23.000000+00:00",
+        "cosine_sim_to_centroid": 0.8568,
+        "text": "IDK, it'd force trad pub authors to give up subrights that would've otherwise gone to them in any other contract or scenario. It just hands publishers a bigger wedge of an already underwhelming pie.\nInstead of having the ability to negotiate with studios, a publisher (who doesn't pay much anyway) will just undercut the author. No movie rights? OK, no book deal. Watch.\nLess autonomy to be a free agent. Imagine what a noncompete clause would look like. It's starting to feel like a serfdom."
+      }
+    ]
+  },
+  {
+    "cluster_id": 7,
+    "topic_label": "C7: nam, việt, việt nam, văn, hoá",
+    "size": 110,
+    "size_pct": 4.14,
+    "coherence_npmi": 0.3619,
+    "keywords": [
+      "nam",
+      "việt",
+      "việt nam",
+      "văn",
+      "hoá",
+      "văn hoá",
+      "văn hóa",
+      "hoá việt",
+      "hóa việt",
+      "mừng"
+    ],
+    "keywords_scored": [
+      {
         "term": "nam",
-        "score": 0.141882
+        "score": 0.128398
+      },
+      {
+        "term": "việt",
+        "score": 0.126383
       },
       {
         "term": "việt nam",
-        "score": 0.13804
+        "score": 0.118692
       },
       {
         "term": "văn",
-        "score": 0.09237
+        "score": 0.072852
       },
       {
-        "term": "văn hóa",
-        "score": 0.057735
+        "term": "hoá",
+        "score": 0.046806
       },
       {
         "term": "văn hoá",
-        "score": 0.055241
+        "score": 0.045853
+      },
+      {
+        "term": "văn hóa",
+        "score": 0.044453
       },
       {
         "term": "hoá việt",
-        "score": 0.038366
+        "score": 0.030836
       },
       {
         "term": "hóa việt",
-        "score": 0.02845
+        "score": 0.022938
       },
       {
         "term": "mừng",
-        "score": 0.027816
-      },
-      {
-        "term": "quốc",
-        "score": 0.026385
+        "score": 0.021993
       }
     ],
     "representative_posts": [
       {
         "url": "https://www.threads.com/@khanh_lyyyy/post/DgKvrVXmSBO",
         "posted_at": "2026-11-25T14:28:23.000000+00:00",
-        "cosine_sim_to_centroid": 0.9081,
+        "cosine_sim_to_centroid": 0.9132,
         "text": "Rạng rỡ Việt Nam dưới fanzoom xứng ngang với trên sân khấu😂😂\n#VanHoaVietNam #vietnam\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@batmanbeyond8/post/DfNAQxvH73g",
-        "posted_at": "2026-11-01T15:00:20.000000+00:00",
-        "cosine_sim_to_centroid": 0.8947,
-        "text": "VN có đầy mấy vụ kiểu này btw\nTranslate"
       },
       {
         "url": "https://www.threads.com/@ndhug.ng05/post/DgQIrV_kvig",
         "posted_at": "2026-11-27T16:42:59.000000+00:00",
-        "cosine_sim_to_centroid": 0.8801,
+        "cosine_sim_to_centroid": 0.9016,
         "text": "|24.11.2026 - Ngày Văn hoá Việt Nam|\nMUÔN SẮC VIỆT NAM 2026\nVăn hoá soi đường - Non sông hoà nhịp\nNăm đầu tiên có ngày lễ này và tôi tự hào là 1 trong 50.000 người được chứng kiến khoảnh khắc ấy 🫶🫶🫶\nPhải nói là rất tự hào luôn Việt Nam ơiiiii 🇻🇳🇻🇳\nTranslate"
-      }
-    ]
-  },
-  {
-    "cluster_id": 3,
-    "topic_label": "C3: công, thành, việc, trình, hành",
-    "size": 276,
-    "size_pct": 12.77,
-    "coherence_npmi": 0.1506,
-    "keywords": [
-      "công",
-      "thành",
-      "việc",
-      "trình",
-      "hành",
-      "gia",
-      "cơ",
-      "đồng",
-      "sau",
-      "viên"
-    ],
-    "keywords_scored": [
-      {
-        "term": "công",
-        "score": 0.057599
       },
       {
-        "term": "thành",
-        "score": 0.032734
-      },
-      {
-        "term": "việc",
-        "score": 0.032374
-      },
-      {
-        "term": "trình",
-        "score": 0.02525
-      },
-      {
-        "term": "hành",
-        "score": 0.022046
-      },
-      {
-        "term": "gia",
-        "score": 0.019508
-      },
-      {
-        "term": "cơ",
-        "score": 0.019335
-      },
-      {
-        "term": "đồng",
-        "score": 0.019087
-      },
-      {
-        "term": "sau",
-        "score": 0.018993
-      },
-      {
-        "term": "viên",
-        "score": 0.018114
-      }
-    ],
-    "representative_posts": [
-      {
-        "url": "https://www.threads.com/@quangdayfit_88/post/DfXC3DamZd7",
-        "posted_at": "2026-11-05T12:35:26.000000+00:00",
-        "cosine_sim_to_centroid": 0.732,
-        "text": "Tớ rất Tha thiết gửi các bạn Nghệ An đặc biệt là ở Thành Phố Vinh😭\nTớ đã gom hết vốn tích góp và vay mượn để mở một phòng tập ở 26 Phan Bội Châu - Vinh, cho chị e newbie có không gian tập luyện thoải mái. Nhưng vì mình k giỏi chốt gói và truyền thông nên chưa có khách nào cả 🥹 tớ sẽ trực tiếp kèm từng động tác hơi thở ,hướng dẫn chế độ ăn cá nhân, k có chi phí phát sinh, giá cố định chỉ 84k/buổi.\nTranslate\n\n1\n/\n2"
-      },
-      {
-        "url": "https://www.threads.com/@truongleinterlink/post/DfM0mbSDazT",
-        "posted_at": "2026-11-01T13:18:27.000000+00:00",
-        "cosine_sim_to_centroid": 0.7087,
-        "text": "InterLink dự kiến áp dụng mô hình xác minh có hỗ trợ AI nhằm phát hiện tài khoản giả mạo và hành vi gian lận. Mục tiêu là giảm kiểm tra thủ công và nâng cao tính minh bạch. Quy trình cuối cùng sẽ được Core Team công bố. #interlink #ITLG #ITL\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@leonardo_de_leo/post/DgfFrukkxF-",
-        "posted_at": "2026-12-03T12:05:25.000000+00:00",
-        "cosine_sim_to_centroid": 0.6998,
-        "text": "Làm đầu bếp, không phải chỉ nấu ăn hay nghiên cứu ẩm thực\nMình còn làm chắc phải 3-4-5 công việc cùng lúc liên quan ẩm thực: Đi quay Vtv, dạy nấu ăn, set up menu cho các nhà hàng, phát triển menu cho bệnh viện, bệnh nhân theo chế độ đặc biệt…\nNgoài ra thì còn làm diễn giả cho các chương trình nữa, ví dụ như đây:\nPhối hợp cùng Đại học sư phạm - Trường Kh tự nhiên và công nghệ\nChương trình Tìm hiểu doanh nghiệp lớn trong ngành FMCG - rất phù hợp với các b sinh viên ngành hoá - thực phẩm.\nTranslate"
-      }
-    ]
-  },
-  {
-    "cluster_id": 4,
-    "topic_label": "C4: học, sinh, lớp, trường, học sinh",
-    "size": 162,
-    "size_pct": 7.5,
-    "coherence_npmi": 0.278,
-    "keywords": [
-      "học",
-      "sinh",
-      "lớp",
-      "trường",
-      "học sinh",
-      "đại học",
-      "thi",
-      "thêm",
-      "dạy",
-      "viên"
-    ],
-    "keywords_scored": [
-      {
-        "term": "học",
-        "score": 0.176203
-      },
-      {
-        "term": "sinh",
-        "score": 0.037732
-      },
-      {
-        "term": "lớp",
-        "score": 0.034163
-      },
-      {
-        "term": "trường",
-        "score": 0.033374
-      },
-      {
-        "term": "học sinh",
-        "score": 0.032094
-      },
-      {
-        "term": "đại học",
-        "score": 0.029994
-      },
-      {
-        "term": "thi",
-        "score": 0.028175
-      },
-      {
-        "term": "thêm",
-        "score": 0.024452
-      },
-      {
-        "term": "dạy",
-        "score": 0.023363
-      },
-      {
-        "term": "viên",
-        "score": 0.022676
-      }
-    ],
-    "representative_posts": [
-      {
-        "url": "https://www.threads.com/@_hfnah/post/Df4_hDgkg_7",
-        "posted_at": "2026-11-18T17:00:24.000000+00:00",
-        "cosine_sim_to_centroid": 0.8968,
-        "text": "ai noi học đc toán là học đc lý 11 bước ra đây coi\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@agsu_36/post/Dgel8n4o45-",
-        "posted_at": "2026-12-03T07:28:07.000000+00:00",
-        "cosine_sim_to_centroid": 0.8695,
-        "text": "Cả nhà cho e hỏi học HSK1 sẽ là học những gì vậy ạ , và nếu thi tới H4,5 thường học thi trong bao lâu v ạ #HSK\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@thenntruk/post/DfXh9qun8x8",
-        "posted_at": "2026-11-05T17:07:13.000000+00:00",
-        "cosine_sim_to_centroid": 0.857,
-        "text": "Học, học nữa, học mãi!\nTranslate"
-      }
-    ]
-  },
-  {
-    "cluster_id": 5,
-    "topic_label": "C5: mẹ, hà, nội, chúc, tay",
-    "size": 592,
-    "size_pct": 27.39,
-    "coherence_npmi": 0.0148,
-    "keywords": [
-      "mẹ",
-      "hà",
-      "nội",
-      "chúc",
-      "tay",
-      "hà nội",
-      "vui",
-      "bố",
-      "nhận",
-      "xe"
-    ],
-    "keywords_scored": [
-      {
-        "term": "mẹ",
-        "score": 0.032702
-      },
-      {
-        "term": "hà",
-        "score": 0.025762
-      },
-      {
-        "term": "nội",
-        "score": 0.024003
-      },
-      {
-        "term": "chúc",
-        "score": 0.02221
-      },
-      {
-        "term": "tay",
-        "score": 0.021306
-      },
-      {
-        "term": "hà nội",
-        "score": 0.020384
-      },
-      {
-        "term": "vui",
-        "score": 0.020303
-      },
-      {
-        "term": "bố",
-        "score": 0.020151
-      },
-      {
-        "term": "nhận",
-        "score": 0.019814
-      },
-      {
-        "term": "xe",
-        "score": 0.01867
-      }
-    ],
-    "representative_posts": [
-      {
-        "url": "https://www.threads.com/@sleepyphilia/post/DgjYw0EE8Jz",
-        "posted_at": "2026-12-05T04:09:06.000000+00:00",
-        "cosine_sim_to_centroid": 0.574,
-        "text": "Hàng đã chính thức về tay, nhưng vì 1 chút ngoo người mà không check lại bill, dẫn đến card nhận về thiếu bo góc 😭 Nhưng mọi người yên tâm là mình sẽ tỉa bo góc trước khi phát đến tay mọi người ạ, vì card bồi dày nên không bo vào thì nguy hiểm lắm.\nĐặc điểm nhận dạng: mình mặc quần bò, áo sơ mi kẻ vuông, cạp quần treo 2 cái bandana màu vàng và màu xanh ngọc ạ. Mình sẽ đi vi vu tất cả các booth, nên ai bắt được con pokemon này thì hãy túm mình lại để mói và trade nha 🥰\nTranslate\n\n1\n/\n2"
-      },
-      {
-        "url": "https://www.threads.com/@lychee_in_the_avoland/post/Dgh5pw6oKJl",
-        "posted_at": "2026-12-04T14:18:01.000000+00:00",
-        "cosine_sim_to_centroid": 0.5612,
-        "text": "Chiều các gai chã hơm hết cỡ, nâng tổng trọng lượng fibi bánh kẹo lên gần 5 kg, tức là khoảng hơn 2 kg each day nha, vẫn con bé áo tấc xanh lá và túi quà noel đỏ nhòa\n\n@standingbyber_\ntổ chức có đi chung kêu tui qua dúi tận tay nha bà\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@huong__oc/post/DgSmF8NEpg0",
-        "posted_at": "2026-11-28T15:38:30.000000+00:00",
-        "cosine_sim_to_centroid": 0.5583,
-        "text": "Cả nhà có biết đằng sau chiếc áo đỏ cháy sân khấu đó là cô ong thợ miệt mài làm khuy Ngũ Thân đau lưng 3 ngày liên tiếp hông 😭🥲🤟🥹\nTranslate"
-      }
-    ]
-  },
-  {
-    "cluster_id": 6,
-    "topic_label": "C6: nhà, máy, đường, xe, chạy",
-    "size": 149,
-    "size_pct": 6.89,
-    "coherence_npmi": 0.1075,
-    "keywords": [
-      "nhà",
-      "máy",
-      "đường",
-      "xe",
-      "chạy",
-      "tưởng",
-      "bé",
-      "gọi",
-      "to",
-      "đồ"
-    ],
-    "keywords_scored": [
-      {
-        "term": "nhà",
-        "score": 0.153635
-      },
-      {
-        "term": "máy",
-        "score": 0.027521
-      },
-      {
-        "term": "đường",
-        "score": 0.027163
-      },
-      {
-        "term": "xe",
-        "score": 0.026617
-      },
-      {
-        "term": "chạy",
-        "score": 0.026542
-      },
-      {
-        "term": "tưởng",
-        "score": 0.020173
-      },
-      {
-        "term": "bé",
-        "score": 0.018251
-      },
-      {
-        "term": "gọi",
-        "score": 0.01816
-      },
-      {
-        "term": "to",
-        "score": 0.016998
-      },
-      {
-        "term": "đồ",
-        "score": 0.016298
-      }
-    ],
-    "representative_posts": [
-      {
-        "url": "https://www.threads.com/@cola.cocaa/post/DfOdPEjAWpj",
-        "posted_at": "2026-11-02T04:32:45.000000+00:00",
-        "cosine_sim_to_centroid": 0.8576,
-        "text": "Trời ơi nhà t ai cũng nghiện món này, mà đắt nữa chứ :))) món này trên mâm nhà t xưa giờ mà tới giờ vẫn k dám ăn vì gắp thấy vẫn nguyên con rươi nhìn như con sâu, ghê😭\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@luyenwolke/post/DgQF5eAEk8d",
-        "posted_at": "2026-11-27T16:18:42.000000+00:00",
-        "cosine_sim_to_centroid": 0.8505,
-        "text": "Em chào các bác em về nhà em đây.\nTranslate"
-      },
-      {
-        "url": "https://www.threads.com/@_https.bellee__/post/DgK19vbgZna",
-        "posted_at": "2026-11-25T15:23:16.000000+00:00",
-        "cosine_sim_to_centroid": 0.8427,
-        "text": "Có ai ở Q7 mấy đường số gần Nguyễn Thị Thập mà nhà bị rung lắc k ạ? Đặc biệt là buổi tối, chỗ mình cũng k gần NVL lắm nên cũng k nghĩ là do xe lớn chạy qua gây rung lắc. Hay là do đặc trưng nền đất ở đây yếu vậy ạ? Mình mới ở 1 chỗ th nên cũng k biết mấy chỗ khác như nào. Lâu lâu nhà cứ rung lắc cũng sợ đang ngủ thì sập nhà 🥲\nTranslate"
-      }
-    ]
-  },
-  {
-    "cluster_id": 7,
-    "topic_label": "C7: mua, nghìn, giá, ngon, trà",
-    "size": 242,
-    "size_pct": 11.2,
-    "coherence_npmi": 0.2431,
-    "keywords": [
-      "mua",
-      "nghìn",
-      "giá",
-      "ngon",
-      "trà",
-      "sữa",
-      "bán",
-      "rẻ",
-      "bánh",
-      "thơm"
-    ],
-    "keywords_scored": [
-      {
-        "term": "mua",
-        "score": 0.072037
-      },
-      {
-        "term": "nghìn",
-        "score": 0.065772
-      },
-      {
-        "term": "giá",
-        "score": 0.045323
-      },
-      {
-        "term": "ngon",
-        "score": 0.042103
-      },
-      {
-        "term": "trà",
-        "score": 0.035171
-      },
-      {
-        "term": "sữa",
-        "score": 0.031746
-      },
-      {
-        "term": "bán",
-        "score": 0.029022
-      },
-      {
-        "term": "rẻ",
-        "score": 0.027722
-      },
-      {
-        "term": "bánh",
-        "score": 0.025912
-      },
-      {
-        "term": "thơm",
-        "score": 0.024581
-      }
-    ],
-    "representative_posts": [
-      {
-        "url": "https://www.threads.com/@hayhohahahaha/post/DfWpCMnnQQq",
-        "posted_at": "2026-11-05T08:49:46.000000+00:00",
-        "cosine_sim_to_centroid": 0.8263,
-        "text": "Thực sự là với 45k được nhiêu đây cốt thôi hả Phê La ơi???😃 cốc này không hề bị đổ vì nếu đổ cái nắp cốc đã tèm nhem rồi😬 đó giờ mua Phê La toàn mua trà sữa và thấy cũng k tệ. Nay ngựa ngựa ún Espresso mở ra mà xịt keo🙂‍↕️\nTranslate\n\n1\n/\n3"
-      },
-      {
-        "url": "https://www.threads.com/@bunbovotri/post/DfE52sCE7f_",
-        "posted_at": "2026-10-29T11:30:25.000000+00:00",
-        "cosine_sim_to_centroid": 0.7923,
-        "text": "Đù má 4 hộp 76k\nLúc nào giàu có lắm ms dám mua 2 vỉ về ăn\nNó ngon điên lên được"
-      },
-      {
-        "url": "https://www.threads.com/@deal.ngon.gia.hoi/post/DgtgviiEtpY",
-        "posted_at": "2026-12-09T02:31:15.000000+00:00",
-        "cosine_sim_to_centroid": 0.7389,
-        "text": "Bài phốt đã bị xóa nhưng toai vẫn tiếp tục update cho bà con là Silkwell mua ở siêu thị rẻ hơn shopee nhé. 109k 2 bịch 10 cuộn có lõi. Sàn bán 144k chưa kể ship. Có Bless You, Tempo cũng ok mà giá cao hơn. Rẻ có Premier cũng rất ok\nTranslate"
+        "url": "https://www.threads.com/@batmanbeyond8/post/DfNAQxvH73g",
+        "posted_at": "2026-11-01T15:00:20.000000+00:00",
+        "cosine_sim_to_centroid": 0.8967,
+        "text": "VN có đầy mấy vụ kiểu này btw\nTranslate"
       }
     ]
   },
   {
     "cluster_id": 8,
-    "topic_label": "C8: da, xin, dầu, mụn, nền",
-    "size": 105,
-    "size_pct": 4.86,
-    "coherence_npmi": 0.1549,
+    "topic_label": "C8: hà, nội, hà nội, đông, mùa",
+    "size": 85,
+    "size_pct": 3.2,
+    "coherence_npmi": 0.0422,
     "keywords": [
-      "da",
-      "xin",
-      "dầu",
-      "mụn",
-      "nền",
-      "kem",
-      "da dầu",
-      "mặt",
-      "hợp",
-      "tóc"
+      "hà",
+      "nội",
+      "hà nội",
+      "đông",
+      "mùa",
+      "mùa đông",
+      "huy",
+      "an huy",
+      "đẹp",
+      "lạnh"
     ],
     "keywords_scored": [
       {
-        "term": "da",
-        "score": 0.130968
+        "term": "hà",
+        "score": 0.142313
       },
       {
-        "term": "xin",
-        "score": 0.112002
+        "term": "nội",
+        "score": 0.128861
       },
       {
-        "term": "dầu",
-        "score": 0.058961
+        "term": "hà nội",
+        "score": 0.114478
       },
       {
-        "term": "mụn",
-        "score": 0.054273
+        "term": "đông",
+        "score": 0.04348
       },
       {
-        "term": "nền",
-        "score": 0.037771
+        "term": "mùa",
+        "score": 0.037752
       },
       {
-        "term": "kem",
-        "score": 0.036222
+        "term": "mùa đông",
+        "score": 0.03118
       },
       {
-        "term": "da dầu",
-        "score": 0.034985
+        "term": "huy",
+        "score": 0.02869
       },
       {
-        "term": "mặt",
-        "score": 0.034795
+        "term": "an huy",
+        "score": 0.025898
       },
       {
-        "term": "hợp",
-        "score": 0.034579
+        "term": "đẹp",
+        "score": 0.025473
       },
       {
-        "term": "tóc",
-        "score": 0.033017
+        "term": "lạnh",
+        "score": 0.024502
       }
     ],
     "representative_posts": [
       {
-        "url": "https://www.threads.com/@_htgazzz/post/DgtvDMQmJHm",
-        "posted_at": "2026-12-09T04:36:16.000000+00:00",
-        "cosine_sim_to_centroid": 0.8996,
-        "text": "Xin tuýp trị mụn ẩn kèm thâm mụn để lại ạ\nTranslate"
+        "url": "https://www.threads.com/@huientoof/post/DfY7odnAU1L",
+        "posted_at": "2026-11-06T06:10:46.000000+00:00",
+        "cosine_sim_to_centroid": 0.9281,
+        "text": "tháng 11 Hà Nội thì nắng chang chang và tôi vẫn còn họng để ăn bingsu 🤧\nthu đông Hà Nội ơi huhuuuuu\nTranslate"
       },
       {
-        "url": "https://www.threads.com/@hongtaurus.05/post/DgxUchLk8Wx",
-        "posted_at": "2026-12-10T14:00:45.000000+00:00",
-        "cosine_sim_to_centroid": 0.8582,
-        "text": "Chị em ơi, da dầu/hỗn hợp thì nên phun mày hay hairstroke để vừa tự nhiên vừa bền màu ạ? Ai làm rồi cho mình xin ít review thật & địa chỉ uy tín ở TP.HCM với nha!\nTranslate"
+        "url": "https://www.threads.com/@cm.trj/post/DfrwS7mHRKM",
+        "posted_at": "2026-11-13T13:37:16.000000+00:00",
+        "cosine_sim_to_centroid": 0.9126,
+        "text": "Thủ đô những ngày trong trẻo trong tiết trời se lạnh 🍂\nTranslate\nHà Nội"
       },
       {
-        "url": "https://www.threads.com/@mtr__023/post/DgxVWpZk1-h",
-        "posted_at": "2026-12-10T14:08:41.000000+00:00",
-        "cosine_sim_to_centroid": 0.8548,
-        "text": "mn ơi, cho em xin tips trị thâm mụn với ạ huhu😭em mún da đẹp ăn tết😔\nTranslate"
+        "url": "https://www.threads.com/@phalinnnnn/post/DgdJ4eFH5DO",
+        "posted_at": "2026-12-02T18:03:38.000000+00:00",
+        "cosine_sim_to_centroid": 0.8773,
+        "text": "thời tiết Hà Nội thực sự nóng tới mức năm nay không ai nhắc về áo sweater vào ngày 3 tháng 12 nữa\nTranslate"
       }
     ]
   },
   {
     "cluster_id": 9,
-    "topic_label": "C9: ảnh, đẹp, chụp, chụp ảnh, hình",
-    "size": 139,
-    "size_pct": 6.43,
-    "coherence_npmi": 0.2062,
+    "topic_label": "C9: mẹ, bố, bố mẹ, trai, nhà",
+    "size": 101,
+    "size_pct": 3.81,
+    "coherence_npmi": 0.1269,
     "keywords": [
-      "ảnh",
-      "đẹp",
-      "chụp",
-      "chụp ảnh",
-      "hình",
+      "mẹ",
+      "bố",
+      "bố mẹ",
       "trai",
-      "tấm",
-      "máy",
-      "tấm ảnh",
-      "đẹp trai"
+      "nhà",
+      "mừng",
+      "chúc",
+      "chồng",
+      "cha",
+      "thành"
     ],
     "keywords_scored": [
       {
-        "term": "ảnh",
-        "score": 0.118128
+        "term": "mẹ",
+        "score": 0.200421
       },
       {
-        "term": "đẹp",
-        "score": 0.098674
+        "term": "bố",
+        "score": 0.099718
       },
       {
-        "term": "chụp",
-        "score": 0.092062
-      },
-      {
-        "term": "chụp ảnh",
-        "score": 0.038577
-      },
-      {
-        "term": "hình",
-        "score": 0.033924
+        "term": "bố mẹ",
+        "score": 0.050235
       },
       {
         "term": "trai",
-        "score": 0.026973
+        "score": 0.034992
       },
       {
-        "term": "tấm",
-        "score": 0.025475
+        "term": "nhà",
+        "score": 0.028424
       },
       {
-        "term": "máy",
-        "score": 0.024658
+        "term": "mừng",
+        "score": 0.02587
       },
       {
-        "term": "tấm ảnh",
-        "score": 0.020988
+        "term": "chúc",
+        "score": 0.025453
       },
       {
-        "term": "đẹp trai",
-        "score": 0.020988
+        "term": "chồng",
+        "score": 0.025159
+      },
+      {
+        "term": "cha",
+        "score": 0.022822
+      },
+      {
+        "term": "thành",
+        "score": 0.022655
       }
     ],
     "representative_posts": [
       {
-        "url": "https://www.threads.com/@_hthuog_g/post/DgKw0K9EXon",
-        "posted_at": "2026-11-25T14:38:16.000000+00:00",
-        "cosine_sim_to_centroid": 0.876,
-        "text": "Đi về chỉ lãi đc bọn chụp ảnh đẹp\nTranslate"
+        "url": "https://www.threads.com/@kimnga2/post/DgaJsV4iVsL",
+        "posted_at": "2026-12-01T14:04:15.000000+00:00",
+        "cosine_sim_to_centroid": 0.9317,
+        "text": "🥰 Mẹ ho cả ngày lẫn đêm, con trai tự lên mạng tìm hiểu rồi vào bếp làm gừng, tắc, mật ong cho mẹ.\n❤️ Một chút quan tâm thôi cũng đủ làm mẹ ấm lòng!\n😂 Tiện đây, mẹ xin phép tuyển dâu luôn nhé! Tiêu chí: biết thương chồng, còn biết chăm bố mẹ thì con trai đã làm gương sẵn rồi! 🤣❤\nTranslate"
       },
       {
-        "url": "https://www.threads.com/@tuanismetoichoiii/post/DgFyIEtEjHd",
-        "posted_at": "2026-11-23T16:13:31.000000+00:00",
-        "cosine_sim_to_centroid": 0.824,
-        "text": "Các bạn lo lắng đi check-in một mình buồn?\nCác bạn sợ ra ấy chụp ảnh thì không có ảnh up mxh.\nYên tâm, mình đợi các cậu ra chụp nhó. Mình ở ngay đó đừng ngại nhờ nhén. Hình chưa đẹp, chưa ưng thì không cho về.\nNgoài ra nếu như muốn thì các bạn có thể ủng hộ các chú chụp máy cơ ở ngoài Bưu Điện nhé\nCòn không thì mình sẽ ra ngồi gần chiếc Xích Lô, thấy mình cứ “Bạn ơi, bạn có thể…” là okey thôi. Đừng ngại, ngại là không có hình mang về đâu.\nMấy ông, mấy bà ồn lên cho tui.\nTui đợi ae Homie\nTranslate\n\n1\n/\n2"
+        "url": "https://www.threads.com/@_lodann/post/DfRhocOo9D1",
+        "posted_at": "2026-11-03T09:08:53.000000+00:00",
+        "cosine_sim_to_centroid": 0.8602,
+        "text": "Mẹ ơi, con xin lỗi mẹ ......\nTranslate"
       },
       {
-        "url": "https://www.threads.com/@huonggiang_0397/post/DgH_b6Okz3j",
-        "posted_at": "2026-11-24T12:48:18.000000+00:00",
-        "cosine_sim_to_centroid": 0.8017,
-        "text": "Trai đẹp Lê Quang Hùng MasterD xả ảnh 5 năm trước mới 18 tuổi nói gì e cũng tin\nMình cùng tuổi mới đây 23 tuổi nữa rồi 🤣\nTrai trẻ đẹp thế này nói gì cũng đúng tại tự biết mình đẹp ,xả ảnh ở đây nè\nfacebook.com/share…\nTranslate"
+        "url": "https://www.threads.com/@nbl_001/post/DfE1oFQGjiP",
+        "posted_at": "2026-10-29T10:53:28.000000+00:00",
+        "cosine_sim_to_centroid": 0.8438,
+        "text": "Vkl tao vừa bóc trúng miếng lay’s to nhất con mẹ nó giới bim bim luon\nTranslate"
+      }
+    ]
+  },
+  {
+    "cluster_id": 10,
+    "topic_label": "C10: bài, trình, dụng, việc, hành",
+    "size": 378,
+    "size_pct": 14.24,
+    "coherence_npmi": 0.1704,
+    "keywords": [
+      "bài",
+      "trình",
+      "dụng",
+      "việc",
+      "hành",
+      "hiểu",
+      "thành",
+      "nghiệm",
+      "hiện",
+      "tại"
+    ],
+    "keywords_scored": [
+      {
+        "term": "bài",
+        "score": 0.020606
+      },
+      {
+        "term": "trình",
+        "score": 0.01909
+      },
+      {
+        "term": "dụng",
+        "score": 0.017906
+      },
+      {
+        "term": "việc",
+        "score": 0.017083
+      },
+      {
+        "term": "hành",
+        "score": 0.017062
+      },
+      {
+        "term": "hiểu",
+        "score": 0.016625
+      },
+      {
+        "term": "thành",
+        "score": 0.016433
+      },
+      {
+        "term": "nghiệm",
+        "score": 0.016187
+      },
+      {
+        "term": "hiện",
+        "score": 0.015838
+      },
+      {
+        "term": "tại",
+        "score": 0.015397
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@acupofdumbb/post/DfLxVg_E59P",
+        "posted_at": "2026-11-01T03:30:40.000000+00:00",
+        "cosine_sim_to_centroid": 0.7719,
+        "text": "cái kiểu chào này nó thể hiện sự thượng đẳng của thằng hitler khi nó tiến hành holocaust - diệt chủng, cái tội ác nhân loại ghê tởm nhất. mà đéo hiểu sao cái bọn loi nhoi mới lớn thích cái trò này lắm cơ\nTranslate\n\n1\n/\n2"
+      },
+      {
+        "url": "https://www.threads.com/@dragon.21431696/post/DgVKC5BCYnr",
+        "posted_at": "2026-11-29T15:31:08.000000+00:00",
+        "cosine_sim_to_centroid": 0.7445,
+        "text": "Nhiều ae chưa hiểu vấn đề nên cứu kêu Viettel cung cấp Internet Starlink giá cao và mạng lỏ😅 Mà thực tế thì cái này dùng cho vùng sâu vùng xa hải đảo là chủ yếu, nơi khó đặt hạ tầng, trạm sóng. Còn đa số ae ở nội thành, nông thôn có điều kiện dùng mạng cáp quang sẵn đầy nên tất nhiên nó phải hơn chứ\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@hanathichhat/post/DfsCnVVkgcw",
+        "posted_at": "2026-11-13T16:17:21.000000+00:00",
+        "cosine_sim_to_centroid": 0.7389,
+        "text": "Sự tự tin đôi khi không đến từ việc chúng ta giỏi sẵn một điều gì đó, mà đến từ quá trình kiên trì làm quen với nó.\nNếu bạn luôn cảm thấy lúng túng khi cất giọng, không biết phải thể hiện thế nào hoặc thường xuyên né tránh những lúc phải hát trước mọi người, hãy thử bắt đầu từ những bước nhỏ.\nMình nhận hướng dẫn thanh nhạc online cho người mới, cùng bạn cải thiện kỹ năng và làm quen với việc thể hiện giọng hát một cách thoải mái hơn.\nTranslate"
+      }
+    ]
+  },
+  {
+    "cluster_id": 11,
+    "topic_label": "C11: mua, ngon, trà, sữa, thử",
+    "size": 213,
+    "size_pct": 8.03,
+    "coherence_npmi": 0.2817,
+    "keywords": [
+      "mua",
+      "ngon",
+      "trà",
+      "sữa",
+      "thử",
+      "thơm",
+      "hạt",
+      "giá",
+      "bán",
+      "mùi"
+    ],
+    "keywords_scored": [
+      {
+        "term": "mua",
+        "score": 0.065529
+      },
+      {
+        "term": "ngon",
+        "score": 0.041432
+      },
+      {
+        "term": "trà",
+        "score": 0.039889
+      },
+      {
+        "term": "sữa",
+        "score": 0.036059
+      },
+      {
+        "term": "thử",
+        "score": 0.030147
+      },
+      {
+        "term": "thơm",
+        "score": 0.029831
+      },
+      {
+        "term": "hạt",
+        "score": 0.027166
+      },
+      {
+        "term": "giá",
+        "score": 0.02685
+      },
+      {
+        "term": "bán",
+        "score": 0.025285
+      },
+      {
+        "term": "mùi",
+        "score": 0.025267
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@jason.ng.hg/post/DgTxtiKo5kM",
+        "posted_at": "2026-11-29T02:39:16.000000+00:00",
+        "cosine_sim_to_centroid": 0.8273,
+        "text": "Uống dở lắm a ơi. Kiểu so A2 full cream $10.5/3l với sữa no name $1/L ấy.\nHồi mấy năm trước kiểm soát chưa chặt, các Kol bán cái sữa “Pháp” uống như nước lọc màu trắng 😗\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@empeiu_04/post/Dgu5OvmEzMy",
+        "posted_at": "2026-12-09T15:24:27.000000+00:00",
+        "cosine_sim_to_centroid": 0.8163,
+        "text": "Ê... có ai thấy mùi này quen hong??? t vừa ngửi em này là liên tưởng liền đến cái kẹo dâu Alpenliebe hồi nhỏ t hay ăn á. Đứa nào mê sữa tắm mùi ngọt thì fomo em Candy Divine này liền cho t. Mùi thơm kiểu kẹo dâu sữa, ngọt ngọt beo beo, cuốn đuynnn 🥰 bonus là chai tận 1,5kg to đùng mà giá chỉ hơn trăm cành thui ó =)))\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@thedelayedmonday/post/DgW3z6VoEzc",
+        "posted_at": "2026-11-30T07:30:17.000000+00:00",
+        "cosine_sim_to_centroid": 0.7949,
+        "text": "K dám gọi cốc trà sữa này healthy nhưng chắc chắn là yên tâm hơn đi mua bên ngoài, mà độ ngon 19110 mẹ bỉm hay mẹ bầu tđtk có thể thử và tự điều chỉnh lượng trà:đường theo sở thích nha!\n- Trà: 25g (gu chát lòi mắt) t dùng trà Ô long của Quốc Lộc, ngon phết (chồng t mua cafe bên này hay đc tặng sample trà)\n- đường thốt nốt dạng viên 15g thêm đá là vừa (tương đương gọi 30-50% đường)\n- Sữa Meiji lactose free (ít calo phết mà ngon, t mua hoả tốc xoppe): 300ml\n- k có 🦵🏻🐃 dùng tạm thạch đen\nTranslate\n\n1\n/\n2"
+      }
+    ]
+  },
+  {
+    "cluster_id": 12,
+    "topic_label": "C12: nghìn, giá, bán, bánh, mua",
+    "size": 94,
+    "size_pct": 3.54,
+    "coherence_npmi": 0.1052,
+    "keywords": [
+      "nghìn",
+      "giá",
+      "bán",
+      "bánh",
+      "mua",
+      "khách",
+      "kính",
+      "rẻ",
+      "ship",
+      "dừa"
+    ],
+    "keywords_scored": [
+      {
+        "term": "nghìn",
+        "score": 0.22291
+      },
+      {
+        "term": "giá",
+        "score": 0.056768
+      },
+      {
+        "term": "bán",
+        "score": 0.033926
+      },
+      {
+        "term": "bánh",
+        "score": 0.032548
+      },
+      {
+        "term": "mua",
+        "score": 0.027093
+      },
+      {
+        "term": "khách",
+        "score": 0.027062
+      },
+      {
+        "term": "kính",
+        "score": 0.025136
+      },
+      {
+        "term": "rẻ",
+        "score": 0.024778
+      },
+      {
+        "term": "ship",
+        "score": 0.02425
+      },
+      {
+        "term": "dừa",
+        "score": 0.02334
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@quynhdo3059/post/DfEdYQ_mQEX",
+        "posted_at": "2026-10-29T07:21:36.000000+00:00",
+        "cosine_sim_to_centroid": 0.9404,
+        "text": "bán ly này 59k mà k thấy ngại hả bà highlands\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@maimy.25/post/Dg1x1uimPrx",
+        "posted_at": "2026-12-12T07:34:34.000000+00:00",
+        "cosine_sim_to_centroid": 0.9301,
+        "text": "Ê ý là... Redchamber ơi 156k ....\nT săn trên OlalaTeam sàn 🍊 nha mấy mom 🥹\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@linkfshrr/post/DfTcJBKkjCv",
+        "posted_at": "2026-11-04T02:59:23.000000+00:00",
+        "cosine_sim_to_centroid": 0.9288,
+        "text": "100k sơ mi 400k còn hay chứ đây đi 200k một con cami cũ rích rồi quần 700-1tr =))) dbt đang đi thrift hay vô store nưa\nTranslate"
+      }
+    ]
+  },
+  {
+    "cluster_id": 13,
+    "topic_label": "C13: da, dầu, mụn, gội, mặt",
+    "size": 78,
+    "size_pct": 2.94,
+    "coherence_npmi": 0.2385,
+    "keywords": [
+      "da",
+      "dầu",
+      "mụn",
+      "gội",
+      "mặt",
+      "da dầu",
+      "dầu gội",
+      "tẩy",
+      "kem",
+      "khô"
+    ],
+    "keywords_scored": [
+      {
+        "term": "da",
+        "score": 0.188434
+      },
+      {
+        "term": "dầu",
+        "score": 0.106967
+      },
+      {
+        "term": "mụn",
+        "score": 0.095513
+      },
+      {
+        "term": "gội",
+        "score": 0.057724
+      },
+      {
+        "term": "mặt",
+        "score": 0.053273
+      },
+      {
+        "term": "da dầu",
+        "score": 0.046813
+      },
+      {
+        "term": "dầu gội",
+        "score": 0.046813
+      },
+      {
+        "term": "tẩy",
+        "score": 0.041743
+      },
+      {
+        "term": "kem",
+        "score": 0.040111
+      },
+      {
+        "term": "khô",
+        "score": 0.037981
+      }
+    ],
+    "representative_posts": [
+      {
+        "url": "https://www.threads.com/@xoai3003_/post/Dgu4NFXEwKc",
+        "posted_at": "2026-12-09T15:15:30.000000+00:00",
+        "cosine_sim_to_centroid": 0.9556,
+        "text": "da hỗn hợp thiên dầu ,nhiều mụn thâm nên dùng mặt nạ nào ạ,k seeding\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@chamuhiiii/post/DgxVHWYkjeU",
+        "posted_at": "2026-12-10T14:06:36.000000+00:00",
+        "cosine_sim_to_centroid": 0.9483,
+        "text": "Da e dạ mụn ẩn li ti nhiều da dầu chì hơi nóng tí là đồ mồ hôi tưc đâu từ mặt rất nhiều da dầu dùng cushion nayd ok k ạ\nTranslate"
+      },
+      {
+        "url": "https://www.threads.com/@ngochaine123/post/DgtdYPyF1qk",
+        "posted_at": "2026-12-09T02:01:51.000000+00:00",
+        "cosine_sim_to_centroid": 0.9401,
+        "text": "ai rcm cho tui kem chống nắng phù hợp với da dầu vớii\nTranslate"
       }
     ]
   }

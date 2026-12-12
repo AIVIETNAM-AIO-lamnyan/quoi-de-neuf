@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from sklearn.manifold import TSNE
 
 from src.pipeline.evaluation import (
@@ -161,6 +162,11 @@ def run_baseline(
 
     # 2. Load stopwords & strip multi-word stop-phrases
     unigram_sw, phrase_sw = load_stopwords(stopwords_path)
+    if feat_cfg.get("english_stopwords", False):
+        # Posts can be English too (see preprocessing.languages)
+        english_sw = set(ENGLISH_STOP_WORDS) | set(feat_cfg.get("english_stopwords_extra", []))
+        english_sw -= set(feat_cfg.get("english_stopwords_exclude", []))
+        unigram_sw = sorted(set(unigram_sw) | english_sw)
     texts_cleaned = strip_stop_phrases(df[text_col].tolist(), phrase_sw)
 
     # 3. Vectorize (TF-IDF) + Reduce Dimensionality (TruncatedSVD) + L2 Normalize
