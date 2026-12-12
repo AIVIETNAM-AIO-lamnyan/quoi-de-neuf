@@ -135,18 +135,18 @@ Ngoài bài toán phân cụm tĩnh trên toàn bộ khoảng thời gian, dự 
 
 ```text
 quoi-de-neuf/
+├── config/
+├── results/
 ├── data/
 │   ├── data.csv              # Dữ liệu bài viết Threads đã thu thập (1,300 dòng)
 │   └── data.json             # Placeholder dữ liệu định dạng JSON
 ├── docs/
 ├── saved_model/
-│   └── README.md             # Nơi lưu trữ mô hình và artifact sau huấn luyện
 ├── src/
+|   ├── analyize/
 │   ├── data/                 # Module đọc và tiền xử lý dữ liệu
 │   ├── pipeline/             # Pipeline vector hóa, phân cụm, trích xuất từ khóa & đánh giá
-│   ├── script/
-│   │   └── train.sh          # Script chạy huấn luyện thực nghiệm
-│   └── notebook.ipynb        # Notebook thử nghiệm và trực quan hóa
+├── script/
 ├── .gitignore
 └── README.md
 ```

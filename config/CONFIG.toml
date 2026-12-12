@@ -2,7 +2,6 @@
 # All code-level configs ([paths], [data], [features], [hyperparams], ...) live here.
 
 [project]
-experiment_name = "baseline_tfidf_svd_kmeans"
 random_state = 42
 
 [paths]
