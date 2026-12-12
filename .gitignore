@@ -1,9 +1,24 @@
-/saved_model
+# Data, models and local docs (regenerate with script/pipeline.sh and script/train.sh)
 /data
-*.tex
-.DS_Store
+/saved_model
 /docs
+*.tex
 
-/.venv/
+# Python
+.venv/
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/

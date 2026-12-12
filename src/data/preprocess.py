@@ -1,22 +1,45 @@
+import argparse
 import html
 import re
+import tomllib
 import unicodedata
 from pathlib import Path
 
 import emoji
 import pandas as pd
 
-# Paths relative to this file, so the script works from any working directory
-SRC_DIR = Path(__file__).resolve().parent  # src/data/
-INPUT = SRC_DIR / "combined.csv"
-OUTPUT = SRC_DIR / "preprocessed.csv"
-TEENCODE = SRC_DIR / "teencode.txt"
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
-df = pd.read_csv(INPUT)
+
+def resolve(path):
+    """Relative paths in the config or on the command line are relative to the repo root."""
+    path = Path(path)
+    return path if path.is_absolute() else REPO_ROOT / path
+
+
+parser = argparse.ArgumentParser(description="Clean the merged posts and keep Vietnamese ones.")
+parser.add_argument("--config", default="config/CONFIG.toml", help="Config file (default: config/CONFIG.toml)")
+parser.add_argument("--input", help="Merged CSV from concat.py (default: paths.combined_csv)")
+parser.add_argument("--output", help="Cleaned CSV to write (default: paths.input_csv)")
+parser.add_argument("--teencode", help="Tab-separated teencode dictionary (default: paths.teencode_file)")
+args = parser.parse_args()
+
+with open(resolve(args.config), "rb") as f:
+    config = tomllib.load(f)
+
+input_path = resolve(args.input or config["paths"]["combined_csv"])
+output_path = resolve(args.output or config["paths"]["input_csv"])
+teencode_path = resolve(args.teencode or config["paths"]["teencode_file"])
+RAW_COL = config["data"]["raw_text_column"]
+CLEAN_COL = config["data"]["text_column"]
+MIN_WORDS = config["preprocessing"]["min_words"]
+VI_THRESHOLD = config["preprocessing"]["vietnamese_threshold"]
+
+df = pd.read_csv(input_path)
 
 # Load teencode dictionary: {"ko": "không", "mik": "mình", ...}
 teencode = {}
-with open(TEENCODE, encoding="utf-8") as f:
+with open(teencode_path, encoding="utf-8") as f:
     for line in f:
         if "\t" in line:
             short, full = line.rstrip("\n").split("\t")
@@ -79,7 +102,7 @@ def clean(text):
     return text.strip()
 
 
-def is_vietnamese(text, threshold=0.2):
+def is_vietnamese(text, threshold=VI_THRESHOLD):
     # Share of words that contain a Vietnamese-only letter.
     # Vietnamese text: usually > 0.5. English/Indonesian/Chinese: ~0.
     words = re.findall(r"[^\W\d_]+", text.lower())
@@ -90,20 +113,20 @@ def is_vietnamese(text, threshold=0.2):
 
 
 # 1. Drop empty posts and exact duplicates
-df = df.dropna(subset=["text"])
-df = df[df["text"].str.strip() != ""]
-df = df.drop_duplicates(subset=["text"])
+df = df.dropna(subset=[RAW_COL])
+df = df[df[RAW_COL].str.strip() != ""]
+df = df.drop_duplicates(subset=[RAW_COL])
 
 # 2-8. Clean text
-df["clean_text"] = df["text"].apply(clean)
+df[CLEAN_COL] = df[RAW_COL].apply(clean)
 
 # 9. Keep only Vietnamese posts
-df = df[df["clean_text"].apply(is_vietnamese)]
+df = df[df[CLEAN_COL].apply(is_vietnamese)]
 
 # 10. Drop short posts: too little text to have a topic ("Hơi thất vọng.", "spam ạ")
-MIN_WORDS = 5
-df = df[df["clean_text"].str.split().str.len() >= MIN_WORDS]
+df = df[df[CLEAN_COL].str.split().str.len() >= MIN_WORDS]
 
-df.to_csv(OUTPUT, index=False)
+output_path.parent.mkdir(parents=True, exist_ok=True)
+df.to_csv(output_path, index=False)
 
-print(f"Preprocessing success! {len(df)} posts kept -> {OUTPUT}")
+print(f"Preprocessing success! {len(df)} posts kept -> {output_path}")

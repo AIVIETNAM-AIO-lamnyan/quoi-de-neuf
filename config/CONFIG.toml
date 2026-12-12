@@ -5,15 +5,22 @@
 random_state = 42
 
 [paths]
-input_csv = "src/data/preprocessed.csv"
+raw_data_dir = "data"                  # daily crawl CSVs (input of concat.py)
+raw_data_pattern = "*-*.csv"           # matches 3-11.csv, 12-12.csv, ... but not the outputs below
+combined_csv = "data/combined.csv"     # output of concat.py, input of preprocess.py
+input_csv = "data/preprocessed.csv"    # output of preprocess.py, input of the baseline
+teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"
 results_dir = "results/baseline"
 saved_model_dir = "saved_model/baseline"
 
 [data]
-text_column = "clean_text"
-fallback_text_column = "text"
-min_words = 5
+raw_text_column = "text"               # post text in the crawled CSVs
+text_column = "clean_text"             # cleaned text written by preprocess.py
+
+[preprocessing]
+min_words = 5                          # drop posts with fewer words after cleaning
+vietnamese_threshold = 0.2             # min share of words with Vietnamese-only letters
 
 [features.tfidf]
 ngram_range = [1, 2]
