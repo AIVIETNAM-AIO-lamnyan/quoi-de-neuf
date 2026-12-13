@@ -15,6 +15,26 @@ uv sync --directory config
 ./script/train.sh      # Chạy baseline (tự chạy pipeline.sh nếu chưa có data/preprocessed.csv)
 uv run --project config python -m src.analyze.plot_baseline   # Vẽ biểu đồ từ kết quả baseline
 ```
+
+### Chạy từng bước xử lý dữ liệu
+
+`script/pipeline.sh` chạy lần lượt 3 script dưới đây. Có thể chạy riêng từng script từ thư mục gốc của repo, **theo đúng thứ tự**:
+
+```bash
+uv run --project config src/data/concat.py       # 1. Gộp file CSV theo ngày
+uv run --project config src/data/preprocess.py   # 2. Làm sạch, giữ bài tiếng Việt và tiếng Anh
+uv run --project config src/data/split.py        # 3. Chia theo thời gian thành 3 fold và tập test
+```
+
+| Script | Đầu vào | Đầu ra | Tùy chọn |
+| :--- | :--- | :--- | :--- |
+| `concat.py` | `data/<ngày>-<tháng>.csv` | `data/combined.csv` | `--input-dir`, `--pattern`, `--output` |
+| `preprocess.py` | `data/combined.csv`, `src/data/teencode.txt` | `data/preprocessed.csv` (thêm cột `clean_text`, `lang`) | `--input`, `--output`, `--teencode` |
+| `split.py` | `data/preprocessed.csv` | `data/fold{1,2,3}_{train,val}.csv`, `data/test.csv` | `--input`, `--output-dir` |
+
+- Mọi đường dẫn và tham số (số từ tối thiểu, ngôn ngữ giữ lại, mốc ngày của từng fold, ...) nằm trong [`config/CONFIG.toml`](config/CONFIG.toml), ở các mục `[paths]`, `[data]`, `[preprocessing]` và `[split]`.
+- Tùy chọn dòng lệnh chỉ ghi đè config cho lần chạy đó, ví dụ: `uv run --project config src/data/preprocess.py --output data/preprocessed_new.csv`. Đường dẫn tương đối được tính từ thư mục gốc của repo.
+- Cả 3 script đều có `--config` để dùng file config khác, và `--help` để xem tất cả tùy chọn.
 ---
 
 ## 1. Mục tiêu dự án
