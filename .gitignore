@@ -1,4 +1,6 @@
 # Data, models and local docs (regenerate with script/pipeline.sh and script/train.sh)
+/data/*
+!/data/combined.csv
 /saved_model
 /docs
 *.tex

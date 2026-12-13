@@ -148,7 +148,7 @@ Ngoài bài toán phân cụm tĩnh trên toàn bộ khoảng thời gian, dự 
 
 ### Đầu vào (Inputs)
 
-- Các file CSV bài viết Threads theo từng ngày tại `data/` (ví dụ `data/3-11.csv`). Thư mục `data/` không được đưa lên git.
+- Các file CSV bài viết Threads theo từng ngày tại `data/` (ví dụ `data/3-11.csv`). Trong thư mục `data/`, chỉ `combined.csv` được đưa lên git.
 - Danh sách từ dừng (stopwords) tùy biến cho văn bản tiếng Việt trên Threads.
 - Cấu hình không gian siêu tham số và dải số cụm $N$ cho các họ mô hình phân cụm.
 
@@ -165,7 +165,7 @@ Ngoài bài toán phân cụm tĩnh trên toàn bộ khoảng thời gian, dự 
 quoi-de-neuf/
 ├── config/                   # CONFIG.toml, pyproject.toml, uv.lock
 ├── results/
-├── data/                     # Không có trong git
+├── data/                     # Chỉ combined.csv có trong git
 │   ├── <ngày>-<tháng>.csv    # Dữ liệu crawl theo từng ngày
 │   ├── combined.csv          # Tạo bởi concat.py
 │   ├── preprocessed.csv      # Tạo bởi preprocess.py, đầu vào của baseline
