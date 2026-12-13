@@ -5,15 +5,54 @@
 random_state = 42
 
 [paths]
-input_csv = "src/data/preprocessed.csv"
+raw_data_dir = "data"                  # daily crawl CSVs (input of concat.py)
+raw_data_pattern = "*-*.csv"           # matches 3-11.csv, 12-12.csv, ... but not the outputs below
+combined_csv = "data/combined.csv"     # output of concat.py, input of preprocess.py
+input_csv = "data/preprocessed.csv"    # output of preprocess.py, input of the baseline
+teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"
 results_dir = "results/baseline"
 saved_model_dir = "saved_model/baseline"
 
 [data]
-text_column = "clean_text"
-fallback_text_column = "text"
-min_words = 5
+raw_text_column = "text"               # post text in the crawled CSVs
+text_column = "clean_text"             # cleaned text written by preprocess.py
+language_column = "lang"               # language code written by preprocess.py ("vi", "en")
+
+[preprocessing]
+languages = ["vi", "en"]               # ISO 639-1 codes of posts to keep
+min_words = 5                          # drop posts with fewer words after cleaning
+vietnamese_threshold = 0.2             # min share of words with Vietnamese-only letters
+
+# Time-based split of paths.input_csv (see docs/data-split.md).
+# Days are whole local days in `timezone`, both ends inclusive. Posts outside every block are skipped.
+# Validation is the last 2 days of each fold, split by time (not random) so same-day topics don't leak.
+[split]
+output_dir = "data"                    # writes fold{i}_train.csv, fold{i}_val.csv, test.csv
+timezone = "Asia/Ho_Chi_Minh"
+date_column = "posted_at"
+test = ["2026-12-09", "2026-12-13"]
+
+[[split.folds]]
+train = ["2026-10-26", "2026-11-04"]
+val = ["2026-11-05", "2026-11-06"]
+
+[[split.folds]]
+train = ["2026-11-18", "2026-11-27"]
+val = ["2026-11-28", "2026-11-29"]
+
+[[split.folds]]
+train = ["2026-11-30", "2026-12-06"]
+val = ["2026-12-07", "2026-12-08"]
+
+[features]
+english_stopwords = true                    # add scikit-learn's English stopwords to stopwords_vi.txt
+english_stopwords_exclude = ["an", "may"]   # Vietnamese words in that list ("an toàn", "may mắn")
+# Pieces left when the tokenizer splits contractions at the apostrophe ("don't" -> "don", "I've" -> "ve")
+english_stopwords_extra = [
+    "ve", "ll", "re", "don", "didn", "doesn", "isn", "wasn", "weren", "aren", "couldn",
+    "wouldn", "shouldn", "won", "hasn", "haven", "hadn", "ain", "mustn", "needn",
+]
 
 [features.tfidf]
 ngram_range = [1, 2]

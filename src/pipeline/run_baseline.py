@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from sklearn.manifold import TSNE
 
 from src.pipeline.evaluation import (
@@ -151,20 +152,21 @@ def run_baseline(
     results_dir.mkdir(parents=True, exist_ok=True)
     saved_model_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Load dataset
+    # 1. Load dataset (already cleaned and filtered by src/data/preprocess.py)
     df = pd.read_csv(input_path)
     text_col = data_cfg["text_column"]
     if text_col not in df.columns:
-        text_col = data_cfg["fallback_text_column"]
-    df = df.dropna(subset=[text_col]).copy()
-    df[text_col] = df[text_col].astype(str).str.strip()
-    df = df[df[text_col] != ""].copy()
-
-    min_words = int(data_cfg.get("min_words", 5))
-    df = df[df[text_col].str.split().str.len() >= min_words].reset_index(drop=True)
+        raise ValueError(
+            f"Column '{text_col}' not found in {input_path}. Run script/pipeline.sh to generate it."
+        )
 
     # 2. Load stopwords & strip multi-word stop-phrases
     unigram_sw, phrase_sw = load_stopwords(stopwords_path)
+    if feat_cfg.get("english_stopwords", False):
+        # Posts can be English too (see preprocessing.languages)
+        english_sw = set(ENGLISH_STOP_WORDS) | set(feat_cfg.get("english_stopwords_extra", []))
+        english_sw -= set(feat_cfg.get("english_stopwords_exclude", []))
+        unigram_sw = sorted(set(unigram_sw) | english_sw)
     texts_cleaned = strip_stop_phrases(df[text_col].tolist(), phrase_sw)
 
     # 3. Vectorize (TF-IDF) + Reduce Dimensionality (TruncatedSVD) + L2 Normalize

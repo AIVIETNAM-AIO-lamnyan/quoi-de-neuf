@@ -7,6 +7,14 @@
 ```bash
 uv sync --directory config
 ```
+
+### Chạy nhanh
+
+```bash
+./script/pipeline.sh   # Gộp file CSV theo ngày, tiền xử lý và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}_{train,val}.csv, data/test.csv
+./script/train.sh      # Chạy baseline (tự chạy pipeline.sh nếu chưa có data/preprocessed.csv)
+uv run --project config python -m src.analyze.plot_baseline   # Vẽ biểu đồ từ kết quả baseline
+```
 ---
 
 ## 1. Mục tiêu dự án
@@ -32,7 +40,7 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 
 ### 2.1. Dữ liệu đầu vào và quy tắc tiền xử lý
 
-**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu tại [`data/data.csv`](data/data.csv) (hiện có **1.300 bài viết** với mốc `posted_at` từ `2026-05-25` đến `2026-11-23`).
+**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu theo từng ngày tại `data/<ngày>-<tháng>.csv` (ví dụ `data/3-11.csv`). [`script/pipeline.sh`](script/pipeline.sh) gộp chúng thành `data/combined.csv` (hiện có **3.093 bài viết**) và tiền xử lý thành `data/preprocessed.csv` (hiện có **2.654 bài viết tiếng Việt và tiếng Anh**: 2.256 `vi` + 398 `en`, với mốc `posted_at` từ `2026-05-25` đến `2026-12-12`).
 
 | Cột | Kiểu / Định dạng | Mô tả |
 | :--- | :--- | :--- |
@@ -65,7 +73,7 @@ Theo yêu cầu môn học về việc sử dụng các thuật toán Machine Le
 
 Pipeline thực nghiệm được chuẩn hóa theo 6 bước tuần tự:
 
-1. **Tiền xử lý dữ liệu:** Đọc [`data/data.csv`](data/data.csv), lọc bài thiếu ngữ cảnh, dọn artifact crawl, emoji nhiễu và stopwords.
+1. **Tiền xử lý dữ liệu:** Gộp các file `data/<ngày>-<tháng>.csv`, lọc bài thiếu ngữ cảnh, dọn artifact crawl, emoji nhiễu và stopwords.
 2. **Vector hóa & Giảm chiều:** Chuyển đổi văn bản sang không gian vector (`TF-IDF` + `TruncatedSVD`) nhằm giảm độ thưa và giữ thông tin ngữ nghĩa chính.
 3. **Huấn luyện & Tìm kiếm siêu tham số:** Chạy phân cụm trên các họ mô hình với từng không gian siêu tham số và dải giá trị số cụm $N$ khác nhau.
 4. **Đánh giá & Chọn cấu hình tối ưu:** Chấm điểm toàn bộ cấu hình bằng bộ độ đo phân cụm không giám sát để chọn ra cấu hình tốt nhất cho mỗi họ mô hình.
@@ -120,7 +128,7 @@ Ngoài bài toán phân cụm tĩnh trên toàn bộ khoảng thời gian, dự 
 
 ### Đầu vào (Inputs)
 
-- Tập dữ liệu bài viết Threads dạng CSV tại [`data/data.csv`](data/data.csv) (hoặc JSON tại [`data/data.json`](data/data.json)).
+- Các file CSV bài viết Threads theo từng ngày tại `data/` (ví dụ `data/3-11.csv`). Thư mục `data/` không được đưa lên git.
 - Danh sách từ dừng (stopwords) tùy biến cho văn bản tiếng Việt trên Threads.
 - Cấu hình không gian siêu tham số và dải số cụm $N$ cho các họ mô hình phân cụm.
 
@@ -129,24 +137,26 @@ Ngoài bài toán phân cụm tĩnh trên toàn bộ khoảng thời gian, dự 
 - Bảng so sánh các độ đo phân cụm (Silhouette Cosine, DBI, CH, Inertia) giữa các họ mô hình và siêu tham số.
 - Danh sách $N$ cụm tối ưu kèm Top-$K$ từ khóa `c-TF-IDF`, điểm Topic Coherence ($C_v$/NPMI) và Topic Diversity.
 - Bảng tổng hợp kết quả thẩm định mẫu 10% (thủ công / LLM).
-- File trọng số/artifact mô hình lưu tại [`saved_model/`](saved_model/README.md) và các biểu đồ trực quan hóa cụm 2D/3D.
+- File trọng số/artifact mô hình lưu tại `saved_model/` (không có trong git, tạo bởi `script/train.sh`) và các biểu đồ trực quan hóa cụm 2D/3D.
 
 ### Cấu trúc thư mục
 
 ```text
 quoi-de-neuf/
-├── config/
+├── config/                   # CONFIG.toml, pyproject.toml, uv.lock
 ├── results/
-├── data/
-│   ├── data.csv              # Dữ liệu bài viết Threads đã thu thập (1,300 dòng)
-│   └── data.json             # Placeholder dữ liệu định dạng JSON
+├── data/                     # Không có trong git
+│   ├── <ngày>-<tháng>.csv    # Dữ liệu crawl theo từng ngày
+│   ├── combined.csv          # Tạo bởi concat.py
+│   ├── preprocessed.csv      # Tạo bởi preprocess.py, đầu vào của baseline
+│   ├── fold{1,2,3}_{train,val}.csv, test.csv   # Tạo bởi split.py (chia theo thời gian)
 ├── docs/
 ├── saved_model/
 ├── src/
-|   ├── analyize/
-│   ├── data/                 # Module đọc và tiền xử lý dữ liệu
+│   ├── analyze/              # Vẽ biểu đồ từ kết quả baseline
+│   ├── data/                 # concat.py, preprocess.py, split.py, teencode.txt
 │   ├── pipeline/             # Pipeline vector hóa, phân cụm, trích xuất từ khóa & đánh giá
-├── script/
+├── script/                   # pipeline.sh, train.sh
 ├── .gitignore
 └── README.md
 ```

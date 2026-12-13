@@ -1,61 +1,140 @@
 {
   "experiment_name": "baseline_tfidf_svd_kmeans",
-  "timestamp": "2026-12-12T00:25:45+0700",
-  "elapsed_sec": 8.731,
+  "timestamp": "2026-12-13T02:59:07+0700",
+  "elapsed_sec": 15.015,
   "dataset": {
-    "input_csv": "src/data/preprocessed.csv",
+    "input_csv": "data/preprocessed.csv",
     "text_column_used": "clean_text",
-    "n_posts": 2161,
+    "n_posts": 2654,
     "posted_at_min": "2026-05-25T17:22:06.000000+00:00",
-    "posted_at_max": "2026-12-10T14:23:57.000000+00:00"
+    "posted_at_max": "2026-12-12T17:11:08.000000+00:00"
   },
   "features": {
-    "tfidf_vocab_size": 3112,
+    "tfidf_vocab_size": 3692,
     "ngram_range": [
       1,
       2
     ],
     "svd_components": 50,
-    "svd_explained_variance_ratio": 0.1446,
+    "svd_explained_variance_ratio": 0.1267,
     "l2_normalized": true,
     "pca_2d_explained_variance_ratio": [
-      0.0347,
-      0.0316
+      0.0722,
+      0.0319
     ]
   },
   "best_model": {
-    "k": 10,
+    "k": 14,
     "algorithm": "KMeans",
     "init": "k-means++",
-    "silhouette_cosine": 0.0903,
-    "davies_bouldin": 3.7653,
-    "calinski_harabasz": 42.31,
-    "inertia": 1670.1843,
-    "intra_cluster_cosine": 0.5166,
-    "topic_diversity": 0.95,
-    "topic_coherence_npmi": 0.1677,
-    "composite_score": 0.7291,
-    "min_cluster_size": 97,
-    "max_cluster_size": 592,
-    "balance_ratio": 0.1639
+    "silhouette_cosine": 0.1462,
+    "davies_bouldin": 3.1699,
+    "calinski_harabasz": 64.18,
+    "inertia": 1838.2438,
+    "intra_cluster_cosine": 0.5897,
+    "topic_diversity": 0.9214,
+    "topic_coherence_npmi": 0.147,
+    "composite_score": 0.7898,
+    "min_cluster_size": 78,
+    "max_cluster_size": 612,
+    "balance_ratio": 0.1275
   },
   "config": {
     "project": {
-      "experiment_name": "baseline_tfidf_svd_kmeans",
       "random_state": 42
     },
     "paths": {
-      "input_csv": "src/data/preprocessed.csv",
+      "raw_data_dir": "data",
+      "raw_data_pattern": "*-*.csv",
+      "combined_csv": "data/combined.csv",
+      "input_csv": "data/preprocessed.csv",
+      "teencode_file": "src/data/teencode.txt",
       "stopwords_file": "src/pipeline/stopwords_vi.txt",
       "results_dir": "results/baseline",
       "saved_model_dir": "saved_model/baseline"
     },
     "data": {
+      "raw_text_column": "text",
       "text_column": "clean_text",
-      "fallback_text_column": "text",
-      "min_words": 5
+      "language_column": "lang"
+    },
+    "preprocessing": {
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "min_words": 5,
+      "vietnamese_threshold": 0.2
+    },
+    "split": {
+      "output_dir": "data",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "date_column": "posted_at",
+      "test": [
+        "2026-12-09",
+        "2026-12-13"
+      ],
+      "folds": [
+        {
+          "train": [
+            "2026-10-26",
+            "2026-11-04"
+          ],
+          "val": [
+            "2026-11-05",
+            "2026-11-06"
+          ]
+        },
+        {
+          "train": [
+            "2026-11-18",
+            "2026-11-27"
+          ],
+          "val": [
+            "2026-11-28",
+            "2026-11-29"
+          ]
+        },
+        {
+          "train": [
+            "2026-11-30",
+            "2026-12-06"
+          ],
+          "val": [
+            "2026-12-07",
+            "2026-12-08"
+          ]
+        }
+      ]
     },
     "features": {
+      "english_stopwords": true,
+      "english_stopwords_exclude": [
+        "an",
+        "may"
+      ],
+      "english_stopwords_extra": [
+        "ve",
+        "ll",
+        "re",
+        "don",
+        "didn",
+        "doesn",
+        "isn",
+        "wasn",
+        "weren",
+        "aren",
+        "couldn",
+        "wouldn",
+        "shouldn",
+        "won",
+        "hasn",
+        "haven",
+        "hadn",
+        "ain",
+        "mustn",
+        "needn"
+      ],
       "tfidf": {
         "ngram_range": [
           1,
