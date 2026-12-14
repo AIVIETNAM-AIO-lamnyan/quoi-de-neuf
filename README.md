@@ -2,6 +2,8 @@
 
 > **Mục tiêu:** Phân cụm bài viết tiếng Việt trên mạng xã hội Threads để nhận diện các chủ đề đang được quan tâm, trích xuất từ khóa đại diện cho từng cụm (`c-TF-IDF`) và đánh giá khả năng mở rộng theo dòng thời gian với Dynamic Topic Modeling (DTM).
 
+> Người làm model: xem [config/README.md](config/README.md) để biết cách tính điểm S0 và dùng config chung.
+
 ### Cài đặt nhanh (`uv`)
 
 ```bash
