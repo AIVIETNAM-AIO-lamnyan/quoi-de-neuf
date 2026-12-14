@@ -76,6 +76,22 @@ k_range = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 # Uncomment to force a single cluster count instead of sweeping k_range:
 # fixed_k = 10
 
+# Optuna search spaces (src/models/). Ranges are inclusive.
+[hyperparams.gmm]
+n_components = [3, 15]
+# "full" is left out: a 50x50 covariance per component from ~600 posts overfits train, and val/test
+# then collapse into 1-2 components (fold1, k=8: val 186/1, test 285/1). Add it back to try anyway.
+covariance_type = ["diag", "spherical", "tied"]
+reg_covar = [1e-6, 1e-2]               # sampled on a log scale
+init_params = ["kmeans", "k-means++"]
+n_init = 3
+max_iter = 300
+
+[hyperparams.agglomerative]
+n_clusters = [3, 15]
+linkage = ["ward", "average", "complete"]
+metric = ["euclidean", "cosine"]       # ward only works with euclidean, so it is not sampled for ward
+
 [topic_extraction]
 method = "c-TF-IDF"
 ngram_range = [1, 2]
@@ -92,6 +108,33 @@ target_min_topic_diversity = 0.5
 validation_sample_ratio = 0.1
 validation_sample_min_per_cluster = 3
 representative_posts_per_cluster = 3
+
+# Objective S0, shared by every model (src/pipeline/objective.py):
+#   S1..S5 = Silhouette (cosine), Davies-Bouldin, Calinski-Harabasz, Topic Diversity, Topic Coherence (NPMI),
+#   each mapped to [0, 1]: (s+1)/2, 1/(1+DB), CH/(CH+ch_norm_const), TD, (NPMI+1)/2
+#   S0 = (S1+S2+S3)/3 x cluster_weight + (S4+S5)/2 x topic_weight
+# Shared by the whole team: change these only by team agreement, or S0 of different models stops being comparable.
+[objective]
+ch_norm_const = 5
+cluster_weight = 0.5
+topic_weight = 0.5
+
+# Optuna tuning on fold{i}_train / fold{i}_val, then the frozen best model of each study is scored on test.
+[tuning]
+n_trials = 50
+folds = [1, 2, 3]
+models = ["gmm", "agglomerative"]
+# "tfidf" is computed here (TF-IDF + SVD fitted on each fold's train). Any other name is read from
+# <embeddings_dir>/<name>/fold{i}_{train,val,test}.npy, rows in the same order as data/fold{i}_*.csv and data/test.csv
+embeddings = ["tfidf"]
+embeddings_dir = "data/embeddings"
+results_dir = "results/tuning"
+test_results_dir = "results/test"
+saved_model_dir = "saved_model"
+# How the 3 test runs of one (embedding, model) are merged into one row: "min" (worst fold) or "mean"
+aggregate = "min"
+# A trial whose val labels use fewer clusters than this scores S0 = 0 (model collapsed)
+min_val_clusters = 3
 
 [projection]
 compute_pca_2d = true

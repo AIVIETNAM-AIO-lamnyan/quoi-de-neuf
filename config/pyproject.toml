@@ -4,8 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "emoji>=2.16.0",
+    "joblib>=1.6.0",
     "lingua-language-detector>=2.2.0",
     "matplotlib>=3.11.2",
+    "optuna>=5.1.0",
     "pandas>=3.1.2",
     "scikit-learn>=1.10.0",
 ]
