@@ -13,15 +13,17 @@ teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"
 results_dir = "results/baseline"
 saved_model_dir = "saved_model/baseline"
+embeddings_dir = "data/embeddings"     # one folder per embedding branch, .npy per split
 
 [data]
 raw_text_column = "text"               # post text in the crawled CSVs
 text_column = "clean_text"             # cleaned text written by preprocess.py
 language_column = "lang"               # language code written by preprocess.py ("vi", "en")
+segmented_column = "seg_text"          # pyvi-segmented clean_text written by segment.py ("bóng_đá")
 
 [preprocessing]
-languages = ["vi", "en"]               # ISO 639-1 codes of posts to keep
-min_words = 5                          # drop posts with fewer words after cleaning
+languages = ["vi"]                     # ISO 639-1 codes of posts to keep (English left out for now)
+min_words = 15                         # drop posts with fewer words after cleaning
 vietnamese_threshold = 0.2             # min share of words with Vietnamese-only letters
 
 # Time-based split of paths.input_csv (see docs/data-split.md).
@@ -66,6 +68,21 @@ lowercase = true
 n_components = 50
 n_iter = 10
 l2_normalize = true
+
+# Embedding branches (src/pipeline/embeddings/). tfidf_svd reuses [features.tfidf] / [features.svd]
+# above as its defaults and also takes every hyperparameter on the command line.
+[features.phow2v]
+archive = "saved_model/phow2v/word2vec_vi_words_100dims.zip"   # PhoW2V word-level download
+vectors_dir = "saved_model/phow2v"     # converted vectors.npy + vocab.txt (made on first run)
+weighting = "tfidf"                    # "tfidf", "sif" or "mean"
+sif_a = 1e-3                           # SIF smoothing, only used when weighting = "sif"
+max_df = 0.85                          # words in more than this share of train posts get weight 0
+remove_pc = false                      # subtract the first principal component (SIF post-processing)
+
+[features.bi_encoder]                  # no hyperparameters: always L2-normalized, max 256 tokens
+model_dir = "saved_model/vietnamese-bi-encoder"   # bkai-foundation-models/vietnamese-bi-encoder
+batch_size = 32
+device = "auto"                        # "auto" (cuda > mps > cpu), "cpu", "mps" or "cuda"
 
 [hyperparams.kmeans]
 algorithm = "KMeans"
