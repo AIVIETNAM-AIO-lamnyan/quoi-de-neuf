@@ -12,7 +12,8 @@ from sklearn.metrics import (
     silhouette_score,
 )
 
-from src.pipeline.text_features import TOKEN_PATTERN
+# Texts are pyvi-segmented: tokens are single words or compounds such as "bóng_đá"
+from src.pipeline.embeddings.common import SEG_TOKEN_PATTERN as TOKEN_PATTERN
 
 
 def evaluate_clustering(
@@ -311,17 +312,33 @@ def _minmax(series: pd.Series, higher_is_better: bool = True) -> pd.Series:
     return scaled if higher_is_better else (1.0 - scaled)
 
 
+# Composite-score metrics: column -> higher is better
+COMPOSITE_METRICS = {
+    "silhouette_cosine": True,
+    "davies_bouldin": False,
+    "calinski_harabasz": True,
+    "topic_coherence_npmi": True,
+    "topic_diversity": True,
+}
+
+
 def score_and_select_best(
     results_df: pd.DataFrame,
+    weights: dict[str, float],
     target_min_td: float = 0.5,
 ) -> pd.DataFrame:
-    """Rank k configurations with a transparent normalized composite score."""
-    df = results_df.copy()
+    """Rank k configurations with a weighted composite of min-max normalized metrics.
 
-    sil_norm = _minmax(df["silhouette_cosine"], higher_is_better=True)
-    dbi_norm = _minmax(df["davies_bouldin"], higher_is_better=False)
-    npmi_norm = _minmax(df["topic_coherence_npmi"], higher_is_better=True)
-    td_norm = _minmax(df["topic_diversity"], higher_is_better=True)
+    weights: metric column -> weight, for any subset of COMPOSITE_METRICS. Each metric is min-max scaled
+    over the configurations in results_df (so scores are relative to the swept range).
+    """
+    unknown = set(weights) - set(COMPOSITE_METRICS)
+    if unknown:
+        raise ValueError(f"Unknown composite metrics {sorted(unknown)}; choose from {list(COMPOSITE_METRICS)}")
+    df = results_df.copy()
+    normalized = {
+        col: _minmax(df[col], higher_is_better=COMPOSITE_METRICS[col]) for col in weights
+    }
 
     scores: list[float] = []
     for idx, row in df.iterrows():
@@ -329,13 +346,7 @@ def score_and_select_best(
             scores.append(-999.0)
             continue
 
-        # Balanced weighting: clustering geometry (Sil + DBI) + topic quality (NPMI + TD)
-        score = (
-            0.35 * float(sil_norm.loc[idx])
-            + 0.25 * float(dbi_norm.loc[idx])
-            + 0.25 * float(npmi_norm.loc[idx])
-            + 0.15 * float(td_norm.loc[idx])
-        )
+        score = sum(w * float(normalized[col].loc[idx]) for col, w in weights.items())
 
         # Penalize if topic diversity violates the >= 0.5 criterion or a cluster dominates > 60%
         if float(row["topic_diversity"]) < target_min_td:

@@ -62,7 +62,6 @@ min_df = 3
 max_df = 0.85
 max_features = 5000
 sublinear_tf = true
-lowercase = true
 
 [features.svd]
 n_components = 50
@@ -89,7 +88,7 @@ algorithm = "KMeans"
 init = "k-means++"
 n_init = 20
 max_iter = 300
-k_range = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+k_range = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
 # Uncomment to force a single cluster count instead of sweeping k_range:
 # fixed_k = 10
 
@@ -109,6 +108,14 @@ target_min_topic_diversity = 0.5
 validation_sample_ratio = 0.1
 validation_sample_min_per_cluster = 3
 representative_posts_per_cluster = 3
+
+# Weights of the composite score used to pick the best k. Each metric is min-max scaled over k_range.
+[evaluation.composite_weights]
+silhouette_cosine = 0.2
+davies_bouldin = 0.2
+calinski_harabasz = 0.2
+topic_coherence_npmi = 0.2
+topic_diversity = 0.2
 
 [projection]
 compute_pca_2d = true

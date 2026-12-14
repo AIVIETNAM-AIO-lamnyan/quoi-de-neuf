@@ -18,7 +18,6 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
-from src.pipeline.text_features import load_stopwords
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -66,6 +65,25 @@ def load_texts(config: dict, name: str) -> list[str]:
     if col not in df.columns:
         raise SystemExit(f"Column '{col}' not in {path}. Run script/pipeline.sh (it runs src/data/segment.py).")
     return df[col].fillna("").astype(str).tolist()
+
+
+def load_stopwords(stopwords_path: str | Path) -> tuple[list[str], list[str]]:
+    """Read a stopword file: one entry per line, "#" starts a comment line.
+
+    Returns (single words, multi-word phrases), lowercased and deduplicated; phrases longest first.
+    """
+    unigrams: list[str] = []
+    phrases: list[str] = []
+    seen: set[str] = set()
+    with open(stopwords_path, encoding="utf-8") as f:
+        for raw_line in f:
+            line = raw_line.strip().lower()
+            if not line or line.startswith("#") or line in seen:
+                continue
+            seen.add(line)
+            (phrases if " " in line else unigrams).append(line)
+    phrases.sort(key=len, reverse=True)
+    return unigrams, phrases
 
 
 def segmented_stopwords(config: dict) -> tuple[list[str], list[str]]:
