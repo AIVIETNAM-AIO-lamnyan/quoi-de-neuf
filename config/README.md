@@ -9,6 +9,7 @@ Cần `uv` và Python từ 3.12. Chạy từ thư mục gốc của repo:
 ```bash
 uv sync --directory config
 uv run --project config src/data/preprocess.py   # data/combined.csv -> data/preprocessed.csv
+uv run --project config src/data/segment.py      # thêm cột seg_text (tách từ bằng pyvi)
 uv run --project config src/data/split.py        # -> data/fold{1,2,3}_{train,val}.csv, data/test.csv
 ```
 
@@ -42,22 +43,18 @@ Bạn chỉ cần đưa vào `X` (mỗi post một vector) và `labels` (cụm c
 import tomllib
 
 import pandas as pd
-from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
+from src.pipeline.embeddings.common import segmented_stopwords, strip_segmented_phrases
 from src.pipeline.objective import score_split
-from src.pipeline.text_features import load_stopwords, strip_stop_phrases
 
 with open("config/CONFIG.toml", "rb") as f:
     config = tomllib.load(f)
 
-# Stopwords: giống baseline (file tiếng Việt + danh sách tiếng Anh của scikit-learn)
-unigrams, phrases = load_stopwords(config["paths"]["stopwords_file"])
-feat = config["features"]
-english = set(ENGLISH_STOP_WORDS) | set(feat["english_stopwords_extra"])
-stop_words = sorted(set(unigrams) | (english - set(feat["english_stopwords_exclude"])))
+# Từ dừng ở dạng đã tách từ ("mọi_người"), giống baseline
+stop_words, phrases = segmented_stopwords(config)
 
 val = pd.read_csv("data/fold1_val.csv")
-texts = strip_stop_phrases(val["clean_text"].tolist(), phrases)
+texts = strip_segmented_phrases(val["seg_text"].fillna("").tolist(), phrases)
 
 # X: mảng (len(val), số chiều), labels: mảng len(val) do model của bạn tạo ra
 scores = score_split(X, labels, texts, stop_words, config)
@@ -72,17 +69,27 @@ PYTHONPATH=. uv run --project config python duong_dan/script_cua_ban.py
 
 Kết quả là một dict gồm metric thô, S1-S5 (`S1_sil`, `S2_db`, `S3_ch`, `S4_td`, `S5_tc`), `cluster_score`, `topic_score`, `S0`, `n_clusters`, kích thước cụm và `noise_ratio`.
 
+## Vector đầu vào `X`
+
+Chạy `script/embed.sh` (cần `script/download_models.sh` trước cho `phow2v` và `bi_encoder`), rồi đọc file tương ứng:
+
+```
+data/embeddings/<tfidf_svd|phow2v|bi_encoder>/fold{1,2,3}_{train,val}.npy
+```
+
+Thứ tự dòng khớp với `data/fold{i}_{train,val}.csv`.
+
 ## 4. Mục nào trong CONFIG.toml là của chung
 
 | Mục | Quy định |
 |---|---|
-| `[objective]`, `[split]`, `[features]`, `[topic_extraction]`, `[evaluation]`, `random_state` | **Chung.** Chỉ đổi khi cả nhóm đồng ý, vì đổi là điểm cũ không còn so được |
+| `[objective]`, `[data]`, `[preprocessing]`, `[split]`, `[features]`, `[topic_extraction]`, `[evaluation]`, `random_state` | **Chung.** Chỉ đổi khi cả nhóm đồng ý, vì đổi là điểm cũ không còn so được |
 | `[hyperparams.<model>]` | Của người làm model đó. Thêm mục mới, ví dụ `[hyperparams.dbscan]` |
 | `[tuning]`, `[hyperparams.gmm]`, `[hyperparams.agglomerative]` | Cấu hình cho phần tuning GMM và Agglomerative. Code tuning chưa có trên nhánh này |
 
 ## 5. Lưu ý và việc còn mở
 
 - **Điểm nhiễu (nhãn -1, DBSCAN) chưa bị phạt.** Các bài này bị loại khỏi phần tính điểm, nên bỏ nhiều bài khó có thể làm S0 tăng. Trong lúc nhóm chưa chốt cách xử lý, hãy báo `noise_ratio` cùng với S0.
-- **`ch_norm_const = 5` chọn theo TF-IDF.** Với embedding khác, CH có thể ở thang khác, cần xem lại.
-- **NPMI tính trên chính tập đang chấm**, nên với val nhỏ (khoảng 100 bài) điểm dễ dao động.
-- Định dạng file embedding sẽ được bổ sung sau.
+- **`ch_norm_const = 5` chọn từ lúc dữ liệu còn cả tiếng Anh và chỉ có TF-IDF.** Cần xem lại với dữ liệu và embedding hiện tại.
+- **NPMI tính trên chính tập đang chấm**, mà val rất nhỏ (44 đến 120 bài) nên điểm dễ dao động.
+- **Các nhánh embedding chưa xuất vector cho test.** `script/embed.sh` mới ghi `fold{i}_train.npy` và `fold{i}_val.npy`.
