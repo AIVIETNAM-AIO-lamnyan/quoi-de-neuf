@@ -41,7 +41,8 @@ uv run --project config python -m src.pipeline.embeddings.bi_encoder    # bkai-f
 
 - Siêu tham số của `tfidf_svd` và `phow2v` có mặc định trong `config/CONFIG.toml` và có thể đặt bằng cờ dòng lệnh (xem `--help`), ví dụ:
   - `... tfidf_svd --min-df 2 --ngram-max 1 --n-components 100 --folds 1 3`
-  - `... phow2v --weighting sif --sif-a 1e-4 --remove-pc`
+  - `... phow2v --weighting mean --max-df 0.5`
+- Nhánh `phow2v` với `weighting = "tfidf"` dùng TF-IDF đã fit của nhánh `tfidf_svd`, nên phải chạy `tfidf_svd` trước (`script/embed.sh` chạy theo đúng thứ tự này).
 - `bi_encoder` không có siêu tham số: đầu ra luôn chuẩn hóa $L_2$, đầu vào tối đa 256 token. Cờ `--batch-size` và `--device` không làm thay đổi vector đầu ra.
 - Mỗi lần chạy, các nhánh tính lại embedding và ghi đè file `.npy` của các split được chọn.
 - Hai mô hình huấn luyện sẵn được tải bằng `./script/download_models.sh`, vào đường dẫn trong `features.phow2v.archive` và `features.bi_encoder.model_dir`:
@@ -134,12 +135,12 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 
 ### 2.2. Biểu diễn văn bản (3 nhánh embedding)
 
-Mỗi bài viết được biểu diễn bằng 3 cách độc lập, mỗi cách là một file trong `src/pipeline/embeddings/`. Với mỗi fold, nhánh nào có bước fit thì chỉ fit trên tập train của fold đó, rồi biến đổi tập train, tập validation và tập test. Mọi vector đầu ra đều được chuẩn hóa $L_2$ (với TF-IDF + SVD là mặc định, có thể tắt).
+Mỗi bài viết được biểu diễn bằng 3 cách độc lập, mỗi cách là một file trong `src/pipeline/embeddings/`. Với mỗi fold, nhánh nào có bước fit thì chỉ fit trên tập train của fold đó, rồi biến đổi tập train, tập validation và tập test. Mọi vector đầu ra đều được chuẩn hóa $L_2$ (luôn áp dụng, không phải siêu tham số).
 
 | Nhánh | Phương pháp | Số chiều | Học từ tập train | Siêu tham số |
 | :--- | :--- | :--- | :--- | :--- |
-| `tfidf_svd` | `TF-IDF` (unigram + bigram) → `TruncatedSVD` (LSA) → chuẩn hóa $L_2$, dạng `Pipeline` của scikit-learn | 50 (mặc định) | Từ vựng, IDF, các thành phần SVD | `ngram_max`, `min_df`, `max_df`, `max_features`, `sublinear_tf`, `n_components`, `n_iter`, `l2_norm` |
-| `phow2v` | Vector từ [PhoW2V](https://github.com/datquocnguyen/PhoW2V) (word2vec mức từ, 100 chiều, huấn luyện trên 20 GB văn bản tiếng Việt), lấy trung bình có trọng số theo các từ trong bài; tùy chọn loại bỏ thành phần chính thứ nhất (bước hậu xử lý của SIF); chuẩn hóa $L_2$ | 100 | Tần suất văn bản, IDF, xác suất từ; thành phần chính thứ nhất (nếu bật `remove_pc`) | `weighting` (`tfidf` / `sif` / `mean`), `sif_a`, `max_df`, `remove_pc` |
+| `tfidf_svd` | `TF-IDF` (unigram + bigram) → `TruncatedSVD` (LSA) → chuẩn hóa $L_2$, dạng `Pipeline` của scikit-learn | 50 (mặc định) | Từ vựng, IDF, các thành phần SVD; `Pipeline` đã fit của mỗi fold được lưu (đóng băng) tại `saved_model/tfidf_svd/fold{1,2,3}/pipeline.joblib` | `ngram_max`, `min_df`, `max_df`, `max_features`, `sublinear_tf`, `n_components`, `n_iter` |
+| `phow2v` | Vector từ [PhoW2V](https://github.com/datquocnguyen/PhoW2V) (word2vec mức từ, 100 chiều, huấn luyện trên 20 GB văn bản tiếng Việt), lấy trung bình có trọng số theo các từ trong bài; luôn loại bỏ thành phần chính thứ nhất; chuẩn hóa $L_2$ | 100 | Tần suất văn bản; thành phần chính thứ nhất. IDF lấy từ TF-IDF đã đóng băng của nhánh `tfidf_svd` cùng fold | `weighting` (`tfidf` / `mean`), `max_df` |
 | `bi_encoder` | [`bkai-foundation-models/vietnamese-bi-encoder`](https://huggingface.co/bkai-foundation-models/vietnamese-bi-encoder) (sentence-transformer dựa trên PhoBERT-base-v2), mean pooling, chuẩn hóa $L_2$, tối đa 256 token | 768 | Không (mô hình huấn luyện sẵn) | Không có |
 
 Chi tiết:
@@ -147,22 +148,21 @@ Chi tiết:
 - **Từ dừng:** `tfidf_svd` và `phow2v` dùng chung danh sách `src/pipeline/stopwords_vi.txt` cộng từ dừng tiếng Anh của scikit-learn (`features.english_stopwords`). Cụm nhiều từ được loại cả khi pyvi đã nối (`mọi_người`) lẫn khi chưa nối (`mọi người`). `bi_encoder` giữ nguyên từ dừng và dấu câu.
 - **Token:** chuỗi chữ cái dài từ 2 ký tự hoặc từ ghép của pyvi (`bóng_đá`, `Hà_Nội`); số và token chứa chữ số bị bỏ qua.
 - **PhoW2V:**
-  - `tfidf`: mỗi lần xuất hiện của từ có trọng số IDF; từ không có trong tập train nhận IDF lớn nhất.
-  - `sif`: trọng số $a / (a + p(w))$, với $p(w)$ là tần suất từ trong tập train.
+  - `tfidf`: mỗi lần xuất hiện của từ có trọng số IDF lấy từ TF-IDF đã fit của nhánh `tfidf_svd` (cùng fold, chỉ dùng từ đơn). Từ nằm ngoài từ vựng của TF-IDF đó (hiếm trong tập train hoặc chưa gặp) nhận IDF lớn nhất.
   - `mean`: mọi từ có trọng số 1.
-  - Ở cả 3 cách, từ xuất hiện trong nhiều hơn `max_df` bài của tập train có trọng số 0.
+  - Ở cả 2 cách, từ xuất hiện trong nhiều hơn `max_df` bài của tập train có trọng số 0.
+  - Luôn áp dụng (không phải siêu tham số): tìm thành phần chính thứ nhất của các vector bài viết trong tập train (`TruncatedSVD` với 1 thành phần, không trừ trung bình, theo Arora et al.) và trừ phần chiếu lên thành phần này khỏi mọi vector. Nếu không có bước này, mọi vector bài viết gần như cùng một hướng (cosine giữa hai bài khác nhau khoảng 0,72); có bước này thì khoảng 0,01.
   - Từ ghép không có trong PhoW2V được thay bằng trung bình vector các âm tiết của nó; từ không có vector bị bỏ qua.
-  - `remove_pc`: tìm thành phần chính thứ nhất của các vector bài viết trong tập train (`TruncatedSVD` với 1 thành phần, không trừ trung bình, theo mã nguồn của Arora et al.) và trừ phần chiếu lên thành phần này khỏi mọi vector.
   - `info.json` ghi tỷ lệ token có vector và số bài không có vector nào.
 - **Đầu ra:** thư mục `data/embeddings/<nhánh>/` gồm `fold{1,2,3}/{train,val,test}.{npy,csv}` và `info.json` (tham số đã dùng và thống kê theo từng fold). Mỗi file `.npy` là mảng `float32` kích thước (số bài × số chiều); file `.csv` cùng tên là bản sao của split tương ứng, dòng thứ i của `.npy` ứng với dòng thứ i của `.csv`.
 - **Tập test:** mỗi fold có một bản `test.npy` riêng cho cùng 230 bài test. Với TF-IDF + SVD và PhoW2V, bản này được tạo bằng phần đã fit trên tập train của fold đó, nên cùng không gian vector với `train.npy` và `val.npy` của fold. Bi-encoder không có bước fit nên `test.npy` giống nhau ở cả 3 fold. Bỏ qua bằng `--no-test`.
-- **Mô hình huấn luyện sẵn** lưu tại `saved_model/` (không có trong git): `phow2v/` (khoảng 654 MB sau khi chuyển đổi) và `vietnamese-bi-encoder/` (khoảng 542 MB).
+- **Mô hình** lưu tại `saved_model/` (không có trong git): mô hình huấn luyện sẵn `phow2v/` (khoảng 654 MB sau khi chuyển đổi) và `vietnamese-bi-encoder/` (khoảng 542 MB); `tfidf_svd/fold{1,2,3}/pipeline.joblib` do nhánh `tfidf_svd` tạo ra.
 
 **Tài liệu tham khảo:**
 
 - Deerwester, S. et al. (1990). *Indexing by Latent Semantic Analysis.* JASIS, 41(6).
+- Arora, S., Liang, Y. & Ma, T. (2017). *A Simple but Tough-to-Beat Baseline for Sentence Embeddings.* ICLR 2017. (loại bỏ thành phần chính thứ nhất)
 - Nguyen, A. T., Dao, M. H. & Nguyen, D. Q. (2020). *A Pilot Study of Text-to-SQL Semantic Parsing for Vietnamese.* Findings of EMNLP 2020. (PhoW2V)
-- Arora, S., Liang, Y. & Ma, T. (2017). *A Simple but Tough-to-Beat Baseline for Sentence Embeddings.* ICLR 2017. (SIF)
 - Nguyen, D. Q. & Nguyen, A. T. (2020). *PhoBERT: Pre-trained language models for Vietnamese.* Findings of EMNLP 2020.
 - Reimers, N. & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.* EMNLP 2019.
 
