@@ -1,13 +1,12 @@
 """Embedding branch: TF-IDF + TruncatedSVD (LSA) + L2 normalization.
 
-Input:  data.segmented_column of foldN_train and foldN_val.
-Output: {paths.embeddings_dir}/tfidf_svd/foldN/{train,val}.{npy,csv}, {trainval,test}.{npy,csv} and
-        info.json (vocabulary size, SVD components and explained variance per fit). Each .csv is a
-        copy of the split CSV; row i of the .npy is row i of the .csv.
+Input:  data.segmented_column of foldN_train, foldN_val and test.
+Output: {paths.embeddings_dir}/tfidf_svd/foldN/{train,val,test}.{npy,csv} and info.json
+        (vocabulary size, SVD components and explained variance per fold). Each .csv is a copy of the
+        split CSV; row i of the .npy is row i of the .csv.
 
-For each fold, the pipeline is fitted on foldN_train and applied to foldN_train and foldN_val.
-For the test set, it is fitted on trainval (all fold train and val posts) and applied to trainval and
-test (skip with --no-test).
+For each fold, the pipeline is fitted on foldN_train and applied to foldN_train, foldN_val and test
+(skip test with --no-test).
 Hyperparameters default to [features.tfidf] and [features.svd] in config/CONFIG.toml and can each be
 set on the command line (see --help).
 
@@ -26,16 +25,15 @@ from sklearn.preprocessing import FunctionTransformer, Normalizer
 
 from src.pipeline.embeddings.common import (
     SEG_TOKEN_PATTERN,
-    TRAINVAL,
     add_test_arg,
-    load_trainval,
+    fold_names,
+    fold_parts,
     load_config_from_argv,
     load_texts,
     output_dir,
     save_info,
     save_split,
     segmented_stopwords,
-    split_names,
     strip_segmented_phrases,
 )
 
@@ -122,17 +120,15 @@ def main():
     out_dir = output_dir(config, BRANCH, args.output_dir)
 
     folds_info = {}
-    pairs = [(n, v, load_texts(config, n)) for n, v in split_names(config, args.folds)]
-    if args.test:
-        pairs.append((TRAINVAL, "test", load_trainval(config)))
-    for train_name, val_name, train in pairs:
-        val = load_texts(config, val_name)
+    for fold in fold_names(config, args.folds):
+        texts = {part: load_texts(config, fold, part) for part in fold_parts(args.test)}
         pipe = make_tfidf_svd(stop_words, stop_phrases, random_state=config["project"]["random_state"], **params)
-        save_split(config, out_dir, train_name, pipe.fit_transform(train))
-        save_split(config, out_dir, val_name, pipe.transform(val))
+        pipe.fit(texts["train"])
+        for part, t in texts.items():
+            save_split(config, out_dir, fold, part, pipe.transform(t))
         info = pipeline_info(pipe)
-        folds_info[train_name] = {"train_posts": len(train), "val_posts": len(val), **info}
-        print(f"{train_name}: {len(train)} train / {len(val)} val posts, {info}")
+        folds_info[fold] = {f"{part}_posts": len(t) for part, t in texts.items()} | info
+        print(f"{fold}: {folds_info[fold]}")
 
     save_info(out_dir, {"branch": BRANCH, "params": params, "folds": folds_info})
     print(f"TF-IDF + SVD success! -> {out_dir}")

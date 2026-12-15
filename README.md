@@ -22,7 +22,7 @@ uv run --project config python -m src.analyze.plot_baseline   # Vẽ biểu đ�
 
 ### Tạo embedding (3 nhánh)
 
-Cả 3 nhánh đọc cột `seg_text` và ghi `data/embeddings/<nhánh>/fold{1,2,3}/{train,val}.{npy,csv}`, `{trainval,test}.{npy,csv}` + `info.json`. Mô tả phương pháp của từng nhánh: xem [mục 2.2](#22-biểu-diễn-văn-bản-3-nhánh-embedding).
+Cả 3 nhánh đọc cột `seg_text` và ghi `data/embeddings/<nhánh>/fold{1,2,3}/{train,val,test}.{npy,csv}` + `info.json`. Mô tả phương pháp của từng nhánh: xem [mục 2.2](#22-biểu-diễn-văn-bản-3-nhánh-embedding).
 
 ```bash
 ./script/embed.sh                                    # Cả 3 nhánh, mọi fold
@@ -134,7 +134,7 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 
 ### 2.2. Biểu diễn văn bản (3 nhánh embedding)
 
-Mỗi bài viết được biểu diễn bằng 3 cách độc lập, mỗi cách là một file trong `src/pipeline/embeddings/`. Với mỗi fold, nhánh nào có bước fit thì chỉ fit trên tập train của fold đó, rồi biến đổi cả tập train và tập validation. Mọi vector đầu ra đều được chuẩn hóa $L_2$ (với TF-IDF + SVD là mặc định, có thể tắt).
+Mỗi bài viết được biểu diễn bằng 3 cách độc lập, mỗi cách là một file trong `src/pipeline/embeddings/`. Với mỗi fold, nhánh nào có bước fit thì chỉ fit trên tập train của fold đó, rồi biến đổi tập train, tập validation và tập test. Mọi vector đầu ra đều được chuẩn hóa $L_2$ (với TF-IDF + SVD là mặc định, có thể tắt).
 
 | Nhánh | Phương pháp | Số chiều | Học từ tập train | Siêu tham số |
 | :--- | :--- | :--- | :--- | :--- |
@@ -154,8 +154,8 @@ Chi tiết:
   - Từ ghép không có trong PhoW2V được thay bằng trung bình vector các âm tiết của nó; từ không có vector bị bỏ qua.
   - `remove_pc`: tìm thành phần chính thứ nhất của các vector bài viết trong tập train (`TruncatedSVD` với 1 thành phần, không trừ trung bình, theo mã nguồn của Arora et al.) và trừ phần chiếu lên thành phần này khỏi mọi vector.
   - `info.json` ghi tỷ lệ token có vector và số bài không có vector nào.
-- **Đầu ra:** thư mục `data/embeddings/<nhánh>/` gồm `fold{1,2,3}/{train,val}.{npy,csv}`, `{trainval,test}.{npy,csv}` và `info.json` (tham số đã dùng và thống kê theo từng lần fit). Mỗi file `.npy` là mảng `float32` kích thước (số bài × số chiều); file `.csv` cùng tên là bản sao của split tương ứng, dòng thứ i của `.npy` ứng với dòng thứ i của `.csv`.
-- **Tập test:** `trainval` gồm toàn bộ bài train và validation của 3 fold (1.388 bài, theo thứ tự fold). Với TF-IDF + SVD và PhoW2V, nhánh được fit trên `trainval` rồi áp dụng cho `trainval` và `test`; bi-encoder không có bước fit. Bỏ qua bằng `--no-test`.
+- **Đầu ra:** thư mục `data/embeddings/<nhánh>/` gồm `fold{1,2,3}/{train,val,test}.{npy,csv}` và `info.json` (tham số đã dùng và thống kê theo từng fold). Mỗi file `.npy` là mảng `float32` kích thước (số bài × số chiều); file `.csv` cùng tên là bản sao của split tương ứng, dòng thứ i của `.npy` ứng với dòng thứ i của `.csv`.
+- **Tập test:** mỗi fold có một bản `test.npy` riêng cho cùng 230 bài test. Với TF-IDF + SVD và PhoW2V, bản này được tạo bằng phần đã fit trên tập train của fold đó, nên cùng không gian vector với `train.npy` và `val.npy` của fold. Bi-encoder không có bước fit nên `test.npy` giống nhau ở cả 3 fold. Bỏ qua bằng `--no-test`.
 - **Mô hình huấn luyện sẵn** lưu tại `saved_model/` (không có trong git): `phow2v/` (khoảng 654 MB sau khi chuyển đổi) và `vietnamese-bi-encoder/` (khoảng 542 MB).
 
 **Tài liệu tham khảo:**
@@ -259,7 +259,7 @@ quoi-de-neuf/
 │   ├── combined.csv          # Tạo bởi concat.py
 │   ├── preprocessed.csv      # Tạo bởi preprocess.py (clean_text, lang) và segment.py (seg_text), đầu vào của baseline
 │   ├── fold{1,2,3}_{train,val}.csv, test.csv   # Tạo bởi split.py (chia theo thời gian)
-│   ├── embeddings/           # <nhánh>/fold{1,2,3}/{train,val}.{npy,csv}, <nhánh>/{trainval,test}.{npy,csv}, tạo bởi src/pipeline/embeddings/
+│   ├── embeddings/           # <nhánh>/fold{1,2,3}/{train,val,test}.{npy,csv}, tạo bởi src/pipeline/embeddings/
 ├── docs/
 ├── saved_model/              # baseline/, phow2v/, vietnamese-bi-encoder/ (không có trong git)
 ├── src/

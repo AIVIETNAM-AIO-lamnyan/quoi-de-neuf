@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the embedding branches (src/pipeline/embeddings/) for every fold and the test set.
-# Each branch writes data/embeddings/<branch>/fold{1,2,3}/{train,val}.{npy,csv},
-# {trainval,test}.{npy,csv} and info.json (each .csv is the split CSV, same row order as the .npy).
+# Each branch writes data/embeddings/<branch>/fold{1,2,3}/{train,val,test}.{npy,csv} and info.json
+# (each .csv is the split CSV, same row order as the .npy; test vectors use that fold's fit).
 #
 # Usage: script/embed.sh [BRANCH ...] [-- OPTIONS]
 #   BRANCH   tfidf_svd, phow2v, bi_encoder (default: all three, in this order)

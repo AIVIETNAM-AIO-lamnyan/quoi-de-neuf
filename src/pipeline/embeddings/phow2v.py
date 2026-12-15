@@ -3,16 +3,16 @@
 PhoW2V (Nguyen et al., Findings of EMNLP 2020): word-level word2vec vectors (100 dimensions) trained on
 20 GB of word-segmented, tone-normalized Vietnamese text. The vocabulary is cased ("Hà_Nội").
 
-Input:  data.segmented_column of foldN_train and foldN_val, and the PhoW2V download
+Input:  data.segmented_column of foldN_train, foldN_val and test, and the PhoW2V download
         (features.phow2v.archive). If {features.phow2v.vectors_dir}/vectors.npy does not exist, the word2vec
         text file is first converted to vectors.npy + vocab.txt, which are memory-mapped when loaded.
-Output: {paths.embeddings_dir}/phow2v/foldN/{train,val}.{npy,csv}, {trainval,test}.{npy,csv} and info.json
+Output: {paths.embeddings_dir}/phow2v/foldN/{train,val,test}.{npy,csv} and info.json
         (share of tokens with a vector and number of posts without any vector, per split).
 
 Each post vector is a weighted mean of its word vectors (weighting: tfidf, sif or mean), optionally
 followed by removal of the first singular vector (remove_pc), then L2-normalized. Word statistics
-(document frequency, idf, word probability) come from foldN_train only. For the test set, they come
-from trainval (all fold train and val posts); skip with --no-test.
+(document frequency, idf, word probability) come from foldN_train only and are applied to foldN_train,
+foldN_val and test (skip test with --no-test).
 Hyperparameters default to [features.phow2v] in config/CONFIG.toml and can each be set on the command
 line (see --help).
 
@@ -36,9 +36,9 @@ from sklearn.preprocessing import normalize
 
 from src.pipeline.embeddings.common import (
     SEG_TOKEN_PATTERN,
-    TRAINVAL,
     add_test_arg,
-    load_trainval,
+    fold_names,
+    fold_parts,
     load_config_from_argv,
     load_texts,
     output_dir,
@@ -46,7 +46,6 @@ from src.pipeline.embeddings.common import (
     save_info,
     save_split,
     segmented_stopwords,
-    split_names,
     strip_segmented_phrases,
 )
 
@@ -272,21 +271,15 @@ def main():
     out_dir = output_dir(config, BRANCH, args.output_dir)
 
     folds_info = {}
-    pairs = [(n, v, load_texts(config, n)) for n, v in split_names(config, args.folds)]
-    if args.test:
-        pairs.append((TRAINVAL, "test", load_trainval(config)))
-    for train_name, val_name, train in pairs:
-        val = load_texts(config, val_name)
+    for fold in fold_names(config, args.folds):
+        texts = {part: load_texts(config, fold, part) for part in fold_parts(args.test)}
         emb = PhoW2VEmbedding(vectors, stop_words, stop_phrases, random_state=config["project"]["random_state"],
-                              **params).fit(train)
-        save_split(config, out_dir, train_name, emb.transform(train))
-        train_cov = emb.last_coverage
-        save_split(config, out_dir, val_name, emb.transform(val))
-        val_cov = emb.last_coverage
-        folds_info[train_name] = {
-            "train_posts": len(train), "val_posts": len(val), "train": train_cov, "val": val_cov,
-        }
-        print(f"{train_name}: {len(train)} train / {len(val)} val posts, coverage train={train_cov} val={val_cov}")
+                              **params).fit(texts["train"])
+        folds_info[fold] = {}
+        for part, t in texts.items():
+            save_split(config, out_dir, fold, part, emb.transform(t))
+            folds_info[fold][part] = {"posts": len(t), **emb.last_coverage}
+        print(f"{fold}: {folds_info[fold]}")
 
     save_info(out_dir, {"branch": BRANCH, "vectors": str(cfg["archive"]), "dim": vectors.dim,
                         "params": params, "folds": folds_info})

@@ -75,8 +75,7 @@ Chạy `script/embed.sh` (cần `script/download_models.sh` trước cho `phow2v
 
 ```
 data/embeddings/<tfidf_svd|phow2v|bi_encoder>/
-├── fold{1,2,3}/{train,val}.{npy,csv}
-└── {trainval,test}.{npy,csv}
+└── fold{1,2,3}/{train,val,test}.{npy,csv}
 ```
 
 Mỗi file `.csv` là bản sao của split tương ứng; dòng thứ i của `.npy` là embedding của dòng thứ i trong `.csv`.
@@ -94,4 +93,3 @@ Mỗi file `.csv` là bản sao của split tương ứng; dòng thứ i của `
 - **Điểm nhiễu (nhãn -1, DBSCAN) chưa bị phạt.** Các bài này bị loại khỏi phần tính điểm, nên bỏ nhiều bài khó có thể làm S0 tăng. Trong lúc nhóm chưa chốt cách xử lý, hãy báo `noise_ratio` cùng với S0.
 - **`ch_norm_const = 5` chọn từ lúc dữ liệu còn cả tiếng Anh và chỉ có TF-IDF.** Cần xem lại với dữ liệu và embedding hiện tại.
 - **NPMI tính trên chính tập đang chấm**, mà val rất nhỏ (44 đến 120 bài) nên điểm dễ dao động.
-- **Các nhánh embedding chưa xuất vector cho test.** `script/embed.sh` mới ghi `fold{i}_train.npy` và `fold{i}_val.npy`.
