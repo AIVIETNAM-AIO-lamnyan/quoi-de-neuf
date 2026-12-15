@@ -1,9 +1,12 @@
 """Helpers shared by the embedding branches.
 
 - Config loading and path resolution relative to the repository root.
-- Split selection (foldN_train / foldN_val, optionally test) and loading of data.segmented_column.
+- Fold selection and loading of data.segmented_column for each fold's train, val and test split.
+  The test posts are the same for every fold; each fold writes its own test vectors (made with that
+  fold's fit), so a model trained on a fold is applied to test vectors in the same space.
 - Stopwords adapted to segmented text, and removal of multi-word stop-phrases.
-- Writing one .npy per split and an info.json to {paths.embeddings_dir}/{branch}/.
+- Writing each split's vectors (.npy) next to a copy of its CSV, with the same row order:
+    {paths.embeddings_dir}/{branch}/foldN/{train,val,test}.{csv,npy} and {branch}/info.json
 """
 
 from __future__ import annotations
@@ -44,27 +47,38 @@ def load_config_from_argv() -> dict:
     return load_config(pre.parse_known_args()[0].config)
 
 
-def split_names(config: dict, folds: list[int] | None = None, include_test: bool = False) -> list[tuple[str, str]]:
-    """(train, val) file stems per fold, e.g. [("fold1_train", "fold1_val"), ...]; test as ("test", None)."""
+def fold_names(config: dict, folds: list[int] | None = None) -> list[str]:
+    """Selected folds, e.g. ["fold1", "fold2", "fold3"]."""
     n_folds = len(config["split"]["folds"])
     folds = folds or list(range(1, n_folds + 1))
     for i in folds:
         if not 1 <= i <= n_folds:
             raise SystemExit(f"Fold {i} does not exist (config has {n_folds} folds)")
-    pairs = [(f"fold{i}_train", f"fold{i}_val") for i in folds]
-    if include_test:
-        pairs.append(("test", None))
-    return pairs
+    return [f"fold{i}" for i in folds]
 
 
-def load_texts(config: dict, name: str) -> list[str]:
-    """Segmented texts of one split CSV (data/{name}.csv)."""
-    path = resolve(config["split"]["output_dir"]) / f"{name}.csv"
+def fold_parts(with_test: bool) -> list[str]:
+    """Splits written per fold: train and val, plus test unless --no-test."""
+    return ["train", "val", "test"] if with_test else ["train", "val"]
+
+
+def load_split(config: dict, fold: str, part: str) -> pd.DataFrame:
+    """The split CSV from split.py: data/{fold}/{part}.csv."""
+    return pd.read_csv(resolve(config["split"]["output_dir"]) / fold / f"{part}.csv")
+
+
+def load_texts(config: dict, fold: str, part: str) -> list[str]:
+    """Segmented texts (data.segmented_column) of one split."""
     col = config["data"]["segmented_column"]
-    df = pd.read_csv(path)
+    df = load_split(config, fold, part)
     if col not in df.columns:
-        raise SystemExit(f"Column '{col}' not in {path}. Run script/pipeline.sh (it runs src/data/segment.py).")
+        raise SystemExit(f"Column '{col}' not in the {part} CSV. Run script/pipeline.sh (it runs src/data/segment.py).")
     return df[col].fillna("").astype(str).tolist()
+
+
+def add_test_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--test", action=argparse.BooleanOptionalAction, default=True,
+                        help="Also write foldN/test.npy for each fold (default: %(default)s)")
 
 
 def load_stopwords(stopwords_path: str | Path) -> tuple[list[str], list[str]]:
@@ -121,8 +135,15 @@ def output_dir(config: dict, branch: str, override: str | None = None) -> Path:
     return path
 
 
-def save_split(out_dir: Path, name: str, x: np.ndarray) -> None:
-    np.save(out_dir / f"{name}.npy", x.astype(np.float32))
+def save_split(config: dict, out_dir: Path, fold: str, part: str, x: np.ndarray) -> None:
+    """Write {out_dir}/{fold}/{part}.npy (row i = post i) and a copy of the split CSV with the same rows."""
+    df = load_split(config, fold, part)
+    if len(df) != len(x):
+        raise ValueError(f"{fold}/{part}: {len(x)} vectors for {len(df)} rows")
+    path = out_dir / fold / part
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.save(path.with_suffix(".npy"), x.astype(np.float32))
+    df.to_csv(path.with_suffix(".csv"), index=False)
 
 
 def save_info(out_dir: Path, info: dict) -> None:

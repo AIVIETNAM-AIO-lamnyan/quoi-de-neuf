@@ -3,26 +3,27 @@
 PhoW2V (Nguyen et al., Findings of EMNLP 2020): word-level word2vec vectors (100 dimensions) trained on
 20 GB of word-segmented, tone-normalized Vietnamese text. The vocabulary is cased ("Hà_Nội").
 
-Input:  data.segmented_column of foldN_train and foldN_val, and the PhoW2V download
+Input:  data.segmented_column of data/foldN/{train,val,test}.csv, and the PhoW2V download
         (features.phow2v.archive). If {features.phow2v.vectors_dir}/vectors.npy does not exist, the word2vec
         text file is first converted to vectors.npy + vocab.txt, which are memory-mapped when loaded.
-Output: {paths.embeddings_dir}/phow2v/foldN_{train,val}.npy and info.json
+        With weighting = "tfidf": the frozen TF-IDF of the tfidf_svd branch,
+        {paths.tfidf_svd_model_dir}/foldN/pipeline.joblib (run that branch first).
+Output: {paths.embeddings_dir}/phow2v/foldN/{train,val,test}.{npy,csv} and info.json
         (share of tokens with a vector and number of posts without any vector, per split).
 
-Each post vector is a weighted mean of its word vectors (weighting: tfidf, sif or mean), optionally
-followed by removal of the first singular vector (remove_pc), then L2-normalized. Word statistics
-(document frequency, idf, word probability) come from foldN_train only.
+Each post vector is a weighted mean of its word vectors (weighting: tfidf or mean), then the first principal
+component of the train post vectors is always removed, then L2-normalized. Everything is learned
+from foldN_train only (the TF-IDF too) and applied to foldN_train, foldN_val and test (skip test with --no-test).
 Hyperparameters default to [features.phow2v] in config/CONFIG.toml and can each be set on the command
 line (see --help).
 
-    uv run --project config python -m src.pipeline.embeddings.phow2v [--folds 1 2 3] [--weighting sif ...]
+    uv run --project config python -m src.pipeline.embeddings.phow2v [--folds 1 2 3] [--weighting mean ...]
 """
 
 from __future__ import annotations
 
 import argparse
 import io
-import math
 import re
 import time
 import zipfile
@@ -30,11 +31,14 @@ from pathlib import Path
 
 import numpy as np
 from sklearn.decomposition import TruncatedSVD
-from sklearn.feature_extraction.text import CountVectorizer, TfidfTransformer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.preprocessing import normalize
 
 from src.pipeline.embeddings.common import (
     SEG_TOKEN_PATTERN,
+    add_test_arg,
+    fold_names,
+    fold_parts,
     load_config_from_argv,
     load_texts,
     output_dir,
@@ -42,12 +46,12 @@ from src.pipeline.embeddings.common import (
     save_info,
     save_split,
     segmented_stopwords,
-    split_names,
     strip_segmented_phrases,
 )
+from src.pipeline.embeddings.tfidf_svd import load_fitted
 
 BRANCH = "phow2v"
-WEIGHTINGS = ("tfidf", "sif", "mean")
+WEIGHTINGS = ("tfidf", "mean")
 
 
 def _pretokenized(doc: list[str]) -> list[str]:
@@ -131,12 +135,15 @@ class PhoW2VEmbedding:
     """Weighted mean of PhoW2V vectors over a post's tokens.
 
     weighting:
-      "tfidf": each token occurrence weighs idf(w) (so a word weighs tf * idf). Words unseen in train get the max idf.
-      "sif":   a / (a + p(w)), p(w) = word frequency in train (Arora et al., 2017). Unseen words get weight 1.
+      "tfidf": each token occurrence weighs idf(w) from tfidf, the frozen TfidfVectorizer of the tfidf_svd
+               branch fitted on the same fold's train (so a word weighs tf * idf). Only its single words are
+               used. Words outside its vocabulary (rare in train, or unseen) get its highest idf.
       "mean":  every token weighs 1.
     Stopwords and words in more than max_df of train posts get weight 0. Tokens without a vector are skipped.
-    remove_pc: remove the first singular vector of the train post vectors from every post vector
-      (the SIF post-processing step; uncentered, as in Arora et al.'s reference code).
+
+    Always applied (not a hyperparameter): the first singular vector of the train post vectors is removed
+    from every post vector (uncentered, as in Arora et al., 2017). Without it, all PhoW2V post means share
+    one dominant direction (cosine between two different posts about 0.72); with it, about 0.01.
     """
 
     def __init__(
@@ -145,20 +152,20 @@ class PhoW2VEmbedding:
         stop_words: list[str],
         stop_phrases: list[str] | None = None,
         weighting: str = "tfidf",
-        sif_a: float = 1e-3,
+        tfidf: TfidfVectorizer | None = None,
         max_df: float = 0.85,
-        remove_pc: bool = False,
         random_state: int = 42,
     ):
         if weighting not in WEIGHTINGS:
             raise ValueError(f"weighting must be one of {WEIGHTINGS}, got {weighting!r}")
+        if weighting == "tfidf" and tfidf is None:
+            raise ValueError('weighting="tfidf" needs the fitted TfidfVectorizer of the tfidf_svd branch')
         self.vectors = vectors
         self.stop_words = set(stop_words)
         self.stop_phrases = stop_phrases or []
         self.weighting = weighting
-        self.sif_a = sif_a
+        self.tfidf = tfidf
         self.max_df = max_df
-        self.remove_pc = remove_pc
         self.random_state = random_state
         self.token_re = re.compile(SEG_TOKEN_PATTERN)
 
@@ -173,18 +180,17 @@ class PhoW2VEmbedding:
         x_counts = counts.fit_transform(docs)  # posts x words
         words = counts.get_feature_names_out()
         df = np.asarray((x_counts > 0).sum(axis=0)).ravel()
-        tf = np.asarray(x_counts.sum(axis=0)).ravel()
-
-        # Smoothed idf: ln((1 + n) / (1 + df)) + 1. Unseen words get the idf of df = 0
-        self.idf = dict(zip(words, TfidfTransformer().fit(x_counts).idf_))
-        self.unseen_idf = math.log(1 + n) + 1
-        self.prob = dict(zip(words, tf / tf.sum()))
         self.too_common = set(words[df / n > self.max_df])
 
-        self.pc = None
-        if self.remove_pc:
-            svd = TruncatedSVD(n_components=1, n_iter=7, random_state=self.random_state)
-            self.pc = svd.fit(self._pool(docs)).components_[0]
+        if self.weighting == "tfidf":
+            # Single words of the frozen TF-IDF (its bigrams have no word vector)
+            vocab = self.tfidf.vocabulary_
+            self.idf = {term: float(self.tfidf.idf_[i]) for term, i in vocab.items() if " " not in term}
+            self.unseen_idf = float(self.tfidf.idf_.max())
+
+        # First principal component of the train post vectors (removed in transform)
+        svd = TruncatedSVD(n_components=1, n_iter=7, random_state=self.random_state)
+        self.pc = svd.fit(self._pool(docs)).components_[0]
         return self
 
     def _weight(self, word: str) -> float:
@@ -192,8 +198,6 @@ class PhoW2VEmbedding:
             return 0.0
         if self.weighting == "tfidf":
             return self.idf.get(word, self.unseen_idf)
-        if self.weighting == "sif":
-            return self.sif_a / (self.sif_a + self.prob.get(word, 0.0))
         return 1.0
 
     def _pool(self, docs: list[list[str]]) -> np.ndarray:
@@ -214,8 +218,7 @@ class PhoW2VEmbedding:
     def transform(self, texts: list[str]) -> np.ndarray:
         docs = self.tokenize(texts)
         x = self._pool(docs)
-        if self.pc is not None:
-            x = x - np.outer(x @ self.pc, self.pc)
+        x = x - np.outer(x @ self.pc, self.pc)
         self.last_coverage = self.coverage(docs)
         return normalize(x)
 
@@ -236,13 +239,12 @@ def parse_args(config: dict) -> argparse.Namespace:
     p.add_argument("--config", default="config/CONFIG.toml", help="Config file (default: config/CONFIG.toml)")
     p.add_argument("--folds", type=int, nargs="+", help="Folds to run, e.g. --folds 1 3 (default: all)")
     p.add_argument("--output-dir", help="Where to write .npy files (default: {paths.embeddings_dir}/phow2v)")
+    add_test_arg(p)
     p.add_argument("--prepare-only", action="store_true", help="Only convert the PhoW2V download, then stop")
 
     h = p.add_argument_group("hyperparameters (defaults from [features.phow2v])")
-    h.add_argument("--weighting", choices=WEIGHTINGS, default=cfg["weighting"], help="Token weights in the mean (default: %(default)s)")
-    h.add_argument("--sif-a", type=float, default=cfg["sif_a"], help="SIF smoothing a, only with --weighting sif (default: %(default)s)")
+    h.add_argument("--weighting", choices=WEIGHTINGS, default=cfg["weighting"], help="Token weights in the mean: idf of the tfidf_svd branch's frozen TF-IDF, or equal weights (default: %(default)s)")
     h.add_argument("--max-df", type=float, default=cfg["max_df"], help="Words in more than this share of train posts get weight 0 (default: %(default)s)")
-    h.add_argument("--remove-pc", action=argparse.BooleanOptionalAction, default=cfg["remove_pc"], help="Subtract the first principal component (default: %(default)s)")
     return p.parse_args()
 
 
@@ -260,28 +262,26 @@ def main():
     stop_words, stop_phrases = segmented_stopwords(config)
     params = {
         "weighting": args.weighting,
-        "sif_a": args.sif_a,
         "max_df": args.max_df,
-        "remove_pc": args.remove_pc,
     }
     out_dir = output_dir(config, BRANCH, args.output_dir)
 
     folds_info = {}
-    for train_name, val_name in split_names(config, args.folds):
-        train, val = load_texts(config, train_name), load_texts(config, val_name)
-        emb = PhoW2VEmbedding(vectors, stop_words, stop_phrases, random_state=config["project"]["random_state"],
-                              **params).fit(train)
-        save_split(out_dir, train_name, emb.transform(train))
-        train_cov = emb.last_coverage
-        save_split(out_dir, val_name, emb.transform(val))
-        val_cov = emb.last_coverage
-        folds_info[train_name] = {
-            "train_posts": len(train), "val_posts": len(val), "train": train_cov, "val": val_cov,
-        }
-        print(f"{train_name}: {len(train)} train / {len(val)} val posts, coverage train={train_cov} val={val_cov}")
+    for fold in fold_names(config, args.folds):
+        texts = {part: load_texts(config, fold, part) for part in fold_parts(args.test)}
+        tfidf = load_fitted(config, fold)["tfidf"] if args.weighting == "tfidf" else None
+        emb = PhoW2VEmbedding(vectors, stop_words, stop_phrases, tfidf=tfidf,
+                              random_state=config["project"]["random_state"], **params).fit(texts["train"])
+        folds_info[fold] = {}
+        for part, t in texts.items():
+            save_split(config, out_dir, fold, part, emb.transform(t))
+            folds_info[fold][part] = {"posts": len(t), **emb.last_coverage}
+        print(f"{fold}: {folds_info[fold]}")
 
+    tfidf_source = config["paths"]["tfidf_svd_model_dir"] if args.weighting == "tfidf" else None
     save_info(out_dir, {"branch": BRANCH, "vectors": str(cfg["archive"]), "dim": vectors.dim,
-                        "params": params, "folds": folds_info})
+                        "params": params, "remove_first_pc": True, "tfidf_model_dir": tfidf_source,
+                        "folds": folds_info})
     print(f"PhoW2V success! -> {out_dir}")
 
 

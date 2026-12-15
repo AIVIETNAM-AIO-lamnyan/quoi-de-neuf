@@ -441,3 +441,56 @@ tr ơi	trời ơi
 tr đấc cơi	trời đất ơi
 nc ngoài	nước ngoài
 nc mắt	nước mắt
+nma	nhưng mà
+nhma	nhưng mà
+nhìu	nhiều
+nhieu	nhiều
+nì	này
+cíu	cứu
+quài	hoài
+nhoa	nha
+gòi	rồi
+thưn	thương
+coá	có
+coa	có
+mềnh	mình
+kbiet	không biết
+vứi	với
+cthuc	công thức
+luon	luôn
+xiền	tiền
+iem	em
+quớ	quá
+cug	cũng
+cũm	cũng
+hsinh	học sinh
+srm	sữa rửa mặt
+ttin	thông tin
+inb	inbox
+đhoc	đại học
+snhat	sinh nhật
+yc	yêu cầu
+tus	status
+ord	order
+cre	credit
+rv	review
+knghiem	kinh nghiệm
+naog	nào
+spham	sản phẩm
+cthang	cầu thang
+bíc	biết
+dợ	vậy
+bh	bao giờ
+h	giờ
+thui	thôi
+siu	siêu
+hem	không
+lém	lắm
+cmay	các mày
+ạa	ạ
+ạaa	ạ
+rùii	rồi
+thuii	thôi
+luônn	luôn
+lắmm	lắm
+cùngg	cùng

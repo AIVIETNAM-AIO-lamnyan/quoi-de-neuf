@@ -171,7 +171,6 @@ def run_baseline(
         sublinear_tf=bool(tfidf_cfg["sublinear_tf"]),
         n_components=int(svd_cfg["n_components"]),
         n_iter=int(svd_cfg.get("n_iter", 10)),
-        l2_norm=bool(svd_cfg["l2_normalize"]),
         random_state=random_state,
     )
     features = tfidf_pipe.fit_transform(texts)
@@ -406,7 +405,7 @@ def run_baseline(
             "ngram_range": tfidf_cfg["ngram_range"],
             "svd_components": feat_info["svd_components"],
             "svd_explained_variance_ratio": feat_info["explained_variance_ratio"],
-            "l2_normalized": bool(svd_cfg["l2_normalize"]),
+            "l2_normalized": True,  # always (src/pipeline/embeddings/tfidf_svd.py)
             "pca_2d_explained_variance_ratio": pca_variance_2d,
         },
         "best_model": {
