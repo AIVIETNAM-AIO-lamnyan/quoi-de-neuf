@@ -1,21 +1,13 @@
 import argparse
 import html
 import re
-import tomllib
 import unicodedata
-from pathlib import Path
 
 import emoji
 import pandas as pd
 from lingua import LanguageDetectorBuilder
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-
-
-def resolve(path):
-    """Relative paths in the config or on the command line are relative to the repo root."""
-    path = Path(path)
-    return path if path.is_absolute() else REPO_ROOT / path
+from src.config import load_config, resolve_path
 
 
 parser = argparse.ArgumentParser(description="Clean the merged posts and keep Vietnamese ones.")
@@ -25,12 +17,11 @@ parser.add_argument("--output", help="Cleaned CSV to write (default: paths.input
 parser.add_argument("--teencode", help="Tab-separated teencode dictionary (default: paths.teencode_file)")
 args = parser.parse_args()
 
-with open(resolve(args.config), "rb") as f:
-    config = tomllib.load(f)
+config = load_config(args.config)
 
-input_path = resolve(args.input or config["paths"]["combined_csv"])
-output_path = resolve(args.output or config["paths"]["input_csv"])
-teencode_path = resolve(args.teencode or config["paths"]["teencode_file"])
+input_path = resolve_path(args.input or config["paths"]["combined_csv"])
+output_path = resolve_path(args.output or config["paths"]["input_csv"])
+teencode_path = resolve_path(args.teencode or config["paths"]["teencode_file"])
 RAW_COL = config["data"]["raw_text_column"]
 CLEAN_COL = config["data"]["text_column"]
 LANG_COL = config["data"]["language_column"]

@@ -25,7 +25,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from src.pipeline.embeddings.common import resolve, segmented_stopwords, strip_segmented_phrases
+from src.config import resolve_path
+from src.pipeline.embeddings.common import segmented_stopwords, strip_segmented_phrases
 
 
 @dataclass
@@ -69,7 +70,7 @@ def load_test(config: dict[str, Any], embedding: str, fold: int) -> Split:
 
 def load_split(config: dict[str, Any], embedding: str, fold: int, part: str) -> Split:
     """One of train, val, test of fold i: posts, texts and vectors."""
-    stem = resolve(config["paths"]["embeddings_dir"]) / embedding / f"fold{fold}" / part
+    stem = resolve_path(config["paths"]["embeddings_dir"]) / embedding / f"fold{fold}" / part
     npy, csv = stem.with_suffix(".npy"), stem.with_suffix(".csv")
     for path in (npy, csv):
         if not path.exists():
@@ -94,6 +95,6 @@ def load_split(config: dict[str, Any], embedding: str, fold: int, part: str) -> 
 
 def _check_same_posts(config: dict[str, Any], df: pd.DataFrame, fold: int, part: str, csv: Path) -> None:
     """The CSV copy next to the vectors must still be the split CSV in data/ (not an older split)."""
-    path = resolve(config["split"]["output_dir"]) / f"fold{fold}" / f"{part}.csv"
+    path = resolve_path(config["split"]["output_dir"]) / f"fold{fold}" / f"{part}.csv"
     if path.exists() and not df["url"].equals(pd.read_csv(path)["url"]):
         raise ValueError(f"{csv} differs from {path} (data was split again). Rerun script/embed.sh.")

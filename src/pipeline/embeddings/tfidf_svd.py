@@ -30,6 +30,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, Normalizer
 
+from src.config import resolve_path
 from src.pipeline.embeddings.common import (
     SEG_TOKEN_PATTERN,
     add_test_arg,
@@ -38,7 +39,6 @@ from src.pipeline.embeddings.common import (
     load_config_from_argv,
     load_texts,
     output_dir,
-    resolve,
     save_info,
     save_split,
     segmented_stopwords,
@@ -51,7 +51,7 @@ MODEL_FILE = "pipeline.joblib"
 
 def model_path(config: dict, fold: str, model_dir: str | Path | None = None) -> Path:
     """Where the fitted pipeline of one fold is saved: {paths.tfidf_svd_model_dir}/{fold}/pipeline.joblib."""
-    return resolve(model_dir or config["paths"]["tfidf_svd_model_dir"]) / fold / MODEL_FILE
+    return resolve_path(model_dir or config["paths"]["tfidf_svd_model_dir"]) / fold / MODEL_FILE
 
 
 def load_fitted(config: dict, fold: str, model_dir: str | Path | None = None) -> Pipeline:
