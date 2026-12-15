@@ -7,7 +7,7 @@ Input:  data.segmented_column of data/foldN/{train,val,test}.csv, and the PhoW2V
         (features.phow2v.archive). If {features.phow2v.vectors_dir}/vectors.npy does not exist, the word2vec
         text file is first converted to vectors.npy + vocab.txt, which are memory-mapped when loaded.
         With weighting = "tfidf": the frozen TF-IDF of the tfidf_svd branch,
-        {paths.tfidf_svd_model_dir}/foldN/pipeline.joblib (run that branch first).
+        {paths.saved_model_dir}/foldN/tf-idf-svd/model.joblib (run script/train.sh first).
 Output: {paths.embeddings_dir}/phow2v/foldN/{train,val,test}.{npy,csv} and info.json
         (share of tokens with a vector and number of posts without any vector, per split).
 
@@ -278,7 +278,7 @@ def main():
             folds_info[fold][part] = {"posts": len(t), **emb.last_coverage}
         print(f"{fold}: {folds_info[fold]}")
 
-    tfidf_source = config["paths"]["tfidf_svd_model_dir"] if args.weighting == "tfidf" else None
+    tfidf_source = config["paths"]["saved_model_dir"] if args.weighting == "tfidf" else None
     save_info(out_dir, {"branch": BRANCH, "vectors": str(cfg["archive"]), "dim": vectors.dim,
                         "params": params, "remove_first_pc": True, "tfidf_model_dir": tfidf_source,
                         "folds": folds_info})

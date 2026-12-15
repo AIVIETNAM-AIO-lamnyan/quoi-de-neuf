@@ -4,22 +4,17 @@ Each model module exposes:
     NAME
     suggest_params(trial, space) -> dict   # sample from [hyperparams.<NAME>] in CONFIG.toml
     build(params, seed) -> estimator       # with fit(X) and predict(X)
-Add DBSCAN / KMeans by writing such a module and registering it in REGISTRY.
+Add another clustering model by writing such a module and registering it in REGISTRY.
 
 Only vectors go in and out of a model: embeddings are read from data/embeddings/ (see
 src/data/data_loader.py), nothing here computes them.
 
-Every study (embedding, model, fold) is frozen, and the selected one is copied to final/:
-
-    <tuning.saved_model_dir>/frozen/<embedding>/<model>/fold{i}/    the model tuned on fold i
-    <tuning.saved_model_dir>/final/                                 the selected model
-
+Each comparison study is frozen in <tuning.saved_model_dir>/<model>/fold{i}/<embedding>/.
 The frozen model of fold i is fitted on fold{i}/train.npy with the best parameters of that study. Its
 test score comes from fold{i}/test.npy, which lives in the same vector space, so it is not refitted.
 
 Each folder holds model.joblib (the fitted estimator) and meta.json (embedding, model, fold, params,
-seed, embedding_info {"dim": ...}, scores, versions). The "frozen" subfolder keeps these apart from the
-downloaded models in saved_model/phow2v and saved_model/vietnamese-bi-encoder.
+seed, embedding_info {"dim": ...}, scores, versions).
 """
 
 from __future__ import annotations
@@ -34,9 +29,9 @@ import joblib
 import numpy as np
 from sklearn.exceptions import ConvergenceWarning
 
-from src.models import agglomerative, gmm
+from src.models import agglomerative, gmm, kmeans
 
-REGISTRY = {module.NAME: module for module in (gmm, agglomerative)}
+REGISTRY = {module.NAME: module for module in (gmm, agglomerative, kmeans)}
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -47,7 +42,7 @@ def _resolve(path: str | Path) -> Path:
 
 
 def frozen_dir(config: dict[str, Any], embedding: str, model: str, fold: int) -> Path:
-    return _resolve(config["tuning"]["saved_model_dir"]) / "frozen" / embedding / model / f"fold{fold}"
+    return _resolve(config["tuning"]["saved_model_dir"]) / model / f"fold{fold}" / embedding
 
 
 def final_dir(config: dict[str, Any]) -> Path:
@@ -76,7 +71,7 @@ def save_frozen(out_dir: Path, model: Any, meta: dict[str, Any]) -> None:
 
 def load_frozen_dir(path: Path) -> tuple[Any, dict[str, Any]]:
     if not (path / "model.joblib").exists():
-        raise FileNotFoundError(f"No frozen model in {path}. Run script/tune.sh first.")
+        raise FileNotFoundError(f"No frozen model in {path}. Run the corresponding tuning pipeline first.")
     model = joblib.load(path / "model.joblib")
     with open(path / "meta.json", encoding="utf-8") as f:
         meta = json.load(f)
