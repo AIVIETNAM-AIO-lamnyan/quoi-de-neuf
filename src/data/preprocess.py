@@ -20,7 +20,7 @@ def resolve(path):
 
 parser = argparse.ArgumentParser(description="Clean the merged posts and keep Vietnamese ones.")
 parser.add_argument("--config", default="config/CONFIG.toml", help="Config file (default: config/CONFIG.toml)")
-parser.add_argument("--input", help="Merged CSV from concat.py (default: paths.combined_csv)")
+parser.add_argument("--input", help="Merged CSV (default: paths.combined_csv)")
 parser.add_argument("--output", help="Cleaned CSV to write (default: paths.input_csv)")
 parser.add_argument("--teencode", help="Tab-separated teencode dictionary (default: paths.teencode_file)")
 args = parser.parse_args()

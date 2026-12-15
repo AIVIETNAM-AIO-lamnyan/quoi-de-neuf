@@ -10,8 +10,8 @@ of the .csv. Texts and posts are read from that copy, which keeps them aligned w
 The test posts are the same in every fold, but each fold has its own test vectors, made with that
 fold's fit. So everything of fold i (train, val, test) lives in one vector space, and the model tuned
 on fold i is applied to fold i's test vectors as it is, without being refitted:
-  - tuning:  load_fold       -> train (fit) and val (score)
-  - testing: load_fold_test  -> test (score)
+  - tuning:  load_train_val  -> train (fit) and val (score)
+  - testing: load_test       -> test (score)
 
 Texts are the pyvi-segmented column (data.segmented_column) with multi-word stop-phrases removed.
 """
@@ -49,7 +49,7 @@ class FoldData:
     info: dict[str, Any] = field(default_factory=dict)
 
 
-def load_fold(config: dict[str, Any], embedding: str, fold: int) -> FoldData:
+def load_train_val(config: dict[str, Any], embedding: str, fold: int) -> FoldData:
     """Train and val of one fold. Test is not read here, so tuning never sees it."""
     splits = {part: load_split(config, embedding, fold, part) for part in ("train", "val")}
     return FoldData(
@@ -62,7 +62,7 @@ def load_fold(config: dict[str, Any], embedding: str, fold: int) -> FoldData:
     )
 
 
-def load_fold_test(config: dict[str, Any], embedding: str, fold: int) -> Split:
+def load_test(config: dict[str, Any], embedding: str, fold: int) -> Split:
     """The test posts with fold i's test vectors (same space as fold i's train and val)."""
     return load_split(config, embedding, fold, "test")
 

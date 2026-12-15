@@ -5,9 +5,7 @@
 random_state = 42
 
 [paths]
-raw_data_dir = "data"                  # daily crawl CSVs (input of concat.py)
-raw_data_pattern = "*-*.csv"           # matches 3-11.csv, 12-12.csv, ... but not the outputs below
-combined_csv = "data/combined.csv"     # output of concat.py, input of preprocess.py
+combined_csv = "data/combined.csv"     # input of preprocess.py
 input_csv = "data/preprocessed.csv"    # output of preprocess.py, input of the baseline
 teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"

@@ -7,7 +7,7 @@ Each model module exposes:
 Add DBSCAN / KMeans by writing such a module and registering it in REGISTRY.
 
 Only vectors go in and out of a model: embeddings are read from data/embeddings/ (see
-src/pipeline/fold_data.py), nothing here computes them.
+src/data/data_loader.py), nothing here computes them.
 
 Every study (embedding, model, fold) is frozen, and the selected one is copied to final/:
 
