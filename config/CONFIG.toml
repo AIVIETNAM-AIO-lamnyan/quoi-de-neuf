@@ -13,7 +13,8 @@ teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"
 results_dir = "results/baseline"
 saved_model_dir = "saved_model/baseline"
-embeddings_dir = "data/embeddings"     # <branch>/fold{i}/{train,val}.{npy,csv}, <branch>/{trainval,test}.{npy,csv}
+embeddings_dir = "data/embeddings"     # <branch>/fold{i}/{train,val,test}.{npy,csv}
+tfidf_svd_model_dir = "saved_model/tfidf_svd"   # fold{i}/pipeline.joblib, frozen; its TF-IDF weights PhoW2V
 
 [data]
 raw_text_column = "text"               # post text in the crawled CSVs
@@ -30,7 +31,7 @@ vietnamese_threshold = 0.2             # min share of words with Vietnamese-only
 # Days are whole local days in `timezone`, both ends inclusive. Posts outside every block are skipped.
 # Validation is the last 2 days of each fold, split by time (not random) so same-day topics don't leak.
 [split]
-output_dir = "data"                    # writes fold{i}_train.csv, fold{i}_val.csv, test.csv
+output_dir = "data"                    # writes fold{i}/train.csv, val.csv, test.csv (test copied to each fold)
 timezone = "Asia/Ho_Chi_Minh"
 date_column = "posted_at"
 test = ["2026-12-09", "2026-12-13"]
@@ -66,17 +67,15 @@ sublinear_tf = true
 [features.svd]
 n_components = 50
 n_iter = 10
-l2_normalize = true
+# The output is always L2-normalized (not configurable), like every embedding branch
 
 # Embedding branches (src/pipeline/embeddings/). tfidf_svd reuses [features.tfidf] / [features.svd]
 # above as its defaults and also takes every hyperparameter on the command line.
 [features.phow2v]
 archive = "saved_model/phow2v/word2vec_vi_words_100dims.zip"   # PhoW2V word-level download
 vectors_dir = "saved_model/phow2v"     # converted vectors.npy + vocab.txt (made on first run)
-weighting = "tfidf"                    # "tfidf", "sif" or "mean"
-sif_a = 1e-3                           # SIF smoothing, only used when weighting = "sif"
+weighting = "tfidf"                    # "tfidf" (idf of the tfidf_svd branch's frozen TF-IDF) or "mean"
 max_df = 0.85                          # words in more than this share of train posts get weight 0
-remove_pc = false                      # subtract the first principal component (SIF post-processing)
 
 [features.bi_encoder]                  # no hyperparameters: always L2-normalized, max 256 tokens
 model_dir = "saved_model/vietnamese-bi-encoder"   # bkai-foundation-models/vietnamese-bi-encoder
@@ -143,14 +142,14 @@ ch_norm_const = 5
 cluster_weight = 0.5
 topic_weight = 0.5
 
-# Optuna tuning on fold{i}_train / fold{i}_val, then the frozen best model of each study is scored on test.
+# Optuna tuning on fold{i}/train / fold{i}/val, then the frozen best model of each study is scored on test.
 [tuning]
 n_trials = 50
 folds = [1, 2, 3]
 models = ["gmm", "agglomerative"]
 # Branch names in src/pipeline/embeddings/. "tfidf_svd" is computed on the fly (fitted on each fold's train,
 # defaults from [features.tfidf] / [features.svd]). "phow2v" and "bi_encoder" are read from
-# <paths.embeddings_dir>/<name>/ (run script/embed.sh first). Test vectors: <name>/test.npy.
+# <paths.embeddings_dir>/<name>/ (run script/embed.sh first). Test vectors: <name>/fold{i}/test.npy.
 embeddings = ["tfidf_svd"]
 results_dir = "results/tuning"
 test_results_dir = "results/test"
