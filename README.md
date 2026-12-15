@@ -172,7 +172,21 @@ Theo yêu cầu môn học về việc sử dụng các thuật toán Machine Le
 
 - **Các họ mô hình phân cụm cốt lõi (Core Clustering Models):**
   - **K-Means & K-Means++:** Mô hình baseline sử dụng tâm cụm và khoảng cách trên không gian đặc trưng đã giảm chiều / chuẩn hóa $L_2$.
-  - **Các họ mô hình ứng viên cần đối chiếu:** *MiniBatchKMeans*, *Agglomerative Clustering* (phân cụm phân cấp), *DBSCAN / HDBSCAN* (phân cụm theo mật độ), *Gaussian Mixture Model (GMM)* hoặc *Spectral / k-NN Graph Clustering*. *(Danh sách model cố định cuối cùng và hyperparameter space đang được nhóm thống nhất trước khi chạy full matrix).*
+  - **Các họ mô hình ứng viên cần đối chiếu:** *MiniBatchKMeans*, *Agglomerative Clustering* (phân cụm phân cấp), *DBSCAN / HDBSCAN* (phân cụm theo mật độ), *Gaussian Mixture Model (GMM)* hoặc *Spectral / k-NN Graph Clustering*. *(Không gian siêu tham số của GMM và Agglomerative đã chốt, xem bên dưới; của các model còn lại do người phụ trách cập nhật.)*
+  - **Không gian siêu tham số của GMM và Agglomerative** (nguồn duy nhất là `[hyperparams.gmm]` và `[hyperparams.agglomerative]` trong [`config/CONFIG.toml`](config/CONFIG.toml); mỗi study Optuna chạy `tuning.n_trials = 50` trial, sampler TPE):
+
+    | Model | Tham số | Miền giá trị |
+    | :--- | :--- | :--- |
+    | GMM | `n_components` | số nguyên 3 – 50, lấy mẫu theo thang log (cùng khoảng với `k_range` của K-Means baseline) |
+    | GMM | `covariance_type` | `diag`, `spherical`, `tied` (bỏ `full`: ma trận hiệp phương sai 50×50 mỗi thành phần với khoảng 600 bài dễ overfit train, val/test dồn vào 1–2 thành phần) |
+    | GMM | `reg_covar` | 1e-6 – 1e-2, lấy mẫu theo thang log |
+    | GMM | `init_params` | `kmeans`, `k-means++` |
+    | GMM | `n_init`, `max_iter` | cố định 3 và 300 |
+    | Agglomerative | `n_clusters` | số nguyên 3 – 50, lấy mẫu theo thang log (cùng khoảng với `k_range` của K-Means baseline) |
+    | Agglomerative | `linkage` | `ward`, `average`, `complete` |
+    | Agglomerative | `metric` | `euclidean`, `cosine` (`ward` chỉ dùng `euclidean` nên không lấy mẫu `metric` khi chọn `ward`) |
+
+    Agglomerative không có `predict`, nên bài mới được gán vào cụm có centroid gần nhất theo cosine (`src/models/agglomerative.py`). Mỗi study chạy riêng trên từng (nhánh embedding, fold); điểm mục tiêu là S0 trên tập validation ([config/README.md](config/README.md)).
 - **Vai trò bổ trợ của các thuật toán có giám sát (`KNN`, `SVM`, `Decision Tree`):**
   - Không thay thế bước phân cụm khám phá chủ đề ban đầu, nhưng có thể sử dụng làm **bài kiểm tra khả năng tách biệt (Cluster Separability Check)** hoặc gán nhãn nhanh bài viết mới dựa trên tập cụm đã xác định.
 
