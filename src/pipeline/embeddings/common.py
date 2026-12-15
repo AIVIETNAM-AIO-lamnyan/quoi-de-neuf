@@ -51,7 +51,7 @@ def fold_parts(with_test: bool) -> list[str]:
 
 def load_split(config: dict, fold: str, part: str) -> pd.DataFrame:
     """The split CSV from split.py: data/{fold}/{part}.csv."""
-    return pd.read_csv(resolve(config["split"]["output_dir"]) / fold / f"{part}.csv")
+    return pd.read_csv(resolve_path(config["split"]["output_dir"]) / fold / f"{part}.csv")
 
 
 def load_texts(config: dict, fold: str, part: str) -> list[str]:

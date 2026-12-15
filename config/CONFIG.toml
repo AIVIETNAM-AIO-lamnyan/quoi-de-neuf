@@ -5,9 +5,7 @@
 random_state = 42
 
 [paths]
-raw_data_dir = "data"                  # daily crawl CSVs (input of concat.py)
-raw_data_pattern = "*-*.csv"           # matches 3-11.csv, 12-12.csv, ... but not the outputs below
-combined_csv = "data/combined.csv"     # output of concat.py, input of preprocess.py
+combined_csv = "data/combined.csv"     # input of preprocess.py
 input_csv = "data/preprocessed.csv"    # output of preprocess.py, input of the baseline
 teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"
@@ -93,7 +91,7 @@ k_range = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 
 
 # Optuna search spaces (src/models/). Ranges are inclusive.
 [hyperparams.gmm]
-n_components = [3, 15]
+n_components = [3, 50]                 # same range as the K-Means baseline k_range (leader's choice)
 # "full" is left out: a 50x50 covariance per component from ~600 posts overfits train, and val/test
 # then collapse into 1-2 components (seen on the earlier vi+en data). Add it back to try anyway.
 covariance_type = ["diag", "spherical", "tied"]
@@ -103,7 +101,7 @@ n_init = 3
 max_iter = 300
 
 [hyperparams.agglomerative]
-n_clusters = [3, 15]
+n_clusters = [3, 50]                   # same range as the K-Means baseline k_range (leader's choice)
 linkage = ["ward", "average", "complete"]
 metric = ["euclidean", "cosine"]       # ward only works with euclidean, so it is not sampled for ward
 

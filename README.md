@@ -2,8 +2,6 @@
 
 > **Mục tiêu:** Phân cụm bài viết tiếng Việt trên mạng xã hội Threads để nhận diện các chủ đề đang được quan tâm, trích xuất từ khóa đại diện cho từng cụm (`c-TF-IDF`) và đánh giá khả năng mở rộng theo dòng thời gian với Dynamic Topic Modeling (DTM).
 
-> Người làm model: xem [config/README.md](config/README.md) để biết cách tính điểm S0 và dùng config chung.
-
 ### Cài đặt nhanh (`uv`)
 
 ```bash
@@ -14,7 +12,7 @@ uv sync --directory config
 ### Chạy nhanh
 
 ```bash
-./script/pipeline.sh   # Gộp file CSV theo ngày, tiền xử lý, tách từ (pyvi) và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}/{train,val,test}.csv
+./script/pipeline.sh   # Tiền xử lý, tách từ (pyvi) và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}/{train,val,test}.csv
 ./script/train.sh      # Chạy baseline (tự chạy pipeline.sh nếu chưa có data/preprocessed.csv)
 ./script/embed.sh      # Tạo embedding cho cả 3 nhánh -> data/embeddings/<nhánh>/ (tự chạy pipeline.sh nếu chưa có data/fold1/train.csv)
 uv run --project config python -m src.analyze.plot_baseline   # Vẽ biểu đồ từ kết quả baseline
@@ -51,18 +49,16 @@ uv run --project config python -m src.pipeline.embeddings.bi_encoder    # bkai-f
 
 ### Chạy từng bước xử lý dữ liệu
 
-`script/pipeline.sh` chạy lần lượt 4 script dưới đây. Có thể chạy riêng từng script từ thư mục gốc của repo, **theo đúng thứ tự**:
+`script/pipeline.sh` chạy lần lượt 3 script dưới đây. Có thể chạy riêng từng script từ thư mục gốc của repo, **theo đúng thứ tự**:
 
 ```bash
-uv run --project config python -m src.data.concat       # 1. Gộp file CSV theo ngày
-uv run --project config python -m src.data.preprocess   # 2. Làm sạch, chuẩn hóa dấu thanh (hòa -> hoà), giữ bài tiếng Việt
-uv run --project config python -m src.data.segment      # 3. Tách từ bằng pyvi (cột seg_text)
-uv run --project config python -m src.data.split        # 4. Chia theo thời gian thành 3 fold và tập test
+uv run --project config python -m src.data.preprocess   # 1. Làm sạch, chuẩn hóa dấu thanh (hòa -> hoà), giữ bài tiếng Việt
+uv run --project config python -m src.data.segment      # 2. Tách từ bằng pyvi (cột seg_text)
+uv run --project config python -m src.data.split        # 3. Chia theo thời gian thành 3 fold và tập test
 ```
 
 | Script | Đầu vào | Đầu ra | Tùy chọn |
 | :--- | :--- | :--- | :--- |
-| `concat.py` | `data/<ngày>-<tháng>.csv` | `data/combined.csv` | `--input-dir`, `--pattern`, `--output` |
 | `preprocess.py` | `data/combined.csv`, `src/data/teencode.txt` | `data/preprocessed.csv` (thêm cột `clean_text`, `lang`) | `--input`, `--output`, `--teencode` |
 | `segment.py` | `data/preprocessed.csv` | `data/preprocessed.csv` (thêm cột `seg_text`, ví dụ `bóng_đá`) | `--input`, `--output` |
 | `split.py` | `data/preprocessed.csv` | `data/fold{1,2,3}/{train,val,test}.csv` | `--input`, `--output-dir` |
@@ -95,7 +91,7 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 
 ### 2.1. Dữ liệu đầu vào và quy tắc tiền xử lý
 
-**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu theo từng ngày tại `data/<ngày>-<tháng>.csv` (ví dụ `data/3-11.csv`). [`script/pipeline.sh`](script/pipeline.sh) gộp chúng thành `data/combined.csv` (hiện có **3.093 bài viết**) và tiền xử lý thành `data/preprocessed.csv` (hiện có **1.679 bài viết tiếng Việt**, chỉ giữ ngôn ngữ trong `preprocessing.languages = ["vi"]`, với mốc `posted_at` từ `2026-05-25` đến `2026-12-12`).
+**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu theo từng ngày tại `data/<ngày>-<tháng>.csv` (ví dụ `data/3-11.csv`). Chúng đã được gộp thành `data/combined.csv` (hiện có **3.093 bài viết**); [`script/pipeline.sh`](script/pipeline.sh) tiền xử lý thành `data/preprocessed.csv` (hiện có **1.679 bài viết tiếng Việt**, chỉ giữ ngôn ngữ trong `preprocessing.languages = ["vi"]`, với mốc `posted_at` từ `2026-05-25` đến `2026-12-12`).
 
 | Cột | Kiểu / Định dạng | Mô tả |
 | :--- | :--- | :--- |
@@ -107,7 +103,7 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 | `shares` | Numeric (có thể khuyết) | Số lượt chia sẻ ghi nhận tại thời điểm crawl |
 | `comments` | Numeric (có thể khuyết) | Số lượt bình luận ghi nhận tại thời điểm crawl |
 
-**Pipeline xử lý dữ liệu** ([`script/pipeline.sh`](script/pipeline.sh)): `concat.py` → `preprocess.py` → `segment.py` → `split.py`.
+**Pipeline xử lý dữ liệu** ([`script/pipeline.sh`](script/pipeline.sh)): `preprocess.py` → `segment.py` → `split.py` (đầu vào là `data/combined.csv`).
 
 **Tiền xử lý (`preprocess.py`)**, đầu ra là cột `clean_text` và `lang`:
 
@@ -172,7 +168,21 @@ Theo yêu cầu môn học về việc sử dụng các thuật toán Machine Le
 
 - **Các họ mô hình phân cụm cốt lõi (Core Clustering Models):**
   - **K-Means & K-Means++:** Mô hình baseline sử dụng tâm cụm và khoảng cách trên không gian đặc trưng đã giảm chiều / chuẩn hóa $L_2$.
-  - **Các họ mô hình ứng viên cần đối chiếu:** *MiniBatchKMeans*, *Agglomerative Clustering* (phân cụm phân cấp), *DBSCAN / HDBSCAN* (phân cụm theo mật độ), *Gaussian Mixture Model (GMM)* hoặc *Spectral / k-NN Graph Clustering*. *(Danh sách model cố định cuối cùng và hyperparameter space đang được nhóm thống nhất trước khi chạy full matrix).*
+  - **Các họ mô hình ứng viên cần đối chiếu:** *MiniBatchKMeans*, *Agglomerative Clustering* (phân cụm phân cấp), *DBSCAN / HDBSCAN* (phân cụm theo mật độ), *Gaussian Mixture Model (GMM)* hoặc *Spectral / k-NN Graph Clustering*. *(Không gian siêu tham số của GMM và Agglomerative đã chốt, xem bên dưới; của các model còn lại do người phụ trách cập nhật.)*
+  - **Không gian siêu tham số của GMM và Agglomerative** (nguồn duy nhất là `[hyperparams.gmm]` và `[hyperparams.agglomerative]` trong [`config/CONFIG.toml`](config/CONFIG.toml); mỗi study Optuna chạy `tuning.n_trials = 50` trial, sampler TPE):
+
+    | Model | Tham số | Miền giá trị |
+    | :--- | :--- | :--- |
+    | GMM | `n_components` | số nguyên 3 – 50, lấy mẫu theo thang log (cùng khoảng với `k_range` của K-Means baseline) |
+    | GMM | `covariance_type` | `diag`, `spherical`, `tied` (bỏ `full`: ma trận hiệp phương sai 50×50 mỗi thành phần với khoảng 600 bài dễ overfit train, val/test dồn vào 1–2 thành phần) |
+    | GMM | `reg_covar` | 1e-6 – 1e-2, lấy mẫu theo thang log |
+    | GMM | `init_params` | `kmeans`, `k-means++` |
+    | GMM | `n_init`, `max_iter` | cố định 3 và 300 |
+    | Agglomerative | `n_clusters` | số nguyên 3 – 50, lấy mẫu theo thang log (cùng khoảng với `k_range` của K-Means baseline) |
+    | Agglomerative | `linkage` | `ward`, `average`, `complete` |
+    | Agglomerative | `metric` | `euclidean`, `cosine` (`ward` chỉ dùng `euclidean` nên không lấy mẫu `metric` khi chọn `ward`) |
+
+    Agglomerative không có `predict`, nên bài mới được gán vào cụm có centroid gần nhất theo cosine (`src/models/agglomerative.py`). Mỗi study chạy riêng trên từng (nhánh embedding, fold); điểm mục tiêu là S0 trên tập validation.
 - **Vai trò bổ trợ của các thuật toán có giám sát (`KNN`, `SVM`, `Decision Tree`):**
   - Không thay thế bước phân cụm khám phá chủ đề ban đầu, nhưng có thể sử dụng làm **bài kiểm tra khả năng tách biệt (Cluster Separability Check)** hoặc gán nhãn nhanh bài viết mới dựa trên tập cụm đã xác định.
 
@@ -255,8 +265,7 @@ quoi-de-neuf/
 ├── config/                   # CONFIG.toml, pyproject.toml, uv.lock
 ├── results/
 ├── data/                     # Chỉ combined.csv có trong git
-│   ├── <ngày>-<tháng>.csv    # Dữ liệu crawl theo từng ngày
-│   ├── combined.csv          # Tạo bởi concat.py
+│   ├── combined.csv          # Dữ liệu gốc, đầu vào của preprocess.py
 │   ├── preprocessed.csv      # Tạo bởi preprocess.py (clean_text, lang) và segment.py (seg_text), đầu vào của baseline
 │   ├── fold{1,2,3}/          # train.csv, val.csv, test.csv; tạo bởi split.py (chia theo thời gian, test giống nhau ở 3 fold)
 │   ├── embeddings/           # <nhánh>/fold{1,2,3}/{train,val,test}.{npy,csv}, tạo bởi src/pipeline/embeddings/
@@ -264,7 +273,7 @@ quoi-de-neuf/
 ├── saved_model/              # baseline/, phow2v/, vietnamese-bi-encoder/ (không có trong git)
 ├── src/
 │   ├── analyze/              # Vẽ biểu đồ từ kết quả baseline
-│   ├── data/                 # concat.py, preprocess.py, segment.py, split.py, teencode.txt
+│   ├── data/                 # preprocess.py, segment.py, split.py, teencode.txt
 │   ├── pipeline/             # Pipeline vector hóa, phân cụm, trích xuất từ khóa & đánh giá
 │   │   ├── embeddings/       # tfidf_svd.py, phow2v.py, bi_encoder.py (mỗi nhánh embedding một file)
 ├── script/                   # pipeline.sh, train.sh, embed.sh, download_models.sh
