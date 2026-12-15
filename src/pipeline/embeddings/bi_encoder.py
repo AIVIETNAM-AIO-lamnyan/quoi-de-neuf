@@ -1,6 +1,6 @@
 """Embedding branch: bkai-foundation-models/vietnamese-bi-encoder (PhoBERT-base-v2 sentence-transformer).
 
-Input:  data.segmented_column of foldN_train, foldN_val and test (the model expects word-segmented text).
+Input:  data.segmented_column of data/foldN/{train,val,test}.csv (the model expects word-segmented text).
         Stopwords and punctuation are not removed.
 Output: {paths.embeddings_dir}/bi_encoder/foldN/{train,val,test}.{npy,csv}
         (768 dimensions, L2-normalized; each .csv is a copy of the split CSV) and

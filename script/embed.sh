@@ -34,7 +34,7 @@ done
 [[ ${#branches[@]} -eq 0 ]] && branches=("${ALL_BRANCHES[@]}")
 
 # Generate the split CSVs if not yet there (data/ is not in git)
-if [[ ! -f "data/fold1_train.csv" ]]; then
+if [[ ! -f "data/fold1/train.csv" ]]; then
   bash script/pipeline.sh
 fi
 

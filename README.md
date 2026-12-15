@@ -14,9 +14,9 @@ uv sync --directory config
 ### Chạy nhanh
 
 ```bash
-./script/pipeline.sh   # Gộp file CSV theo ngày, tiền xử lý, tách từ (pyvi) và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}_{train,val}.csv, data/test.csv
+./script/pipeline.sh   # Gộp file CSV theo ngày, tiền xử lý, tách từ (pyvi) và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}/{train,val,test}.csv
 ./script/train.sh      # Chạy baseline (tự chạy pipeline.sh nếu chưa có data/preprocessed.csv)
-./script/embed.sh      # Tạo embedding cho cả 3 nhánh -> data/embeddings/<nhánh>/ (tự chạy pipeline.sh nếu chưa có data/fold1_train.csv)
+./script/embed.sh      # Tạo embedding cho cả 3 nhánh -> data/embeddings/<nhánh>/ (tự chạy pipeline.sh nếu chưa có data/fold1/train.csv)
 uv run --project config python -m src.analyze.plot_baseline   # Vẽ biểu đồ từ kết quả baseline
 ```
 
@@ -64,7 +64,7 @@ uv run --project config src/data/split.py        # 4. Chia theo thời gian thà
 | `concat.py` | `data/<ngày>-<tháng>.csv` | `data/combined.csv` | `--input-dir`, `--pattern`, `--output` |
 | `preprocess.py` | `data/combined.csv`, `src/data/teencode.txt` | `data/preprocessed.csv` (thêm cột `clean_text`, `lang`) | `--input`, `--output`, `--teencode` |
 | `segment.py` | `data/preprocessed.csv` | `data/preprocessed.csv` (thêm cột `seg_text`, ví dụ `bóng_đá`) | `--input`, `--output` |
-| `split.py` | `data/preprocessed.csv` | `data/fold{1,2,3}_{train,val}.csv`, `data/test.csv` | `--input`, `--output-dir` |
+| `split.py` | `data/preprocessed.csv` | `data/fold{1,2,3}/{train,val,test}.csv` | `--input`, `--output-dir` |
 
 - Mọi đường dẫn và tham số (số từ tối thiểu, ngôn ngữ giữ lại, mốc ngày của từng fold, ...) nằm trong [`config/CONFIG.toml`](config/CONFIG.toml), ở các mục `[paths]`, `[data]`, `[preprocessing]` và `[split]`.
 - Tùy chọn dòng lệnh chỉ ghi đè config cho lần chạy đó, ví dụ: `uv run --project config src/data/preprocess.py --output data/preprocessed_new.csv`. Đường dẫn tương đối được tính từ thư mục gốc của repo.
@@ -123,7 +123,7 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 
 **Tách từ (`segment.py`)**, đầu ra là cột `seg_text`: tách từ tiếng Việt bằng [pyvi](https://github.com/trungtv/pyvi). Các âm tiết của một từ được nối bằng `_` (`bóng đá` → `bóng_đá`), dấu câu được tách riêng, giữ nguyên chữ hoa/thường. Cả 3 nhánh embedding dùng cột này.
 
-**Chia dữ liệu theo thời gian (`split.py`)**: 3 fold, mỗi fold gồm tập train và tập validation (2 ngày cuối của fold), cùng một tập test. Ngày tính theo giờ `Asia/Ho_Chi_Minh`; mốc ngày nằm trong mục `[split]` của `config/CONFIG.toml`. Bài nằm ngoài mọi khoảng ngày (hiện là 61 bài) không được dùng.
+**Chia dữ liệu theo thời gian (`split.py`)**: 3 fold, mỗi fold gồm tập train và tập validation (2 ngày cuối của fold), cùng một tập test. Kết quả ghi vào `data/fold{1,2,3}/train.csv`, `val.csv`, `test.csv`; tập test giống nhau và được chép vào cả 3 thư mục fold. Ngày tính theo giờ `Asia/Ho_Chi_Minh`; mốc ngày nằm trong mục `[split]` của `config/CONFIG.toml`. Bài nằm ngoài mọi khoảng ngày (hiện là 61 bài) không được dùng.
 
 | Tập | Train | Validation |
 | :--- | :--- | :--- |
@@ -258,7 +258,7 @@ quoi-de-neuf/
 │   ├── <ngày>-<tháng>.csv    # Dữ liệu crawl theo từng ngày
 │   ├── combined.csv          # Tạo bởi concat.py
 │   ├── preprocessed.csv      # Tạo bởi preprocess.py (clean_text, lang) và segment.py (seg_text), đầu vào của baseline
-│   ├── fold{1,2,3}_{train,val}.csv, test.csv   # Tạo bởi split.py (chia theo thời gian)
+│   ├── fold{1,2,3}/          # train.csv, val.csv, test.csv; tạo bởi split.py (chia theo thời gian, test giống nhau ở 3 fold)
 │   ├── embeddings/           # <nhánh>/fold{1,2,3}/{train,val,test}.{npy,csv}, tạo bởi src/pipeline/embeddings/
 ├── docs/
 ├── saved_model/              # baseline/, phow2v/, vietnamese-bi-encoder/ (không có trong git)

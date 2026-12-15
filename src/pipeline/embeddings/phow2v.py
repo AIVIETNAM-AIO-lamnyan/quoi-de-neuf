@@ -3,7 +3,7 @@
 PhoW2V (Nguyen et al., Findings of EMNLP 2020): word-level word2vec vectors (100 dimensions) trained on
 20 GB of word-segmented, tone-normalized Vietnamese text. The vocabulary is cased ("Hà_Nội").
 
-Input:  data.segmented_column of foldN_train, foldN_val and test, and the PhoW2V download
+Input:  data.segmented_column of data/foldN/{train,val,test}.csv, and the PhoW2V download
         (features.phow2v.archive). If {features.phow2v.vectors_dir}/vectors.npy does not exist, the word2vec
         text file is first converted to vectors.npy + vocab.txt, which are memory-mapped when loaded.
 Output: {paths.embeddings_dir}/phow2v/foldN/{train,val,test}.{npy,csv} and info.json

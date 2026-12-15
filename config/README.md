@@ -10,7 +10,7 @@ Cần `uv` và Python từ 3.12. Chạy từ thư mục gốc của repo:
 uv sync --directory config
 uv run --project config src/data/preprocess.py   # data/combined.csv -> data/preprocessed.csv
 uv run --project config src/data/segment.py      # thêm cột seg_text (tách từ bằng pyvi)
-uv run --project config src/data/split.py        # -> data/fold{1,2,3}_{train,val}.csv, data/test.csv
+uv run --project config src/data/split.py        # -> data/fold{1,2,3}/{train,val,test}.csv
 ```
 
 Nếu có đủ các file crawl theo ngày trong `data/` thì dùng `./script/pipeline.sh`.
@@ -53,7 +53,7 @@ with open("config/CONFIG.toml", "rb") as f:
 # Từ dừng ở dạng đã tách từ ("mọi_người"), giống baseline
 stop_words, phrases = segmented_stopwords(config)
 
-val = pd.read_csv("data/fold1_val.csv")
+val = pd.read_csv("data/fold1/val.csv")
 texts = strip_segmented_phrases(val["seg_text"].fillna("").tolist(), phrases)
 
 # X: mảng (len(val), số chiều), labels: mảng len(val) do model của bạn tạo ra

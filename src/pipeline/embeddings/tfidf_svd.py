@@ -1,6 +1,6 @@
 """Embedding branch: TF-IDF + TruncatedSVD (LSA) + L2 normalization.
 
-Input:  data.segmented_column of foldN_train, foldN_val and test.
+Input:  data.segmented_column of data/foldN/{train,val,test}.csv.
 Output: {paths.embeddings_dir}/tfidf_svd/foldN/{train,val,test}.{npy,csv} and info.json
         (vocabulary size, SVD components and explained variance per fold). Each .csv is a copy of the
         split CSV; row i of the .npy is row i of the .csv.
