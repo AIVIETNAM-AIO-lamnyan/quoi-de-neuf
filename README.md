@@ -2,39 +2,73 @@
 
 > **Mục tiêu:** Phân cụm bài viết tiếng Việt trên mạng xã hội Threads để nhận diện các chủ đề đang được quan tâm, trích xuất từ khóa đại diện cho từng cụm (`c-TF-IDF`) và đánh giá khả năng mở rộng theo dòng thời gian với Dynamic Topic Modeling (DTM).
 
+> Người làm model: xem [config/README.md](config/README.md) để biết cách tính điểm S0 và dùng config chung.
+
 ### Cài đặt nhanh (`uv`)
 
 ```bash
 uv sync --directory config
+./script/download_models.sh   # Tải PhoW2V và vietnamese-bi-encoder vào saved_model/ (khoảng 1,3 GB), bỏ qua model đã có
 ```
 
 ### Chạy nhanh
 
 ```bash
-./script/pipeline.sh   # Gộp file CSV theo ngày, tiền xử lý và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}_{train,val}.csv, data/test.csv
+./script/pipeline.sh   # Gộp file CSV theo ngày, tiền xử lý, tách từ (pyvi) và chia theo thời gian -> data/preprocessed.csv, data/fold{1,2,3}_{train,val}.csv, data/test.csv
 ./script/train.sh      # Chạy baseline (tự chạy pipeline.sh nếu chưa có data/preprocessed.csv)
+./script/embed.sh      # Tạo embedding cho cả 3 nhánh -> data/embeddings/<nhánh>/ (tự chạy pipeline.sh nếu chưa có data/fold1_train.csv)
 uv run --project config python -m src.analyze.plot_baseline   # Vẽ biểu đồ từ kết quả baseline
 ```
 
+### Tạo embedding (3 nhánh)
+
+Cả 3 nhánh đọc cột `seg_text` và ghi `data/embeddings/<nhánh>/fold{1,2,3}_{train,val}.npy` + `info.json`. Mô tả phương pháp của từng nhánh: xem [mục 2.2](#22-biểu-diễn-văn-bản-3-nhánh-embedding).
+
+```bash
+./script/embed.sh                                    # Cả 3 nhánh, mọi fold
+./script/embed.sh phow2v bi_encoder                  # Chỉ các nhánh được nêu
+./script/embed.sh -- --folds 1 3                     # Tùy chọn sau "--" được truyền cho mọi nhánh được chọn
+./script/embed.sh tfidf_svd -- --min-df 2 --n-components 100
+```
+
+Hoặc chạy trực tiếp từng nhánh:
+
+```bash
+uv run --project config python -m src.pipeline.embeddings.tfidf_svd     # TF-IDF + TruncatedSVD
+uv run --project config python -m src.pipeline.embeddings.phow2v        # PhoW2V (word-level, 100d), trung bình có trọng số
+uv run --project config python -m src.pipeline.embeddings.bi_encoder    # bkai-foundation-models/vietnamese-bi-encoder (768d)
+```
+
+- Siêu tham số của `tfidf_svd` và `phow2v` có mặc định trong `config/CONFIG.toml` và có thể đặt bằng cờ dòng lệnh (xem `--help`), ví dụ:
+  - `... tfidf_svd --min-df 2 --ngram-max 1 --n-components 100 --folds 1 3`
+  - `... phow2v --weighting sif --sif-a 1e-4 --remove-pc`
+- `bi_encoder` không có siêu tham số: đầu ra luôn chuẩn hóa $L_2$, đầu vào tối đa 256 token. Cờ `--batch-size` và `--device` không làm thay đổi vector đầu ra.
+- Mỗi lần chạy, các nhánh tính lại embedding và ghi đè file `.npy` của các split được chọn.
+- Hai mô hình huấn luyện sẵn được tải bằng `./script/download_models.sh`, vào đường dẫn trong `features.phow2v.archive` và `features.bi_encoder.model_dir`:
+  - PhoW2V: `word2vec_vi_words_100dims.zip` từ mirror Google Drive liệt kê tại [PhoW2V](https://github.com/datquocnguyen/PhoW2V), lưu vào `saved_model/phow2v/`. Lần chạy đầu của nhánh `phow2v` chuyển file này sang `vectors.npy` + `vocab.txt`. Giấy phép của PhoW2V chỉ cho phép dùng cho nghiên cứu/giáo dục và không cho phép phân phối lại.
+  - Bi-encoder: lưu vào `saved_model/vietnamese-bi-encoder/`.
+
 ### Chạy từng bước xử lý dữ liệu
 
-`script/pipeline.sh` chạy lần lượt 3 script dưới đây. Có thể chạy riêng từng script từ thư mục gốc của repo, **theo đúng thứ tự**:
+`script/pipeline.sh` chạy lần lượt 4 script dưới đây. Có thể chạy riêng từng script từ thư mục gốc của repo, **theo đúng thứ tự**:
 
 ```bash
 uv run --project config src/data/concat.py       # 1. Gộp file CSV theo ngày
-uv run --project config src/data/preprocess.py   # 2. Làm sạch, giữ bài tiếng Việt và tiếng Anh
-uv run --project config src/data/split.py        # 3. Chia theo thời gian thành 3 fold và tập test
+uv run --project config src/data/preprocess.py   # 2. Làm sạch, chuẩn hóa dấu thanh (hòa -> hoà), giữ bài tiếng Việt
+uv run --project config src/data/segment.py      # 3. Tách từ bằng pyvi (cột seg_text)
+uv run --project config src/data/split.py        # 4. Chia theo thời gian thành 3 fold và tập test
 ```
 
 | Script | Đầu vào | Đầu ra | Tùy chọn |
 | :--- | :--- | :--- | :--- |
 | `concat.py` | `data/<ngày>-<tháng>.csv` | `data/combined.csv` | `--input-dir`, `--pattern`, `--output` |
 | `preprocess.py` | `data/combined.csv`, `src/data/teencode.txt` | `data/preprocessed.csv` (thêm cột `clean_text`, `lang`) | `--input`, `--output`, `--teencode` |
+| `segment.py` | `data/preprocessed.csv` | `data/preprocessed.csv` (thêm cột `seg_text`, ví dụ `bóng_đá`) | `--input`, `--output` |
 | `split.py` | `data/preprocessed.csv` | `data/fold{1,2,3}_{train,val}.csv`, `data/test.csv` | `--input`, `--output-dir` |
 
 - Mọi đường dẫn và tham số (số từ tối thiểu, ngôn ngữ giữ lại, mốc ngày của từng fold, ...) nằm trong [`config/CONFIG.toml`](config/CONFIG.toml), ở các mục `[paths]`, `[data]`, `[preprocessing]` và `[split]`.
 - Tùy chọn dòng lệnh chỉ ghi đè config cho lần chạy đó, ví dụ: `uv run --project config src/data/preprocess.py --output data/preprocessed_new.csv`. Đường dẫn tương đối được tính từ thư mục gốc của repo.
-- Cả 3 script đều có `--config` để dùng file config khác, và `--help` để xem tất cả tùy chọn.
+- Cả 4 script đều có `--config` để dùng file config khác, và `--help` để xem tất cả tùy chọn.
 ---
 
 ## 1. Mục tiêu dự án
@@ -60,7 +94,7 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 
 ### 2.1. Dữ liệu đầu vào và quy tắc tiền xử lý
 
-**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu theo từng ngày tại `data/<ngày>-<tháng>.csv` (ví dụ `data/3-11.csv`). [`script/pipeline.sh`](script/pipeline.sh) gộp chúng thành `data/combined.csv` (hiện có **3.093 bài viết**) và tiền xử lý thành `data/preprocessed.csv` (hiện có **2.654 bài viết tiếng Việt và tiếng Anh**: 2.256 `vi` + 398 `en`, với mốc `posted_at` từ `2026-05-25` đến `2026-12-12`).
+**Nguồn dữ liệu:** Dữ liệu dạng bảng được crawl từ Threads qua nhiều ngày, lưu theo từng ngày tại `data/<ngày>-<tháng>.csv` (ví dụ `data/3-11.csv`). [`script/pipeline.sh`](script/pipeline.sh) gộp chúng thành `data/combined.csv` (hiện có **3.093 bài viết**) và tiền xử lý thành `data/preprocessed.csv` (hiện có **1.679 bài viết tiếng Việt**, chỉ giữ ngôn ngữ trong `preprocessing.languages = ["vi"]`, với mốc `posted_at` từ `2026-05-25` đến `2026-12-12`).
 
 | Cột | Kiểu / Định dạng | Mô tả |
 | :--- | :--- | :--- |
@@ -72,14 +106,66 @@ Dự án đánh giá kết quả trên hai nhóm bằng chứng song song:
 | `shares` | Numeric (có thể khuyết) | Số lượt chia sẻ ghi nhận tại thời điểm crawl |
 | `comments` | Numeric (có thể khuyết) | Số lượt bình luận ghi nhận tại thời điểm crawl |
 
-**Quy tắc tiền xử lý dữ liệu:**
+**Pipeline xử lý dữ liệu** ([`script/pipeline.sh`](script/pipeline.sh)): `concat.py` → `preprocess.py` → `segment.py` → `split.py`.
 
-- **Lọc nhiễu nội dung:** Loại bỏ các bài viết rỗng, quá ngắn không mang thông tin ngữ cảnh hoặc trùng lặp hoàn toàn.
-- **Làm sạch artifact crawl & ký tự đặc biệt:** Loại bỏ các chuỗi dư thừa phát sinh từ giao diện web khi crawl (ví dụ chữ `Translate` ở cuối bài, chỉ số phân trang dạng `1 / 2`, ký tự đặc biệt/emoji không mang nghĩa chủ đề).
-- **Chuẩn hóa & từ dừng (Stopwords):** Chuẩn hóa văn bản tiếng Việt, loại bỏ các từ xuất hiện phổ biến nhưng vô nghĩa về mặt phân biệt chủ đề trên Threads (ví dụ: `mọi người`, `hôm nay`, `translate`, ...).
-- **Biểu diễn đặc trưng:** Sử dụng biểu diễn thưa (`TF-IDF`) kết hợp giảm chiều (như `TruncatedSVD` 50 chiều trong thử nghiệm nền) trước khi đưa vào các thuật toán phân cụm dựa trên khoảng cách.
+**Tiền xử lý (`preprocess.py`)**, đầu ra là cột `clean_text` và `lang`:
 
-### 2.2. Các họ mô hình và ràng buộc thuật toán
+1. Loại bài rỗng và bài trùng lặp hoàn toàn.
+2. Bỏ HTML, chữ `Translate` và chỉ số ảnh dạng `1 / 2` do giao diện Threads sinh ra khi crawl.
+3. Chuẩn hóa Unicode (NFKC), bỏ ký tự ẩn.
+4. Bỏ URL, email, số điện thoại, `@mention`; giữ lại chữ trong hashtag.
+5. Bỏ emoji và emoticon (`:))`, `<3`, `^^`, `T_T`, ...).
+6. Bỏ tiếng cười (`kkk`, `haha`, `hihi`) và rút gọn ký tự lặp (`họcccc` → `học`).
+7. Chỉ với tiếng Việt: đổi đơn vị tiền (`50k` → `50 nghìn`, `2tr` → `2 triệu`), teencode (`ko` → `không`), và chuẩn hóa vị trí dấu thanh về kiểu cũ (`hòa` → `hoà`, `thủy` → `thuỷ`) theo [quy tắc của VinAI](https://github.com/VinAIResearch/BARTpho/blob/main/VietnameseToneNormalization.md).
+8. Chuẩn hóa dấu câu và khoảng trắng.
+9. Xác định ngôn ngữ (tiếng Việt nếu ≥ 20% số từ chứa chữ cái riêng của tiếng Việt, còn lại dùng bộ phát hiện `lingua`) và chỉ giữ ngôn ngữ trong `preprocessing.languages`.
+10. Loại bài có ít hơn 15 từ (`preprocessing.min_words`).
+
+**Tách từ (`segment.py`)**, đầu ra là cột `seg_text`: tách từ tiếng Việt bằng [pyvi](https://github.com/trungtv/pyvi). Các âm tiết của một từ được nối bằng `_` (`bóng đá` → `bóng_đá`), dấu câu được tách riêng, giữ nguyên chữ hoa/thường. Cả 3 nhánh embedding dùng cột này.
+
+**Chia dữ liệu theo thời gian (`split.py`)**: 3 fold, mỗi fold gồm tập train và tập validation (2 ngày cuối của fold), cùng một tập test. Ngày tính theo giờ `Asia/Ho_Chi_Minh`; mốc ngày nằm trong mục `[split]` của `config/CONFIG.toml`. Bài nằm ngoài mọi khoảng ngày (hiện là 61 bài) không được dùng.
+
+| Tập | Train | Validation |
+| :--- | :--- | :--- |
+| fold 1 | 26/10 – 04/11: 350 bài | 05/11 – 06/11: 120 bài |
+| fold 2 | 18/11 – 27/11: 416 bài | 28/11 – 29/11: 68 bài |
+| fold 3 | 30/11 – 06/12: 390 bài | 07/12 – 08/12: 44 bài |
+| test | 09/12 – 13/12: 230 bài | |
+
+### 2.2. Biểu diễn văn bản (3 nhánh embedding)
+
+Mỗi bài viết được biểu diễn bằng 3 cách độc lập, mỗi cách là một file trong `src/pipeline/embeddings/`. Với mỗi fold, nhánh nào có bước fit thì chỉ fit trên tập train của fold đó, rồi biến đổi cả tập train và tập validation. Mọi vector đầu ra đều được chuẩn hóa $L_2$ (với TF-IDF + SVD là mặc định, có thể tắt).
+
+| Nhánh | Phương pháp | Số chiều | Học từ tập train | Siêu tham số |
+| :--- | :--- | :--- | :--- | :--- |
+| `tfidf_svd` | `TF-IDF` (unigram + bigram) → `TruncatedSVD` (LSA) → chuẩn hóa $L_2$, dạng `Pipeline` của scikit-learn | 50 (mặc định) | Từ vựng, IDF, các thành phần SVD | `ngram_max`, `min_df`, `max_df`, `max_features`, `sublinear_tf`, `n_components`, `n_iter`, `l2_norm` |
+| `phow2v` | Vector từ [PhoW2V](https://github.com/datquocnguyen/PhoW2V) (word2vec mức từ, 100 chiều, huấn luyện trên 20 GB văn bản tiếng Việt), lấy trung bình có trọng số theo các từ trong bài; tùy chọn loại bỏ thành phần chính thứ nhất (bước hậu xử lý của SIF); chuẩn hóa $L_2$ | 100 | Tần suất văn bản, IDF, xác suất từ; thành phần chính thứ nhất (nếu bật `remove_pc`) | `weighting` (`tfidf` / `sif` / `mean`), `sif_a`, `max_df`, `remove_pc` |
+| `bi_encoder` | [`bkai-foundation-models/vietnamese-bi-encoder`](https://huggingface.co/bkai-foundation-models/vietnamese-bi-encoder) (sentence-transformer dựa trên PhoBERT-base-v2), mean pooling, chuẩn hóa $L_2$, tối đa 256 token | 768 | Không (mô hình huấn luyện sẵn) | Không có |
+
+Chi tiết:
+
+- **Từ dừng:** `tfidf_svd` và `phow2v` dùng chung danh sách `src/pipeline/stopwords_vi.txt` cộng từ dừng tiếng Anh của scikit-learn (`features.english_stopwords`). Cụm nhiều từ được loại cả khi pyvi đã nối (`mọi_người`) lẫn khi chưa nối (`mọi người`). `bi_encoder` giữ nguyên từ dừng và dấu câu.
+- **Token:** chuỗi chữ cái dài từ 2 ký tự hoặc từ ghép của pyvi (`bóng_đá`, `Hà_Nội`); số và token chứa chữ số bị bỏ qua.
+- **PhoW2V:**
+  - `tfidf`: mỗi lần xuất hiện của từ có trọng số IDF; từ không có trong tập train nhận IDF lớn nhất.
+  - `sif`: trọng số $a / (a + p(w))$, với $p(w)$ là tần suất từ trong tập train.
+  - `mean`: mọi từ có trọng số 1.
+  - Ở cả 3 cách, từ xuất hiện trong nhiều hơn `max_df` bài của tập train có trọng số 0.
+  - Từ ghép không có trong PhoW2V được thay bằng trung bình vector các âm tiết của nó; từ không có vector bị bỏ qua.
+  - `remove_pc`: tìm thành phần chính thứ nhất của các vector bài viết trong tập train (`TruncatedSVD` với 1 thành phần, không trừ trung bình, theo mã nguồn của Arora et al.) và trừ phần chiếu lên thành phần này khỏi mọi vector.
+  - `info.json` ghi tỷ lệ token có vector và số bài không có vector nào.
+- **Đầu ra:** `data/embeddings/<nhánh>/fold{1,2,3}_{train,val}.npy` và `info.json` (tham số đã dùng và thống kê theo từng fold).
+- **Mô hình huấn luyện sẵn** lưu tại `saved_model/` (không có trong git): `phow2v/` (khoảng 654 MB sau khi chuyển đổi) và `vietnamese-bi-encoder/` (khoảng 542 MB).
+
+**Tài liệu tham khảo:**
+
+- Deerwester, S. et al. (1990). *Indexing by Latent Semantic Analysis.* JASIS, 41(6).
+- Nguyen, A. T., Dao, M. H. & Nguyen, D. Q. (2020). *A Pilot Study of Text-to-SQL Semantic Parsing for Vietnamese.* Findings of EMNLP 2020. (PhoW2V)
+- Arora, S., Liang, Y. & Ma, T. (2017). *A Simple but Tough-to-Beat Baseline for Sentence Embeddings.* ICLR 2017. (SIF)
+- Nguyen, D. Q. & Nguyen, A. T. (2020). *PhoBERT: Pre-trained language models for Vietnamese.* Findings of EMNLP 2020.
+- Reimers, N. & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.* EMNLP 2019.
+
+### 2.3. Các họ mô hình và ràng buộc thuật toán
 
 Theo yêu cầu môn học về việc sử dụng các thuật toán Machine Learning cổ điển (như K-Means, KNN, SVM, Decision Tree, ...), vai trò của từng nhóm thuật toán được tách bạch để giữ đúng bản chất bài toán không giám sát:
 
@@ -89,18 +175,18 @@ Theo yêu cầu môn học về việc sử dụng các thuật toán Machine Le
 - **Vai trò bổ trợ của các thuật toán có giám sát (`KNN`, `SVM`, `Decision Tree`):**
   - Không thay thế bước phân cụm khám phá chủ đề ban đầu, nhưng có thể sử dụng làm **bài kiểm tra khả năng tách biệt (Cluster Separability Check)** hoặc gán nhãn nhanh bài viết mới dựa trên tập cụm đã xác định.
 
-### 2.3. Pipeline thiết kế thí nghiệm
+### 2.4. Pipeline thiết kế thí nghiệm
 
 Pipeline thực nghiệm được chuẩn hóa theo 6 bước tuần tự:
 
-1. **Tiền xử lý dữ liệu:** Gộp các file `data/<ngày>-<tháng>.csv`, lọc bài thiếu ngữ cảnh, dọn artifact crawl, emoji nhiễu và stopwords.
-2. **Vector hóa & Giảm chiều:** Chuyển đổi văn bản sang không gian vector (`TF-IDF` + `TruncatedSVD`) nhằm giảm độ thưa và giữ thông tin ngữ nghĩa chính.
+1. **Tiền xử lý dữ liệu:** Gộp các file `data/<ngày>-<tháng>.csv`; loại bài rỗng, trùng lặp hoặc ít hơn 15 từ; bỏ artifact crawl, URL, emoji; chuẩn hóa teencode và dấu thanh; tách từ bằng pyvi; chia theo thời gian thành 3 fold và tập test (mục 2.1).
+2. **Vector hóa:** Biểu diễn bài viết bằng 3 nhánh embedding: `TF-IDF` + `TruncatedSVD`, PhoW2V và vietnamese-bi-encoder (mục 2.2).
 3. **Huấn luyện & Tìm kiếm siêu tham số:** Chạy phân cụm trên các họ mô hình với từng không gian siêu tham số và dải giá trị số cụm $N$ khác nhau.
 4. **Đánh giá & Chọn cấu hình tối ưu:** Chấm điểm toàn bộ cấu hình bằng bộ độ đo phân cụm không giám sát để chọn ra cấu hình tốt nhất cho mỗi họ mô hình.
 5. **Trích xuất & Đánh giá từ khóa (`c-TF-IDF`):** Sinh tập Top-$K$ từ khóa đại diện cho từng cụm từ mô hình tối ưu; đánh giá bằng Topic Coherence và Topic Diversity; lặp lại bước bổ sung stopwords nếu TD thấp.
 6. **Xuất kết quả & Trực quan hóa:** Lưu cấu hình/mô hình tối ưu và xuất kết quả trực quan hóa không gian cụm 2D/3D (qua giảm chiều PCA / t-SNE / UMAP) phục vụ phân tích.
 
-### 2.4. Giao thức đánh giá (Evaluation Protocol)
+### 2.5. Giao thức đánh giá (Evaluation Protocol)
 
 #### A. Đánh giá khả năng phân cụm — Độ đo không giám sát
 
@@ -148,12 +234,14 @@ Ngoài bài toán phân cụm tĩnh trên toàn bộ khoảng thời gian, dự 
 
 ### Đầu vào (Inputs)
 
-- Các file CSV bài viết Threads theo từng ngày tại `data/` (ví dụ `data/3-11.csv`). Thư mục `data/` không được đưa lên git.
+- Các file CSV bài viết Threads theo từng ngày tại `data/` (ví dụ `data/3-11.csv`). Trong thư mục `data/`, chỉ `combined.csv` được đưa lên git.
 - Danh sách từ dừng (stopwords) tùy biến cho văn bản tiếng Việt trên Threads.
+- Mô hình huấn luyện sẵn cho nhánh embedding: PhoW2V (word-level, 100 chiều) và `bkai-foundation-models/vietnamese-bi-encoder`, lưu tại `saved_model/`.
 - Cấu hình không gian siêu tham số và dải số cụm $N$ cho các họ mô hình phân cụm.
 
 ### Đầu ra kỳ vọng (Outputs)
 
+- Embedding của từng fold cho 3 nhánh tại `data/embeddings/<nhánh>/` (tạo bởi `script/embed.sh`).
 - Bảng so sánh các độ đo phân cụm (Silhouette Cosine, DBI, CH, Inertia) giữa các họ mô hình và siêu tham số.
 - Danh sách $N$ cụm tối ưu kèm Top-$K$ từ khóa `c-TF-IDF`, điểm Topic Coherence ($C_v$/NPMI) và Topic Diversity.
 - Bảng tổng hợp kết quả thẩm định mẫu 10% (thủ công / LLM).
@@ -165,18 +253,20 @@ Ngoài bài toán phân cụm tĩnh trên toàn bộ khoảng thời gian, dự 
 quoi-de-neuf/
 ├── config/                   # CONFIG.toml, pyproject.toml, uv.lock
 ├── results/
-├── data/                     # Không có trong git
+├── data/                     # Chỉ combined.csv có trong git
 │   ├── <ngày>-<tháng>.csv    # Dữ liệu crawl theo từng ngày
 │   ├── combined.csv          # Tạo bởi concat.py
-│   ├── preprocessed.csv      # Tạo bởi preprocess.py, đầu vào của baseline
+│   ├── preprocessed.csv      # Tạo bởi preprocess.py (clean_text, lang) và segment.py (seg_text), đầu vào của baseline
 │   ├── fold{1,2,3}_{train,val}.csv, test.csv   # Tạo bởi split.py (chia theo thời gian)
+│   ├── embeddings/           # .npy theo từng split, tạo bởi src/pipeline/embeddings/
 ├── docs/
-├── saved_model/
+├── saved_model/              # baseline/, phow2v/, vietnamese-bi-encoder/ (không có trong git)
 ├── src/
 │   ├── analyze/              # Vẽ biểu đồ từ kết quả baseline
-│   ├── data/                 # concat.py, preprocess.py, split.py, teencode.txt
+│   ├── data/                 # concat.py, preprocess.py, segment.py, split.py, teencode.txt
 │   ├── pipeline/             # Pipeline vector hóa, phân cụm, trích xuất từ khóa & đánh giá
-├── script/                   # pipeline.sh, train.sh
+│   │   ├── embeddings/       # tfidf_svd.py, phow2v.py, bi_encoder.py (mỗi nhánh embedding một file)
+├── script/                   # pipeline.sh, train.sh, embed.sh, download_models.sh
 ├── .gitignore
 └── README.md
 ```

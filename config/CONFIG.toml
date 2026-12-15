@@ -13,15 +13,17 @@ teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"
 results_dir = "results/baseline"
 saved_model_dir = "saved_model/baseline"
+embeddings_dir = "data/embeddings"     # one folder per embedding branch, .npy per split
 
 [data]
 raw_text_column = "text"               # post text in the crawled CSVs
 text_column = "clean_text"             # cleaned text written by preprocess.py
 language_column = "lang"               # language code written by preprocess.py ("vi", "en")
+segmented_column = "seg_text"          # pyvi-segmented clean_text written by segment.py ("bóng_đá")
 
 [preprocessing]
-languages = ["vi", "en"]               # ISO 639-1 codes of posts to keep
-min_words = 5                          # drop posts with fewer words after cleaning
+languages = ["vi"]                     # ISO 639-1 codes of posts to keep (English left out for now)
+min_words = 15                         # drop posts with fewer words after cleaning
 vietnamese_threshold = 0.2             # min share of words with Vietnamese-only letters
 
 # Time-based split of paths.input_csv (see docs/data-split.md).
@@ -60,21 +62,51 @@ min_df = 3
 max_df = 0.85
 max_features = 5000
 sublinear_tf = true
-lowercase = true
 
 [features.svd]
 n_components = 50
 n_iter = 10
 l2_normalize = true
 
+# Embedding branches (src/pipeline/embeddings/). tfidf_svd reuses [features.tfidf] / [features.svd]
+# above as its defaults and also takes every hyperparameter on the command line.
+[features.phow2v]
+archive = "saved_model/phow2v/word2vec_vi_words_100dims.zip"   # PhoW2V word-level download
+vectors_dir = "saved_model/phow2v"     # converted vectors.npy + vocab.txt (made on first run)
+weighting = "tfidf"                    # "tfidf", "sif" or "mean"
+sif_a = 1e-3                           # SIF smoothing, only used when weighting = "sif"
+max_df = 0.85                          # words in more than this share of train posts get weight 0
+remove_pc = false                      # subtract the first principal component (SIF post-processing)
+
+[features.bi_encoder]                  # no hyperparameters: always L2-normalized, max 256 tokens
+model_dir = "saved_model/vietnamese-bi-encoder"   # bkai-foundation-models/vietnamese-bi-encoder
+batch_size = 32
+device = "auto"                        # "auto" (cuda > mps > cpu), "cpu", "mps" or "cuda"
+
 [hyperparams.kmeans]
 algorithm = "KMeans"
 init = "k-means++"
 n_init = 20
 max_iter = 300
-k_range = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+k_range = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
 # Uncomment to force a single cluster count instead of sweeping k_range:
 # fixed_k = 10
+
+# Optuna search spaces (src/models/). Ranges are inclusive.
+[hyperparams.gmm]
+n_components = [3, 15]
+# "full" is left out: a 50x50 covariance per component from ~600 posts overfits train, and val/test
+# then collapse into 1-2 components (seen on the earlier vi+en data). Add it back to try anyway.
+covariance_type = ["diag", "spherical", "tied"]
+reg_covar = [1e-6, 1e-2]               # sampled on a log scale
+init_params = ["kmeans", "k-means++"]
+n_init = 3
+max_iter = 300
+
+[hyperparams.agglomerative]
+n_clusters = [3, 15]
+linkage = ["ward", "average", "complete"]
+metric = ["euclidean", "cosine"]       # ward only works with euclidean, so it is not sampled for ward
 
 [topic_extraction]
 method = "c-TF-IDF"
@@ -92,6 +124,41 @@ target_min_topic_diversity = 0.5
 validation_sample_ratio = 0.1
 validation_sample_min_per_cluster = 3
 representative_posts_per_cluster = 3
+
+# Weights of the composite score used to pick the best k. Each metric is min-max scaled over k_range.
+[evaluation.composite_weights]
+silhouette_cosine = 0.2
+davies_bouldin = 0.2
+calinski_harabasz = 0.2
+topic_coherence_npmi = 0.2
+topic_diversity = 0.2
+
+# Objective S0, shared by every model (src/pipeline/objective.py):
+#   S1..S5 = Silhouette (cosine), Davies-Bouldin, Calinski-Harabasz, Topic Diversity, Topic Coherence (NPMI),
+#   each mapped to [0, 1]: (s+1)/2, 1/(1+DB), CH/(CH+ch_norm_const), TD, (NPMI+1)/2
+#   S0 = (S1+S2+S3)/3 x cluster_weight + (S4+S5)/2 x topic_weight
+# Shared by the whole team: change these only by team agreement, or S0 of different models stops being comparable.
+[objective]
+ch_norm_const = 5
+cluster_weight = 0.5
+topic_weight = 0.5
+
+# Optuna tuning on fold{i}_train / fold{i}_val, then the frozen best model of each study is scored on test.
+[tuning]
+n_trials = 50
+folds = [1, 2, 3]
+models = ["gmm", "agglomerative"]
+# Branch names in src/pipeline/embeddings/. "tfidf_svd" is computed on the fly (fitted on each fold's train,
+# defaults from [features.tfidf] / [features.svd]). "phow2v" and "bi_encoder" are read from
+# <paths.embeddings_dir>/<name>/ (run script/embed.sh first). Test vectors: fold{i}_test.npy.
+embeddings = ["tfidf_svd"]
+results_dir = "results/tuning"
+test_results_dir = "results/test"
+saved_model_dir = "saved_model"
+# How the 3 test runs of one (embedding, model) are merged into one row: "min" (worst fold) or "mean"
+aggregate = "min"
+# A trial whose val labels use fewer clusters than this scores S0 = 0 (model collapsed)
+min_val_clusters = 3
 
 [projection]
 compute_pca_2d = true

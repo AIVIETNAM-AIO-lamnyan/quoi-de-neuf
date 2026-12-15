@@ -12,7 +12,6 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
-from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from sklearn.manifold import TSNE
 
 from src.pipeline.evaluation import (
@@ -22,11 +21,8 @@ from src.pipeline.evaluation import (
     extract_cluster_topics,
     score_and_select_best,
 )
-from src.pipeline.text_features import (
-    build_tfidf_svd_features,
-    load_stopwords,
-    strip_stop_phrases,
-)
+from src.pipeline.embeddings.common import segmented_stopwords, strip_segmented_phrases
+from src.pipeline.embeddings.tfidf_svd import make_tfidf_svd, pipeline_info
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = REPO_ROOT / "config" / "CONFIG.toml"
@@ -146,45 +142,40 @@ def run_baseline(
     proj_cfg = config["projection"]
 
     input_path = resolve_path(input_override or paths_cfg["input_csv"])
-    stopwords_path = resolve_path(paths_cfg["stopwords_file"])
     results_dir = resolve_path(results_dir_override or paths_cfg["results_dir"])
     saved_model_dir = resolve_path(paths_cfg["saved_model_dir"])
     results_dir.mkdir(parents=True, exist_ok=True)
     saved_model_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Load dataset (already cleaned and filtered by src/data/preprocess.py)
+    # 1. Load dataset (cleaned by src/data/preprocess.py, word-segmented by src/data/segment.py)
     df = pd.read_csv(input_path)
-    text_col = data_cfg["text_column"]
+    text_col = data_cfg["segmented_column"]
     if text_col not in df.columns:
         raise ValueError(
             f"Column '{text_col}' not found in {input_path}. Run script/pipeline.sh to generate it."
         )
+    texts = df[text_col].fillna("").astype(str).tolist()
 
-    # 2. Load stopwords & strip multi-word stop-phrases
-    unigram_sw, phrase_sw = load_stopwords(stopwords_path)
-    if feat_cfg.get("english_stopwords", False):
-        # Posts can be English too (see preprocessing.languages)
-        english_sw = set(ENGLISH_STOP_WORDS) | set(feat_cfg.get("english_stopwords_extra", []))
-        english_sw -= set(feat_cfg.get("english_stopwords_exclude", []))
-        unigram_sw = sorted(set(unigram_sw) | english_sw)
-    texts_cleaned = strip_stop_phrases(df[text_col].tolist(), phrase_sw)
+    # 2. Stopwords in segmented form; texts with multi-word stop-phrases removed (for topic keywords)
+    stop_words, stop_phrases = segmented_stopwords(config)
+    texts_cleaned = strip_segmented_phrases(texts, stop_phrases)
 
-    # 3. Vectorize (TF-IDF) + Reduce Dimensionality (TruncatedSVD) + L2 Normalize
-    feat_bundle = build_tfidf_svd_features(
-        texts=texts_cleaned,
-        stop_words=unigram_sw,
-        ngram_range=tuple(tfidf_cfg["ngram_range"]),
+    # 3. TF-IDF + TruncatedSVD + L2 normalize: the tfidf_svd embedding branch, fitted on all posts
+    tfidf_pipe = make_tfidf_svd(
+        stop_words,
+        stop_phrases,
+        ngram_max=int(tfidf_cfg["ngram_range"][1]),
         min_df=int(tfidf_cfg["min_df"]),
         max_df=float(tfidf_cfg["max_df"]),
-        max_features=int(tfidf_cfg["max_features"]),
+        max_features=int(tfidf_cfg["max_features"]) or None,
         sublinear_tf=bool(tfidf_cfg["sublinear_tf"]),
-        lowercase=bool(tfidf_cfg["lowercase"]),
-        svd_components=int(svd_cfg["n_components"]),
-        svd_n_iter=int(svd_cfg.get("n_iter", 10)),
-        l2_normalize=bool(svd_cfg["l2_normalize"]),
+        n_components=int(svd_cfg["n_components"]),
+        n_iter=int(svd_cfg.get("n_iter", 10)),
+        l2_norm=bool(svd_cfg["l2_normalize"]),
         random_state=random_state,
     )
-    features = feat_bundle["features"]
+    features = tfidf_pipe.fit_transform(texts)
+    feat_info = pipeline_info(tfidf_pipe)
 
     # 4. Sweep K-Means (k-means++) across k_range
     fixed_k = fixed_k_override if fixed_k_override is not None else clust_cfg.get("fixed_k")
@@ -218,7 +209,7 @@ def run_baseline(
         topics = extract_cluster_topics(
             texts=texts_cleaned,
             labels=labels,
-            stop_words=unigram_sw,
+            stop_words=stop_words,
             ngram_range=tuple(topic_cfg["ngram_range"]),
             min_df=int(topic_cfg["min_df"]),
             max_df=float(topic_cfg["max_df"]),
@@ -243,8 +234,8 @@ def run_baseline(
                 "k": k,
                 "algorithm": clust_cfg.get("algorithm", "KMeans"),
                 "init": clust_cfg.get("init", "k-means++"),
-                "svd_components": feat_bundle["svd_components"],
-                "svd_explained_variance_ratio": round(feat_bundle["explained_variance_ratio"], 4),
+                "svd_components": feat_info["svd_components"],
+                "svd_explained_variance_ratio": feat_info["explained_variance_ratio"],
                 **clust_metrics,
                 "topic_diversity": td,
                 "topic_coherence_npmi": npmi_avg,
@@ -255,6 +246,7 @@ def run_baseline(
     metrics_df = pd.DataFrame(sweep_rows)
     metrics_df = score_and_select_best(
         metrics_df,
+        weights={k: float(v) for k, v in eval_cfg["composite_weights"].items()},
         target_min_td=float(eval_cfg.get("target_min_topic_diversity", 0.5)),
     )
 
@@ -391,11 +383,10 @@ def run_baseline(
     weekly_df.to_json(weekly_json, orient="records", force_ascii=False, indent=2)
     val_df.to_json(val_json, orient="records", force_ascii=False, indent=2)
 
-    # 9. Save model artifacts
-    joblib.dump(feat_bundle["vectorizer"], saved_model_dir / "tfidf_vectorizer.joblib")
-    joblib.dump(feat_bundle["svd"], saved_model_dir / "svd_model.joblib")
-    if feat_bundle["normalizer"] is not None:
-        joblib.dump(feat_bundle["normalizer"], saved_model_dir / "l2_normalizer.joblib")
+    # 9. Save model artifacts (artifacts of earlier runs are removed first)
+    for old_artifact in saved_model_dir.glob("*.joblib"):
+        old_artifact.unlink()
+    joblib.dump(tfidf_pipe, saved_model_dir / "tfidf_svd_pipeline.joblib")
     joblib.dump(best_model, saved_model_dir / f"kmeans_k{best_k}.joblib")
 
     total_elapsed = round(time.time() - t_start, 3)
@@ -411,10 +402,10 @@ def run_baseline(
             "posted_at_max": str(df_out["posted_at"].max()) if "posted_at" in df_out.columns else None,
         },
         "features": {
-            "tfidf_vocab_size": feat_bundle["vocab_size"],
+            "tfidf_vocab_size": feat_info["vocab_size"],
             "ngram_range": tfidf_cfg["ngram_range"],
-            "svd_components": feat_bundle["svd_components"],
-            "svd_explained_variance_ratio": round(feat_bundle["explained_variance_ratio"], 4),
+            "svd_components": feat_info["svd_components"],
+            "svd_explained_variance_ratio": feat_info["explained_variance_ratio"],
             "l2_normalized": bool(svd_cfg["l2_normalize"]),
             "pca_2d_explained_variance_ratio": pca_variance_2d,
         },

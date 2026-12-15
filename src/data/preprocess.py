@@ -58,6 +58,19 @@ TEENCODE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Tone placement: new -> old on "oa", "oe", "uy" ("hòa" -> "hoà", "thủy" -> "thuỷ"), so both spellings
+# become one word. PhoW2V was pre-trained on text normalized this way. Map from
+# https://github.com/VinAIResearch/BARTpho/blob/main/VietnameseToneNormalization.md
+TONE_MAP = {}
+for new, old in {
+    "òa": "oà", "óa": "oá", "ỏa": "oả", "õa": "oã", "ọa": "oạ",
+    "òe": "oè", "óe": "oé", "ỏe": "oẻ", "õe": "oẽ", "ọe": "oẹ",
+    "ùy": "uỳ", "úy": "uý", "ủy": "uỷ", "ũy": "uỹ", "ụy": "uỵ",
+}.items():
+    TONE_MAP[new] = old
+    TONE_MAP[new.capitalize()] = old.capitalize()
+    TONE_MAP[new.upper()] = old.upper()
+
 # Letters that only appear in Vietnamese (with diacritics) + đ
 VI_CHARS = set(
     "àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ"
@@ -97,11 +110,14 @@ def clean_base(text):
 
 
 def normalize_vietnamese(text):
-    """Step 7, Vietnamese only: money units, then teencode.
+    """Step 7, Vietnamese only: money units, teencode, then tone placement ("hòa" -> "hoà").
     Not applied to English, where it would break text ("10k steps", "Apple vs Samsung" -> "với")."""
     text = re.sub(r"(\d+)\s?k\b", r"\1 nghìn", text, flags=re.IGNORECASE)
     text = re.sub(r"(\d+)\s?tr\b", r"\1 triệu", text, flags=re.IGNORECASE)
-    return TEENCODE_RE.sub(lambda m: teencode[m.group(0).lower()], text)
+    text = TEENCODE_RE.sub(lambda m: teencode[m.group(0).lower()], text)
+    for new, old in TONE_MAP.items():
+        text = text.replace(new, old)
+    return text
 
 
 def tidy(text):
