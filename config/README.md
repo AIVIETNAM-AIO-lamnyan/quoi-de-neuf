@@ -8,9 +8,9 @@ Cần `uv` và Python từ 3.12. Chạy từ thư mục gốc của repo:
 
 ```bash
 uv sync --directory config
-uv run --project config src/data/preprocess.py   # data/combined.csv -> data/preprocessed.csv
-uv run --project config src/data/segment.py      # thêm cột seg_text (tách từ bằng pyvi)
-uv run --project config src/data/split.py        # -> data/fold{1,2,3}/{train,val,test}.csv
+uv run --project config python -m src.data.preprocess   # data/combined.csv -> data/preprocessed.csv
+uv run --project config python -m src.data.segment      # thêm cột seg_text (tách từ bằng pyvi)
+uv run --project config python -m src.data.split        # -> data/fold{1,2,3}_{train,val}.csv, data/test.csv
 ```
 
 Nếu có đủ các file crawl theo ngày trong `data/` thì dùng `./script/pipeline.sh`.
