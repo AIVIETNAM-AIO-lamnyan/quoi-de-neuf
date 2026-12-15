@@ -10,9 +10,10 @@ of the .csv. Texts and posts are read from that copy, which keeps them aligned w
 
 Fold vectors and test vectors do not live in the same space (an SVD or word statistics fitted on one
 fold's train is not the one fitted on trainval), so a model fitted on a fold cannot score test.
-The test step therefore refits the best parameters of each study on trainval and scores test:
-  - tuning:  load_fold  -> train (fit) and val (score)
-  - testing: load_trainval (fit) and load_test (score), both in the trainval space
+The test step therefore refits the best parameters of each study and scores test, both in the
+trainval space (option C: same fit set as when tuning, only the vectors change):
+  - tuning:  load_fold -> train (fit) and val (score), in the fold's own space
+  - testing: load_fold_train_in_trainval (fit on that fold's train rows) and load_test (score)
 
 Texts are the pyvi-segmented column (data.segmented_column) with multi-word stop-phrases removed.
 """
@@ -67,8 +68,29 @@ def load_fold(config: dict[str, Any], embedding: str, fold: int) -> FoldData:
 
 
 def load_trainval(config: dict[str, Any], embedding: str) -> Split:
-    """Every fold's train and val posts (fold order), to refit the best parameters before scoring test."""
+    """Every fold's train and val posts (fold order), in the same vector space as test."""
     return _load(config, embedding, TRAINVAL)
+
+
+def load_fold_train_in_trainval(config: dict[str, Any], embedding: str, fold: int) -> Split:
+    """The train posts of one fold with their trainval vectors, i.e. in the same space as test.
+
+    Rows are matched to trainval by `url`, so this does not depend on the row order of trainval.
+    """
+    trainval = load_trainval(config, embedding)
+    train = _load(config, embedding, "train", fold)
+    row_of = {url: i for i, url in enumerate(trainval.frame["url"])}
+    missing = [url for url in train.frame["url"] if url not in row_of]
+    if missing:
+        raise ValueError(
+            f"{len(missing)} train posts of fold{fold} are not in trainval ({embedding}); rerun script/embed.sh."
+        )
+    rows = [row_of[url] for url in train.frame["url"]]
+    return Split(
+        frame=trainval.frame.iloc[rows].reset_index(drop=True),
+        texts=[trainval.texts[i] for i in rows],
+        X=trainval.X[rows],
+    )
 
 
 def load_test(config: dict[str, Any], embedding: str) -> Split:
