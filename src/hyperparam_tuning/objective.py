@@ -21,7 +21,7 @@ from typing import Any
 
 import numpy as np
 
-from src.pipeline.evaluation import (
+from src.evaluation import (
     compute_topic_coherence_npmi,
     compute_topic_diversity,
     evaluate_clustering,
@@ -63,7 +63,7 @@ def score_split(
     """Score one labelled split (val or test): raw metrics, S1..S5, cluster/topic score and S0.
 
     S0 is 0 when the split has fewer than 2 clusters (the metrics are undefined).
-    Noise points (label -1, DBSCAN) are left out of S1..S4, so S0 does not penalise them: report
+    Noise points (label -1, if any) are left out of S1..S4, so S0 does not penalise them: report
     noise_ratio next to S0 when comparing against models that label every post.
     """
     obj_cfg = config["objective"]
