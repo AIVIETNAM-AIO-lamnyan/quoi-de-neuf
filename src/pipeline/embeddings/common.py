@@ -2,8 +2,11 @@
 
 - Config loading and path resolution relative to the repository root.
 - Split selection (foldN_train / foldN_val, optionally test) and loading of data.segmented_column.
+- The test set: fitted on trainval (every fold's train and val posts, in fold order), applied to test.
 - Stopwords adapted to segmented text, and removal of multi-word stop-phrases.
-- Writing one .npy per split and an info.json to {paths.embeddings_dir}/{branch}/.
+- Writing each split's vectors (.npy) next to a copy of its CSV, with the same row order:
+    {paths.embeddings_dir}/{branch}/foldN/{train,val}.{csv,npy}
+    {paths.embeddings_dir}/{branch}/{trainval,test}.{csv,npy} and info.json
 """
 
 from __future__ import annotations
@@ -57,14 +60,39 @@ def split_names(config: dict, folds: list[int] | None = None, include_test: bool
     return pairs
 
 
+def load_split(config: dict, name: str) -> pd.DataFrame:
+    """One split CSV (data/{name}.csv); trainval is the fold CSVs concatenated in fold order."""
+    if name == TRAINVAL:
+        return pd.concat([load_split(config, n) for n in trainval_names(config)], ignore_index=True)
+    return pd.read_csv(resolve(config["split"]["output_dir"]) / f"{name}.csv")
+
+
 def load_texts(config: dict, name: str) -> list[str]:
     """Segmented texts of one split CSV (data/{name}.csv)."""
     path = resolve(config["split"]["output_dir"]) / f"{name}.csv"
     col = config["data"]["segmented_column"]
-    df = pd.read_csv(path)
+    df = load_split(config, name)
     if col not in df.columns:
         raise SystemExit(f"Column '{col}' not in {path}. Run script/pipeline.sh (it runs src/data/segment.py).")
     return df[col].fillna("").astype(str).tolist()
+
+
+TRAINVAL = "trainval"  # name of the fit set for the test split (all non-test posts)
+
+
+def trainval_names(config: dict) -> list[str]:
+    """Split files that make up trainval, in order: fold1_train, fold1_val, fold2_train, ..."""
+    return [n for pair in split_names(config) for n in pair if n]
+
+
+def load_trainval(config: dict) -> list[str]:
+    """Segmented texts of every fold's train and val posts (the date windows do not overlap)."""
+    return load_texts(config, TRAINVAL)
+
+
+def add_test_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--test", action=argparse.BooleanOptionalAction, default=True,
+                        help="Also write trainval.npy and test.npy (default: %(default)s)")
 
 
 def load_stopwords(stopwords_path: str | Path) -> tuple[list[str], list[str]]:
@@ -121,8 +149,21 @@ def output_dir(config: dict, branch: str, override: str | None = None) -> Path:
     return path
 
 
-def save_split(out_dir: Path, name: str, x: np.ndarray) -> None:
-    np.save(out_dir / f"{name}.npy", x.astype(np.float32))
+def split_path(out_dir: Path, name: str) -> Path:
+    """Output path without extension: foldN_train -> foldN/train, foldN_val -> foldN/val, test -> test."""
+    m = re.fullmatch(r"(fold\d+)_(train|val)", name)
+    return out_dir / m[1] / m[2] if m else out_dir / name
+
+
+def save_split(config: dict, out_dir: Path, name: str, x: np.ndarray) -> None:
+    """Write the vectors (row i = post i) and a copy of the split CSV with the same rows."""
+    df = load_split(config, name)
+    if len(df) != len(x):
+        raise ValueError(f"{name}: {len(x)} vectors for {len(df)} rows")
+    path = split_path(out_dir, name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.save(path.with_suffix(".npy"), x.astype(np.float32))
+    df.to_csv(path.with_suffix(".csv"), index=False)
 
 
 def save_info(out_dir: Path, info: dict) -> None:

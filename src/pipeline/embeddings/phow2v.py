@@ -6,12 +6,13 @@ PhoW2V (Nguyen et al., Findings of EMNLP 2020): word-level word2vec vectors (100
 Input:  data.segmented_column of foldN_train and foldN_val, and the PhoW2V download
         (features.phow2v.archive). If {features.phow2v.vectors_dir}/vectors.npy does not exist, the word2vec
         text file is first converted to vectors.npy + vocab.txt, which are memory-mapped when loaded.
-Output: {paths.embeddings_dir}/phow2v/foldN_{train,val}.npy and info.json
+Output: {paths.embeddings_dir}/phow2v/foldN/{train,val}.{npy,csv}, {trainval,test}.{npy,csv} and info.json
         (share of tokens with a vector and number of posts without any vector, per split).
 
 Each post vector is a weighted mean of its word vectors (weighting: tfidf, sif or mean), optionally
 followed by removal of the first singular vector (remove_pc), then L2-normalized. Word statistics
-(document frequency, idf, word probability) come from foldN_train only.
+(document frequency, idf, word probability) come from foldN_train only. For the test set, they come
+from trainval (all fold train and val posts); skip with --no-test.
 Hyperparameters default to [features.phow2v] in config/CONFIG.toml and can each be set on the command
 line (see --help).
 
@@ -35,6 +36,9 @@ from sklearn.preprocessing import normalize
 
 from src.pipeline.embeddings.common import (
     SEG_TOKEN_PATTERN,
+    TRAINVAL,
+    add_test_arg,
+    load_trainval,
     load_config_from_argv,
     load_texts,
     output_dir,
@@ -236,6 +240,7 @@ def parse_args(config: dict) -> argparse.Namespace:
     p.add_argument("--config", default="config/CONFIG.toml", help="Config file (default: config/CONFIG.toml)")
     p.add_argument("--folds", type=int, nargs="+", help="Folds to run, e.g. --folds 1 3 (default: all)")
     p.add_argument("--output-dir", help="Where to write .npy files (default: {paths.embeddings_dir}/phow2v)")
+    add_test_arg(p)
     p.add_argument("--prepare-only", action="store_true", help="Only convert the PhoW2V download, then stop")
 
     h = p.add_argument_group("hyperparameters (defaults from [features.phow2v])")
@@ -267,13 +272,16 @@ def main():
     out_dir = output_dir(config, BRANCH, args.output_dir)
 
     folds_info = {}
-    for train_name, val_name in split_names(config, args.folds):
-        train, val = load_texts(config, train_name), load_texts(config, val_name)
+    pairs = [(n, v, load_texts(config, n)) for n, v in split_names(config, args.folds)]
+    if args.test:
+        pairs.append((TRAINVAL, "test", load_trainval(config)))
+    for train_name, val_name, train in pairs:
+        val = load_texts(config, val_name)
         emb = PhoW2VEmbedding(vectors, stop_words, stop_phrases, random_state=config["project"]["random_state"],
                               **params).fit(train)
-        save_split(out_dir, train_name, emb.transform(train))
+        save_split(config, out_dir, train_name, emb.transform(train))
         train_cov = emb.last_coverage
-        save_split(out_dir, val_name, emb.transform(val))
+        save_split(config, out_dir, val_name, emb.transform(val))
         val_cov = emb.last_coverage
         folds_info[train_name] = {
             "train_posts": len(train), "val_posts": len(val), "train": train_cov, "val": val_cov,

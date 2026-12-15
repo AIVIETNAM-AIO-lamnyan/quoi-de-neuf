@@ -1,12 +1,14 @@
 """Embedding branch: bkai-foundation-models/vietnamese-bi-encoder (PhoBERT-base-v2 sentence-transformer).
 
-Input:  data.segmented_column of foldN_train and foldN_val (the model expects word-segmented text).
+Input:  data.segmented_column of foldN_train, foldN_val and test (the model expects word-segmented text).
         Stopwords and punctuation are not removed.
-Output: {paths.embeddings_dir}/bi_encoder/foldN_{train,val}.npy (768 dimensions, L2-normalized) and
+Output: {paths.embeddings_dir}/bi_encoder/foldN/{train,val}.{npy,csv}, {trainval,test}.{npy,csv}
+        (768 dimensions, L2-normalized; each .csv is a copy of the split CSV) and
         info.json (posts and posts longer than 256 tokens, per split).
 
 The model is pre-trained and has no fitting step and no hyperparameters. Inputs are limited to 256
-tokens (PhoBERT's maximum); longer posts are truncated. Each run encodes the selected splits and
+tokens (PhoBERT's maximum); longer posts are truncated. trainval.npy stacks every fold's train and val
+vectors in fold order (skip trainval and test with --no-test). Each run encodes the selected splits and
 overwrites their .npy files. Model location, batch size and device come from [features.bi_encoder]
 in config/CONFIG.toml; batch size and device can also be set on the command line.
 
@@ -22,6 +24,8 @@ from pathlib import Path
 import numpy as np
 
 from src.pipeline.embeddings.common import (
+    TRAINVAL,
+    add_test_arg,
     load_config_from_argv,
     load_texts,
     output_dir,
@@ -29,6 +33,7 @@ from src.pipeline.embeddings.common import (
     save_info,
     save_split,
     split_names,
+    trainval_names,
 )
 
 BRANCH = "bi_encoder"
@@ -81,6 +86,7 @@ def parse_args(config: dict) -> argparse.Namespace:
     p.add_argument("--config", default="config/CONFIG.toml", help="Config file (default: config/CONFIG.toml)")
     p.add_argument("--folds", type=int, nargs="+", help="Folds to run, e.g. --folds 1 3 (default: all)")
     p.add_argument("--output-dir", help="Where to write .npy files (default: {paths.embeddings_dir}/bi_encoder)")
+    add_test_arg(p)
 
     r = p.add_argument_group("run options (speed only, the vectors do not change)")
     r.add_argument("--batch-size", type=int, default=cfg["batch_size"], help="Posts per batch (default: %(default)s)")
@@ -98,13 +104,20 @@ def main():
     print(f"Loaded {cfg['model_dir']} on {emb.device}")
 
     names = [n for pair in split_names(config, args.folds) for n in pair if n]
-    splits_info = {}
+    if args.test:
+        names = list(dict.fromkeys(names + trainval_names(config) + ["test"]))
+    splits_info, vectors = {}, {}
     for name in names:
         texts = load_texts(config, name)
         start = time.time()
-        save_split(out_dir, name, emb.transform(texts))
+        vectors[name] = emb.transform(texts)
+        save_split(config, out_dir, name, vectors[name])
         splits_info[name] = {"posts": len(texts), "truncated_posts": emb.n_truncated(texts)}
         print(f"{name}: {len(texts)} posts in {time.time() - start:.0f}s, {splits_info[name]['truncated_posts']} truncated")
+    if args.test:  # each post is encoded on its own, so trainval is the fold vectors stacked
+        parts = trainval_names(config)
+        save_split(config, out_dir, TRAINVAL, np.vstack([vectors[n] for n in parts]))
+        splits_info[TRAINVAL] = {k: sum(splits_info[n][k] for n in parts) for k in ("posts", "truncated_posts")}
 
     save_info(out_dir, {"branch": BRANCH, "model": HUB_ID, "dim": emb.model.get_embedding_dimension(),
                         "max_seq_length": MAX_SEQ_LENGTH, "normalized": True,

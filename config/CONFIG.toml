@@ -13,7 +13,7 @@ teencode_file = "src/data/teencode.txt"
 stopwords_file = "src/pipeline/stopwords_vi.txt"
 results_dir = "results/baseline"
 saved_model_dir = "saved_model/baseline"
-embeddings_dir = "data/embeddings"     # one folder per embedding branch, .npy per split
+embeddings_dir = "data/embeddings"     # <branch>/fold{i}/{train,val}.{npy,csv}, <branch>/{trainval,test}.{npy,csv}
 
 [data]
 raw_text_column = "text"               # post text in the crawled CSVs
@@ -150,7 +150,7 @@ folds = [1, 2, 3]
 models = ["gmm", "agglomerative"]
 # Branch names in src/pipeline/embeddings/. "tfidf_svd" is computed on the fly (fitted on each fold's train,
 # defaults from [features.tfidf] / [features.svd]). "phow2v" and "bi_encoder" are read from
-# <paths.embeddings_dir>/<name>/ (run script/embed.sh first). Test vectors: fold{i}_test.npy.
+# <paths.embeddings_dir>/<name>/ (run script/embed.sh first). Test vectors: <name>/test.npy.
 embeddings = ["tfidf_svd"]
 results_dir = "results/tuning"
 test_results_dir = "results/test"

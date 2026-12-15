@@ -74,10 +74,12 @@ Kết quả là một dict gồm metric thô, S1-S5 (`S1_sil`, `S2_db`, `S3_ch`,
 Chạy `script/embed.sh` (cần `script/download_models.sh` trước cho `phow2v` và `bi_encoder`), rồi đọc file tương ứng:
 
 ```
-data/embeddings/<tfidf_svd|phow2v|bi_encoder>/fold{1,2,3}_{train,val}.npy
+data/embeddings/<tfidf_svd|phow2v|bi_encoder>/
+├── fold{1,2,3}/{train,val}.{npy,csv}
+└── {trainval,test}.{npy,csv}
 ```
 
-Thứ tự dòng khớp với `data/fold{i}_{train,val}.csv`.
+Mỗi file `.csv` là bản sao của split tương ứng; dòng thứ i của `.npy` là embedding của dòng thứ i trong `.csv`.
 
 ## 4. Mục nào trong CONFIG.toml là của chung
 
