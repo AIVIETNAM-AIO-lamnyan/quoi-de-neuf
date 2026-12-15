@@ -8,6 +8,7 @@ the other trials):
     S4 = TD                   S5 = (NPMI + 1) / 2
 
     S0 = (S1 + S2 + S3) / 3 x cluster_weight + (S4 + S5) / 2 x topic_weight
+    Để là cluster_weight và topic_weight nhưng trong file config đã set 2 tham số này là 0.5
 
 c (ch_norm_const), cluster_weight and topic_weight come from [objective] in config/CONFIG.toml, which the
 whole team shares (team choice: c = 5, weights 0.5 / 0.5). There are no defaults in the code: a config
