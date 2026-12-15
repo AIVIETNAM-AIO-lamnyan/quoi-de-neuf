@@ -46,7 +46,7 @@ Dữ liệu gốc [combined.csv](data/combined.csv) gồm nội dung, URL, thờ
 
 ### 2. Baseline và ba cách biểu diễn văn bản
 
-[baseline.py](src/hyperparam_tuning/baseline.py) dùng Optuna để tìm đồng thời cấu hình TF-IDF, giảm chiều SVD và KMeans. Mỗi fold lưu riêng bộ biến đổi văn bản và mô hình KMeans tốt nhất. Hai thành phần này phục vụ các bước khác nhau trong thí nghiệm.
+[baseline.py](src/pipeline/hyperparam_tuning/baseline.py) dùng Optuna để tìm đồng thời cấu hình TF-IDF, giảm chiều SVD và KMeans. Mỗi fold lưu riêng bộ biến đổi văn bản và mô hình KMeans tốt nhất. Hai thành phần này phục vụ các bước khác nhau trong thí nghiệm.
 
 | Nhánh trong [src/pipeline/embeddings/](src/pipeline/embeddings/) | Cách tạo vector cho một bài viết |
 |---|---|
@@ -60,11 +60,11 @@ Các nhánh chuẩn hóa vector theo chuẩn L2. Những bước cần học t�
 
 Các thuật toán nằm trong [src/models/](src/models/). **KMeans** gán bài vào tâm cụm gần nhất và làm mốc so sánh. **GMM** mô hình hóa dữ liệu bằng hỗn hợp Gaussian rồi chọn thành phần có xác suất hậu nghiệm cao nhất. **Agglomerative** gộp dần các cụm trên train và gán bài mới theo độ tương đồng cosine với tâm cụm.
 
-[other_tuning.py](src/hyperparam_tuning/other_tuning.py) chạy một study Optuna cho mỗi tổ hợp thuật toán, nhánh embedding và fold. Mỗi trial học trên train rồi được chấm bằng [điểm tổng hợp S₀](src/hyperparam_tuning/objective.py) trên validation. Pipeline giữ mô hình tốt nhất của **từng tổ hợp** để có thể so sánh cả ba cách biểu diễn cho cùng một thuật toán.
+[other_tuning.py](src/pipeline/hyperparam_tuning/other_tuning.py) chạy một study Optuna cho mỗi tổ hợp thuật toán, nhánh embedding và fold. Mỗi trial học trên train rồi được chấm bằng [điểm tổng hợp S₀](src/pipeline/hyperparam_tuning/objective.py) trên validation. Pipeline giữ mô hình tốt nhất của **từng tổ hợp** để có thể so sánh cả ba cách biểu diễn cho cùng một thuật toán.
 
 ### 4. Đánh giá trên tập test
 
-Mỗi mô hình đã lưu dự đoán trên vector test của đúng nhánh và fold. [evaluation.py](src/evaluation.py) gom văn bản theo nhãn cụm, dùng c-TF-IDF để chọn từ khóa đặc trưng và tính hai nhóm điểm.
+[run_test.py](src/pipeline/run_test.py) nạp mô hình đã lưu và dự đoán trên vector test của đúng nhánh và fold. Bước này không huấn luyện lại mô hình. [evaluation.py](src/evaluation.py) gom văn bản theo nhãn cụm, dùng c-TF-IDF để chọn từ khóa đặc trưng và tính hai nhóm điểm.
 
 - **Chất lượng phân cụm** gồm S₁ (Silhouette cosine), S₂ (Davies–Bouldin) và S₃ (Calinski–Harabasz).
 - **Chất lượng chủ đề** gồm S₄ (độ đa dạng từ khóa) và S₅ (độ nhất quán từ khóa theo NPMI).
@@ -92,10 +92,10 @@ uv sync --locked --directory config
 ./script/embed.sh
 
 # 6. Tune GMM và Agglomerative trên 3 nhánh × 3 fold
-uv run --project config python -m src.hyperparam_tuning.other_tuning
+uv run --project config python -m src.pipeline.hyperparam_tuning.other_tuning
 
 # 7. Đánh giá 18 mô hình đã lưu và 3 baseline trên tập test
-uv run --project config python -m src.hyperparam_tuning.other_tuning --test-only
+uv run --project config python -m src.pipeline.run_test
 ```
 
 Bước 5 dùng lại TF-IDF của bước 4 cho cả nhánh TF-IDF + SVD và trọng số PhoW2V. Nếu tune lại baseline, chạy lại từ bước 5. Khi đã có đủ mô hình và vector tương ứng, có thể chạy riêng bước 7.

@@ -11,4 +11,4 @@ if [[ ! -f "data/fold1/train.csv" ]]; then
 fi
 
 # pyproject.toml lives in config/
-uv run --project config python -m src.hyperparam_tuning.baseline --config config/CONFIG.toml "$@"
+uv run --project config python -m src.pipeline.hyperparam_tuning.baseline --config config/CONFIG.toml "$@"

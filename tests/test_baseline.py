@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 
 from src.config import load_config
-from src.hyperparam_tuning.baseline import tune_fold
-from src.hyperparam_tuning.objective import score_split
+from src.pipeline.hyperparam_tuning.baseline import tune_fold
+from src.pipeline.hyperparam_tuning.objective import score_split
 from src.models import load_frozen_dir
 from src.pipeline.embeddings.common import segmented_stopwords
 from src.pipeline.embeddings.tfidf_svd import load_fitted

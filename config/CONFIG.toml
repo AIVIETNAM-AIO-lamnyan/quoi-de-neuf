@@ -136,7 +136,7 @@ calinski_harabasz = 0.2
 topic_coherence_npmi = 0.2
 topic_diversity = 0.2
 
-# Objective S0, shared by every model (src/hyperparam_tuning/objective.py):
+# Objective S0, shared by every model (src/pipeline/hyperparam_tuning/objective.py):
 #   S1..S5 = Silhouette (cosine), Davies-Bouldin, Calinski-Harabasz, Topic Diversity, Topic Coherence (NPMI),
 #   each mapped to [0, 1]: (s+1)/2, 1/(1+DB), CH/(CH+ch_norm_const), TD, (NPMI+1)/2
 #   S0 = (S1+S2+S3)/3 x cluster_weight + (S4+S5)/2 x topic_weight
