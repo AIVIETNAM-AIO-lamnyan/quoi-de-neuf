@@ -9,17 +9,15 @@ Add DBSCAN / KMeans by writing such a module and registering it in REGISTRY.
 Only vectors go in and out of a model: embeddings are read from data/embeddings/ (see
 src/pipeline/fold_data.py), nothing here computes them.
 
-Every study (embedding, model, fold) is frozen twice, once per vector space, and the selected model is
-copied to final/:
+Every study (embedding, model, fold) is frozen, and the selected one is copied to final/:
 
-    <tuning.saved_model_dir>/frozen/<embedding>/<model>/fold{i}/fold/       fitted on fold{i}/train.npy
-    <tuning.saved_model_dir>/frozen/<embedding>/<model>/fold{i}/trainval/   fitted on the fold's train rows of trainval.npy
-    <tuning.saved_model_dir>/final/                                         the selected model (a "trainval" one)
+    <tuning.saved_model_dir>/frozen/<embedding>/<model>/fold{i}/    the model tuned on fold i
+    <tuning.saved_model_dir>/final/                                 the selected model
 
-  - "fold":     exactly the model that was tuned. It only fits the vectors of that fold (its val set).
-  - "trainval": the same theta* refitted in the trainval space, so it can score test.npy.
+The frozen model of fold i is fitted on fold{i}/train.npy with the best parameters of that study. Its
+test score comes from fold{i}/test.npy, which lives in the same vector space, so it is not refitted.
 
-Each folder holds model.joblib (the fitted estimator) and meta.json (embedding, model, fold, space, params,
+Each folder holds model.joblib (the fitted estimator) and meta.json (embedding, model, fold, params,
 seed, embedding_info {"dim": ...}, scores, versions). The "frozen" subfolder keeps these apart from the
 downloaded models in saved_model/phow2v and saved_model/vietnamese-bi-encoder.
 """
@@ -42,20 +40,14 @@ REGISTRY = {module.NAME: module for module in (gmm, agglomerative)}
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-# Vector space a frozen model was fitted in (see the module docstring)
-SPACES = ("fold", "trainval")
-
 
 def _resolve(path: str | Path) -> Path:
     p = Path(path)
     return p if p.is_absolute() else REPO_ROOT / p
 
 
-def frozen_dir(config: dict[str, Any], embedding: str, model: str, fold: int, space: str) -> Path:
-    if space not in SPACES:
-        raise ValueError(f"Unknown space '{space}', expected one of {SPACES}.")
-    base = _resolve(config["tuning"]["saved_model_dir"]) / "frozen"
-    return base / embedding / model / f"fold{fold}" / space
+def frozen_dir(config: dict[str, Any], embedding: str, model: str, fold: int) -> Path:
+    return _resolve(config["tuning"]["saved_model_dir"]) / "frozen" / embedding / model / f"fold{fold}"
 
 
 def final_dir(config: dict[str, Any]) -> Path:
@@ -63,7 +55,7 @@ def final_dir(config: dict[str, Any]) -> Path:
 
 
 def fit_model(model_name: str, params: dict[str, Any], X: np.ndarray, seed: int) -> Any:
-    """Build `model_name` with `params` and fit it on X. Used by tuning (train) and testing (refit)."""
+    """Build `model_name` with `params` and fit it on X (the train vectors of a fold)."""
     if model_name not in REGISTRY:
         raise ValueError(f"Unknown model '{model_name}', expected one of {sorted(REGISTRY)}.")
     with warnings.catch_warnings():
@@ -91,18 +83,16 @@ def load_frozen_dir(path: Path) -> tuple[Any, dict[str, Any]]:
     return model, meta
 
 
-def load_frozen(
-    config: dict[str, Any], embedding: str, model: str, fold: int, space: str
-) -> tuple[Any, dict[str, Any]]:
-    return load_frozen_dir(frozen_dir(config, embedding, model, fold, space))
+def load_frozen(config: dict[str, Any], embedding: str, model: str, fold: int) -> tuple[Any, dict[str, Any]]:
+    return load_frozen_dir(frozen_dir(config, embedding, model, fold))
 
 
 class FinalModel:
     """The selected configuration, frozen. Assigns clusters to vectors.
 
-    predict(X) takes vectors of the same embedding branch, in the trainval space (the rows of
-    data/embeddings/<branch>/trainval.npy and test.npy). It does not take raw text: the branch that
-    makes the vectors is not saved here, so new posts must go through src/pipeline/embeddings/ first.
+    predict(X) takes vectors of the same embedding branch and fold (meta["embedding"], meta["fold"]),
+    e.g. the rows of data/embeddings/<branch>/fold{i}/test.npy. It does not take raw text: the branch
+    that makes the vectors is not saved here, so new posts must go through src/pipeline/embeddings/ first.
     """
 
     def __init__(self, config: dict[str, Any] | None = None, path: str | Path | None = None) -> None:
