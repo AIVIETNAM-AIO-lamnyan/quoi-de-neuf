@@ -11,30 +11,17 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import tomllib
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
-
-REPO_ROOT = Path(__file__).resolve().parents[3]
+from src.config import load_config, resolve_path
 
 # One token = a word of letters, either a single word of 2+ letters ("vàng") or a pyvi compound
 # ("bóng_đá", "Hà_Nội"). Numbers and tokens with digits are dropped, as in the baseline.
 SEG_TOKEN_PATTERN = r"(?u)(?<!\w)(?:[^\W\d_]+(?:_[^\W\d_]+)+|[^\W\d_]{2,})(?!\w)"
-
-
-def resolve(path: str | Path) -> Path:
-    """Relative paths in the config or on the command line are relative to the repo root."""
-    path = Path(path)
-    return path if path.is_absolute() else REPO_ROOT / path
-
-
-def load_config(path: str | Path = "config/CONFIG.toml") -> dict:
-    with open(resolve(path), "rb") as f:
-        return tomllib.load(f)
 
 
 def load_config_from_argv() -> dict:
@@ -59,7 +46,7 @@ def split_names(config: dict, folds: list[int] | None = None, include_test: bool
 
 def load_texts(config: dict, name: str) -> list[str]:
     """Segmented texts of one split CSV (data/{name}.csv)."""
-    path = resolve(config["split"]["output_dir"]) / f"{name}.csv"
+    path = resolve_path(config["split"]["output_dir"]) / f"{name}.csv"
     col = config["data"]["segmented_column"]
     df = pd.read_csv(path)
     if col not in df.columns:
@@ -96,7 +83,7 @@ def segmented_stopwords(config: dict) -> tuple[list[str], list[str]]:
     English stopwords are added as in the baseline (features.english_stopwords).
     """
     feat = config["features"]
-    unigrams, phrases = load_stopwords(resolve(config["paths"]["stopwords_file"]))
+    unigrams, phrases = load_stopwords(resolve_path(config["paths"]["stopwords_file"]))
     words = set(unigrams)
     if feat.get("english_stopwords", False):
         words |= set(ENGLISH_STOP_WORDS) | set(feat.get("english_stopwords_extra", []))
@@ -116,7 +103,7 @@ def strip_segmented_phrases(texts: list[str], phrases: list[str]) -> list[str]:
 
 
 def output_dir(config: dict, branch: str, override: str | None = None) -> Path:
-    path = resolve(override) if override else resolve(config["paths"]["embeddings_dir"]) / branch
+    path = resolve_path(override) if override else resolve_path(config["paths"]["embeddings_dir"]) / branch
     path.mkdir(parents=True, exist_ok=True)
     return path
 

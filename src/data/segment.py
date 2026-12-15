@@ -6,17 +6,15 @@ Output: the same CSV with data.segmented_column added. Syllables of one word are
 
 Pipeline order: preprocess.py -> segment.py -> split.py, so every split CSV contains the column.
 
-    uv run --project config src/data/segment.py [--input CSV] [--output CSV]
+    uv run --project config python -m src.data.segment [--input CSV] [--output CSV]
 """
 
 import argparse
-import tomllib
 import warnings
-from pathlib import Path
 
 import pandas as pd
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+from src.config import load_config, resolve_path
 
 
 def segment(texts) -> list[str]:
@@ -29,12 +27,6 @@ def segment(texts) -> list[str]:
     return [ViTokenizer.tokenize(str(t)) for t in texts]
 
 
-def resolve(path):
-    """Relative paths in the config or on the command line are relative to the repo root."""
-    path = Path(path)
-    return path if path.is_absolute() else REPO_ROOT / path
-
-
 def main():
     parser = argparse.ArgumentParser(description="Word-segment the cleaned posts with pyvi.")
     parser.add_argument("--config", default="config/CONFIG.toml", help="Config file (default: config/CONFIG.toml)")
@@ -42,11 +34,10 @@ def main():
     parser.add_argument("--output", help="CSV to write (default: same as --input, the column is added in place)")
     args = parser.parse_args()
 
-    with open(resolve(args.config), "rb") as f:
-        config = tomllib.load(f)
+    config = load_config(args.config)
 
-    input_path = resolve(args.input or config["paths"]["input_csv"])
-    output_path = resolve(args.output) if args.output else input_path
+    input_path = resolve_path(args.input or config["paths"]["input_csv"])
+    output_path = resolve_path(args.output) if args.output else input_path
     text_col = config["data"]["text_column"]
     seg_col = config["data"]["segmented_column"]
 

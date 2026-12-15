@@ -38,13 +38,13 @@ from src.pipeline.embeddings.common import (
     load_config_from_argv,
     load_texts,
     output_dir,
-    resolve,
     save_info,
     save_split,
     segmented_stopwords,
     split_names,
     strip_segmented_phrases,
 )
+from src.config import resolve_path
 
 BRANCH = "phow2v"
 WEIGHTINGS = ("tfidf", "sif", "mean")
@@ -250,9 +250,9 @@ def main():
     config = load_config_from_argv()
     args = parse_args(config)
     cfg = config["features"]["phow2v"]
-    vectors_dir = resolve(cfg["vectors_dir"])
+    vectors_dir = resolve_path(cfg["vectors_dir"])
     if not (vectors_dir / "vectors.npy").exists():
-        PhoW2VVectors.prepare(resolve(cfg["archive"]), vectors_dir)
+        PhoW2VVectors.prepare(resolve_path(cfg["archive"]), vectors_dir)
     if args.prepare_only:
         return
 

@@ -1,17 +1,9 @@
 import argparse
-import tomllib
 from datetime import date
-from pathlib import Path
 
 import pandas as pd
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-
-
-def resolve(path):
-    """Relative paths in the config or on the command line are relative to the repo root."""
-    path = Path(path)
-    return path if path.is_absolute() else REPO_ROOT / path
+from src.config import load_config, resolve_path
 
 
 parser = argparse.ArgumentParser(description="Split the preprocessed posts by date into folds and a test set.")
@@ -20,12 +12,11 @@ parser.add_argument("--input", help="Preprocessed CSV (default: paths.input_csv)
 parser.add_argument("--output-dir", help="Folder for the split CSVs (default: split.output_dir)")
 args = parser.parse_args()
 
-with open(resolve(args.config), "rb") as f:
-    config = tomllib.load(f)
+config = load_config(args.config)
 split_cfg = config["split"]
 
-input_path = resolve(args.input or config["paths"]["input_csv"])
-output_dir = resolve(args.output_dir or split_cfg["output_dir"])
+input_path = resolve_path(args.input or config["paths"]["input_csv"])
+output_dir = resolve_path(args.output_dir or split_cfg["output_dir"])
 
 # Every block as (output name, first day, last day), dates inclusive
 blocks = []

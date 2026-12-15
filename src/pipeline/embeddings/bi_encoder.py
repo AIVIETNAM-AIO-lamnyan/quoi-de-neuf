@@ -25,11 +25,11 @@ from src.pipeline.embeddings.common import (
     load_config_from_argv,
     load_texts,
     output_dir,
-    resolve,
     save_info,
     save_split,
     split_names,
 )
+from src.config import resolve_path
 
 BRANCH = "bi_encoder"
 HUB_ID = "bkai-foundation-models/vietnamese-bi-encoder"
@@ -94,7 +94,7 @@ def main():
     cfg = config["features"]["bi_encoder"]
     out_dir = output_dir(config, BRANCH, args.output_dir)
 
-    emb = BiEncoderEmbedding(resolve(cfg["model_dir"]), args.batch_size, args.device)
+    emb = BiEncoderEmbedding(resolve_path(cfg["model_dir"]), args.batch_size, args.device)
     print(f"Loaded {cfg['model_dir']} on {emb.device}")
 
     names = [n for pair in split_names(config, args.folds) for n in pair if n]

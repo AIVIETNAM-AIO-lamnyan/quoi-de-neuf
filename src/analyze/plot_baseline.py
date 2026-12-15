@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import tomllib
 from pathlib import Path
 
 import matplotlib
@@ -12,8 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = REPO_ROOT / "config" / "CONFIG.toml"
+from src.config import DEFAULT_CONFIG_PATH, PROJECT_ROOT, load_config, resolve_path
 
 # Clean, accessible color palette supporting up to 15+ clusters
 PALETTE = [
@@ -58,11 +56,6 @@ def setup_style() -> None:
 def load_json(path: Path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
-
-
-def resolve_path(path_str: str | Path) -> Path:
-    p = Path(path_str)
-    return p if p.is_absolute() else (REPO_ROOT / p)
 
 
 def short_label(topic: dict, max_words: int = 3) -> str:
@@ -377,8 +370,7 @@ def plot_weekly_trends(weekly_df: pd.DataFrame, topics: list[dict], out_path: Pa
 
 def generate_all_plots(config_path: Path, results_dir_override: str | None = None, out_dir_override: str | None = None) -> list[Path]:
     setup_style()
-    with open(config_path, "rb") as f:
-        config = tomllib.load(f)
+    config = load_config(config_path)
 
     results_dir = resolve_path(results_dir_override or config["paths"]["results_dir"])
     out_dir = resolve_path(out_dir_override) if out_dir_override else (results_dir / "figures")
@@ -412,7 +404,7 @@ def generate_all_plots(config_path: Path, results_dir_override: str | None = Non
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate analysis plots from baseline JSON results.")
-    parser.add_argument("--config", type=str, default=str(DEFAULT_CONFIG), help="Path to config/CONFIG.toml.")
+    parser.add_argument("--config", type=str, default=str(DEFAULT_CONFIG_PATH), help="Path to config/CONFIG.toml.")
     parser.add_argument("--results-dir", type=str, default=None, help="Optional override for baseline results dir.")
     parser.add_argument("--out-dir", type=str, default=None, help="Optional override for output figures dir.")
     args = parser.parse_args()
@@ -420,7 +412,7 @@ def main() -> None:
     saved = generate_all_plots(resolve_path(args.config), args.results_dir, args.out_dir)
     print(f"Generated {len(saved)} figures:")
     for p in saved:
-        print(f"  - {p.relative_to(REPO_ROOT)}")
+        print(f"  - {p.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":

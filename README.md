@@ -53,10 +53,10 @@ uv run --project config python -m src.pipeline.embeddings.bi_encoder    # bkai-f
 `script/pipeline.sh` chạy lần lượt 4 script dưới đây. Có thể chạy riêng từng script từ thư mục gốc của repo, **theo đúng thứ tự**:
 
 ```bash
-uv run --project config src/data/concat.py       # 1. Gộp file CSV theo ngày
-uv run --project config src/data/preprocess.py   # 2. Làm sạch, chuẩn hóa dấu thanh (hòa -> hoà), giữ bài tiếng Việt
-uv run --project config src/data/segment.py      # 3. Tách từ bằng pyvi (cột seg_text)
-uv run --project config src/data/split.py        # 4. Chia theo thời gian thành 3 fold và tập test
+uv run --project config python -m src.data.concat       # 1. Gộp file CSV theo ngày
+uv run --project config python -m src.data.preprocess   # 2. Làm sạch, chuẩn hóa dấu thanh (hòa -> hoà), giữ bài tiếng Việt
+uv run --project config python -m src.data.segment      # 3. Tách từ bằng pyvi (cột seg_text)
+uv run --project config python -m src.data.split        # 4. Chia theo thời gian thành 3 fold và tập test
 ```
 
 | Script | Đầu vào | Đầu ra | Tùy chọn |
@@ -67,7 +67,7 @@ uv run --project config src/data/split.py        # 4. Chia theo thời gian thà
 | `split.py` | `data/preprocessed.csv` | `data/fold{1,2,3}_{train,val}.csv`, `data/test.csv` | `--input`, `--output-dir` |
 
 - Mọi đường dẫn và tham số (số từ tối thiểu, ngôn ngữ giữ lại, mốc ngày của từng fold, ...) nằm trong [`config/CONFIG.toml`](config/CONFIG.toml), ở các mục `[paths]`, `[data]`, `[preprocessing]` và `[split]`.
-- Tùy chọn dòng lệnh chỉ ghi đè config cho lần chạy đó, ví dụ: `uv run --project config src/data/preprocess.py --output data/preprocessed_new.csv`. Đường dẫn tương đối được tính từ thư mục gốc của repo.
+- Tùy chọn dòng lệnh chỉ ghi đè config cho lần chạy đó, ví dụ: `uv run --project config python -m src.data.preprocess --output data/preprocessed_new.csv`. Đường dẫn tương đối được tính từ thư mục gốc của repo.
 - Cả 4 script đều có `--config` để dùng file config khác, và `--help` để xem tất cả tùy chọn.
 ---
 

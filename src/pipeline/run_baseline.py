@@ -3,8 +3,6 @@ from __future__ import annotations
 import argparse
 import json
 import time
-import tomllib
-from pathlib import Path
 from typing import Any
 
 import joblib
@@ -24,18 +22,7 @@ from src.pipeline.evaluation import (
 from src.pipeline.embeddings.common import segmented_stopwords, strip_segmented_phrases
 from src.pipeline.embeddings.tfidf_svd import make_tfidf_svd, pipeline_info
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = REPO_ROOT / "config" / "CONFIG.toml"
-
-
-def resolve_path(path_str: str | Path) -> Path:
-    p = Path(path_str)
-    return p if p.is_absolute() else (REPO_ROOT / p)
-
-
-def load_config(config_path: Path) -> dict[str, Any]:
-    with open(config_path, "rb") as f:
-        return tomllib.load(f)
+from src.config import DEFAULT_CONFIG_PATH, PROJECT_ROOT, load_config, resolve_path
 
 
 def compute_centroid_distances(
@@ -395,7 +382,7 @@ def run_baseline(
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "elapsed_sec": total_elapsed,
         "dataset": {
-            "input_csv": str(input_path.relative_to(REPO_ROOT)) if input_path.is_relative_to(REPO_ROOT) else str(input_path),
+            "input_csv": str(input_path.relative_to(PROJECT_ROOT)) if input_path.is_relative_to(PROJECT_ROOT) else str(input_path),
             "text_column_used": text_col,
             "n_posts": int(len(df_out)),
             "posted_at_min": str(df_out["posted_at"].min()) if "posted_at" in df_out.columns else None,
@@ -427,13 +414,13 @@ def run_baseline(
         },
         "config": config,
         "artifacts": {
-            "metrics_by_k_json": str(metrics_json.relative_to(REPO_ROOT)),
-            "topics_best_json": str(topics_json.relative_to(REPO_ROOT)),
-            "topics_all_k_json": str(topics_all_k_json.relative_to(REPO_ROOT)),
-            "clustered_posts_json": str(posts_json.relative_to(REPO_ROOT)),
-            "weekly_trends_json": str(weekly_json.relative_to(REPO_ROOT)),
-            "validation_sample_10pct_json": str(val_json.relative_to(REPO_ROOT)),
-            "saved_model_dir": str(saved_model_dir.relative_to(REPO_ROOT)),
+            "metrics_by_k_json": str(metrics_json.relative_to(PROJECT_ROOT)),
+            "topics_best_json": str(topics_json.relative_to(PROJECT_ROOT)),
+            "topics_all_k_json": str(topics_all_k_json.relative_to(PROJECT_ROOT)),
+            "clustered_posts_json": str(posts_json.relative_to(PROJECT_ROOT)),
+            "weekly_trends_json": str(weekly_json.relative_to(PROJECT_ROOT)),
+            "validation_sample_10pct_json": str(val_json.relative_to(PROJECT_ROOT)),
+            "saved_model_dir": str(saved_model_dir.relative_to(PROJECT_ROOT)),
         },
     }
     with open(summary_json, "w", encoding="utf-8") as f:
@@ -444,7 +431,7 @@ def run_baseline(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run unified baseline clustering pipeline.")
-    parser.add_argument("--config", type=str, default=str(DEFAULT_CONFIG), help="Path to TOML config file.")
+    parser.add_argument("--config", type=str, default=str(DEFAULT_CONFIG_PATH), help="Path to TOML config file.")
     parser.add_argument("--input", type=str, default=None, help="Optional override for input CSV path.")
     parser.add_argument("--k", type=int, default=None, help="Optional fixed number of clusters k.")
     parser.add_argument("--results-dir", type=str, default=None, help="Optional override for results directory.")
