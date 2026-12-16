@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 
 # Generate preprocessed data if not yet there (data/ is not in git)
 if [[ ! -f "data/fold1/train.csv" ]]; then
-  bash script/pipeline.sh
+  bash script/data.sh
 fi
 
 # pyproject.toml lives in config/

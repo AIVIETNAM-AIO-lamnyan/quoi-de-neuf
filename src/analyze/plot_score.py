@@ -52,7 +52,7 @@ def plot_scores(data: pd.DataFrame, metric: str = "S0") -> Figure:
     ax = fig.add_axes([0.075, 0.17, 0.90, 0.65])
     fig.text(0.04, 0.92, f"Điểm {symbol} {description}",
              fontsize=20, weight="bold", color=INK)
-    fig.text(0.04, 0.865, "7 tổ hợp × 3 fold trên cùng một tập test. Điểm càng cao càng tốt.",
+    fig.text(0.04, 0.865, "7 tổ hợp × 3 fold, mỗi fold có tập test riêng. Điểm càng cao càng tốt.",
              fontsize=11, color=MUTED)
 
     models = scores.index.get_level_values("model")

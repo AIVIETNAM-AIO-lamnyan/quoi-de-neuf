@@ -25,26 +25,13 @@ languages = ["vi"]                     # ISO 639-1 codes of posts to keep (Engli
 min_words = 15                         # drop posts with fewer words after cleaning
 vietnamese_threshold = 0.2             # min share of words with Vietnamese-only letters
 
-# Time-based split of paths.input_csv (see docs/data-split.md).
-# Days are whole local days in `timezone`, both ends inclusive. Posts outside every block are skipped.
-# Validation is the last 2 days of each fold, split by time (not random) so same-day topics don't leak.
+# Three consecutive windows, each with its own train/val/test split.
+# Vertical keeps whole days together. Horizontal shuffles posts within each local day.
 [split]
-output_dir = "data"                    # writes fold{i}/train.csv, val.csv, test.csv (test copied to each fold)
+output_dir = "data"
 timezone = "Asia/Ho_Chi_Minh"
 date_column = "posted_at"
-test = ["2026-12-09", "2026-12-13"]
-
-[[split.folds]]
-train = ["2026-10-26", "2026-11-04"]
-val = ["2026-11-05", "2026-11-06"]
-
-[[split.folds]]
-train = ["2026-11-18", "2026-11-27"]
-val = ["2026-11-28", "2026-11-29"]
-
-[[split.folds]]
-train = ["2026-11-30", "2026-12-06"]
-val = ["2026-12-07", "2026-12-08"]
+ratios = [0.70, 0.15, 0.15]            # train, validation, test
 
 [features]
 english_stopwords = true                    # add scikit-learn's English stopwords to stopwords_vi.txt
@@ -121,6 +108,13 @@ min_corpus_df = 3
 max_features = 5000
 top_k_words = 10
 coherence_metric = "npmi"
+
+# Rerank c-TF-IDF candidates for figure legends only. S0–S5 use [topic_extraction].
+[visualization.topic_extraction]
+candidate_words = 30
+top_k_words = 5
+semantic_weight = 0.5
+mmr_lambda = 0.7
 
 [evaluation]
 silhouette_metric = "cosine"

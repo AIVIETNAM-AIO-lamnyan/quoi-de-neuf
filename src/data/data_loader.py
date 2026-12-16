@@ -7,9 +7,8 @@ Vectors are read from the embedding branches (src/pipeline/embeddings/, made by 
 Each .csv is a copy of the split CSV written together with its .npy, so row i of the .npy is row i
 of the .csv. Texts and posts are read from that copy, which keeps them aligned with the vectors.
 
-The test posts are the same in every fold, but each fold has its own test vectors, made with that
-fold's fit. So everything of fold i (train, val, test) lives in one vector space, and the model tuned
-on fold i is applied to fold i's test vectors as it is, without being refitted:
+Each fold has its own train, validation and test posts in a single vector space.
+The model tuned on fold i is applied to fold i's test vectors without being refitted:
   - tuning:  load_train_val  -> train (fit) and val (score)
   - testing: load_test       -> test (score)
 
@@ -76,7 +75,7 @@ def load_split(config: dict[str, Any], embedding: str, fold: int, part: str) -> 
         if not path.exists():
             raise FileNotFoundError(
                 f"{path} not found. Run script/download_models.sh (phow2v, bi_encoder), then "
-                f"script/pipeline.sh and script/embed.sh {embedding} (older runs wrote another layout)."
+                f"script/data.sh, script/train.sh and script/embed.sh {embedding} (older runs wrote another layout)."
             )
 
     col = config["data"]["segmented_column"]

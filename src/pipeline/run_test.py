@@ -1,4 +1,4 @@
-"""Evaluate frozen GMM, Agglomerative and KMeans models on the shared test set."""
+"""Evaluate frozen GMM, Agglomerative and KMeans models on each fold's test set."""
 
 import argparse
 from itertools import product

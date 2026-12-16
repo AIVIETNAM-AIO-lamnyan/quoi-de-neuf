@@ -2,8 +2,7 @@
 
 - Config loading and path resolution relative to the repository root.
 - Fold selection and loading of data.segmented_column for each fold's train, val and test split.
-  The test posts are the same for every fold; each fold writes its own test vectors (made with that
-  fold's fit), so a model trained on a fold is applied to test vectors in the same space.
+  Each fold uses its own test posts and transforms fitted on that fold’s training data.
 - Stopwords adapted to segmented text, and removal of multi-word stop-phrases.
 - Writing each split's vectors (.npy) next to a copy of its CSV, with the same row order:
     {paths.embeddings_dir}/{branch}/foldN/{train,val,test}.{csv,npy} and {branch}/info.json
@@ -36,11 +35,11 @@ def load_config_from_argv() -> dict:
 
 def fold_names(config: dict, folds: list[int] | None = None) -> list[str]:
     """Selected folds, e.g. ["fold1", "fold2", "fold3"]."""
-    n_folds = len(config["split"]["folds"])
-    folds = folds or list(range(1, n_folds + 1))
+    available = config["tuning"]["folds"]
+    folds = folds or available
     for i in folds:
-        if not 1 <= i <= n_folds:
-            raise SystemExit(f"Fold {i} does not exist (config has {n_folds} folds)")
+        if i not in available:
+            raise SystemExit(f"Fold {i} is not configured. Available folds: {available}")
     return [f"fold{i}" for i in folds]
 
 
@@ -59,7 +58,7 @@ def load_texts(config: dict, fold: str, part: str) -> list[str]:
     col = config["data"]["segmented_column"]
     df = load_split(config, fold, part)
     if col not in df.columns:
-        raise SystemExit(f"Column '{col}' not in the {part} CSV. Run script/pipeline.sh (it runs src/data/segment.py).")
+        raise SystemExit(f"Column '{col}' not in the {part} CSV. Run script/data.sh (it runs src/data/segment.py).")
     return df[col].fillna("").astype(str).tolist()
 
 
