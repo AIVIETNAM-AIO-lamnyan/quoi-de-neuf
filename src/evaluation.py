@@ -11,6 +11,8 @@ from sklearn.metrics import (
     davies_bouldin_score,
     silhouette_score,
 )
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.preprocessing import normalize
 
 # Texts are pyvi-segmented: tokens are single words or compounds such as "bóng_đá"
 from src.pipeline.embeddings.common import SEG_TOKEN_PATTERN as TOKEN_PATTERN
@@ -218,6 +220,86 @@ def extract_cluster_topics(
             ],
         }
     return topics
+
+
+def compute_semantic_scores(post_vectors: np.ndarray, term_vectors: np.ndarray) -> np.ndarray:
+    """Cosine to the centroid of the cluster's unit-length Bi-encoder post vectors."""
+    centroid = normalize(post_vectors).mean(axis=0, keepdims=True)
+    return cosine_similarity(term_vectors, centroid).ravel()
+
+
+def compute_hybrid_scores(
+    ctfidf: np.ndarray, semantic: np.ndarray, semantic_weight: float
+) -> np.ndarray:
+    """Min-max scale each signal within one candidate list. Constant signals get 0.5."""
+    if not 0 <= semantic_weight <= 1:
+        raise ValueError("semantic_weight must be in [0, 1]")
+    lexical = _minmax(pd.Series(ctfidf)).to_numpy()
+    similarity = _minmax(pd.Series(semantic)).to_numpy()
+    return (1 - semantic_weight) * lexical + semantic_weight * similarity
+
+
+def select_mmr(
+    relevance: np.ndarray, term_vectors: np.ndarray, top_k: int, mmr_lambda: float
+) -> list[tuple[int, float]]:
+    """Return candidate indices and their scores at selection time, in greedy MMR order."""
+    if not 0 <= mmr_lambda <= 1:
+        raise ValueError("mmr_lambda must be in [0, 1]")
+    if top_k < 1 or not len(relevance):
+        return []
+    similarities = cosine_similarity(term_vectors)
+    # Start with the most relevant term even when lambda is zero.
+    first = int(np.argmax(relevance))
+    selected = [(first, float(relevance[first]))]
+    used = np.zeros(len(relevance), dtype=bool)
+    used[first] = True
+    while len(selected) < min(top_k, len(relevance)):
+        redundancy = similarities[:, used].max(axis=1)
+        scores = mmr_lambda * relevance - (1 - mmr_lambda) * redundancy
+        scores[used] = -np.inf
+        idx = int(np.argmax(scores))
+        selected.append((idx, float(scores[idx])))
+        used[idx] = True
+    return selected
+
+
+def rerank_cluster_topics(
+    topics: dict[int, dict[str, Any]],
+    labels: np.ndarray,
+    post_vectors: np.ndarray,
+    term_vectors: dict[str, np.ndarray],
+    *,
+    top_k_words: int,
+    semantic_weight: float,
+    mmr_lambda: float,
+) -> dict[int, dict[str, Any]]:
+    """Build display topics without changing the c-TF-IDF topics used for evaluation."""
+    result = {}
+    for cid, topic in topics.items():
+        # Different pyvi segmentations can render as the same phrase in a legend.
+        candidates = {}
+        for item in topic["keywords_scored"]:
+            candidates.setdefault(item["term"].replace("_", " "), item)
+        items = list(candidates.values())
+        if not items:
+            result[cid] = topic.copy()
+            continue
+        vectors = np.stack([term_vectors[item["term"]] for item in items])
+        lexical = np.array([item["score"] for item in items])
+        semantic = compute_semantic_scores(post_vectors[labels == cid], vectors)
+        hybrid = compute_hybrid_scores(lexical, semantic, semantic_weight)
+        selected = select_mmr(hybrid, vectors, top_k_words, mmr_lambda)
+        scored = [
+            {"term": items[i]["term"], "ctfidf": float(lexical[i]),
+             "semantic": float(semantic[i]), "hybrid": float(hybrid[i]), "score": score}
+            for i, score in selected
+        ]
+        terms = [item["term"] for item in scored]
+        result[cid] = {
+            **topic, "keywords": terms, "keyword_string": ", ".join(terms),
+            "keywords_scored": scored,
+        }
+    return result
 
 
 def compute_topic_diversity(topics: dict[int, dict[str, Any]], top_k: int) -> float:

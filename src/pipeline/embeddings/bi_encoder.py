@@ -7,8 +7,8 @@ Output: {paths.embeddings_dir}/bi_encoder/foldN/{train,val,test}.{npy,csv}
         info.json (posts and posts longer than 256 tokens, per split).
 
 The model is pre-trained and has no fitting step and no hyperparameters. Inputs are limited to 256
-tokens (PhoBERT's maximum); longer posts are truncated. With no fitting step, the test vectors are the
-same for every fold: test is encoded once and written to each foldN/test.npy (skip with --no-test). Each run encodes the selected splits and
+tokens (PhoBERT's maximum). Each fold has its own test posts, encoded separately unless
+--no-test is specified. Each run encodes the selected splits and
 overwrites their .npy files. Model location, batch size and device come from [features.bi_encoder]
 in config/CONFIG.toml; batch size and device can also be set on the command line.
 
@@ -103,19 +103,15 @@ def main():
     print(f"Loaded {cfg['model_dir']} on {emb.device}")
 
     splits_info = {}
-    test_vectors = None  # the test posts are the same for every fold: encode once, write to each fold
     for fold in fold_names(config, args.folds):
         for part in fold_parts(args.test):
             texts = load_texts(config, fold, part)
             start = time.time()
-            if part != "test" or test_vectors is None:
-                x = emb.transform(texts)
-                if part == "test":
-                    test_vectors = x
-                splits_info["test" if part == "test" else f"{fold}/{part}"] = {
-                    "posts": len(texts), "truncated_posts": emb.n_truncated(texts)}
-                print(f"{fold}/{part}: {len(texts)} posts in {time.time() - start:.0f}s")
-            save_split(config, out_dir, fold, part, test_vectors if part == "test" else x)
+            x = emb.transform(texts)
+            splits_info[f"{fold}/{part}"] = {
+                "posts": len(texts), "truncated_posts": emb.n_truncated(texts)}
+            print(f"{fold}/{part}: {len(texts)} posts in {time.time() - start:.0f}s")
+            save_split(config, out_dir, fold, part, x)
 
     save_info(out_dir, {"branch": BRANCH, "model": HUB_ID, "dim": emb.model.get_embedding_dimension(),
                         "max_seq_length": MAX_SEQ_LENGTH, "normalized": True,

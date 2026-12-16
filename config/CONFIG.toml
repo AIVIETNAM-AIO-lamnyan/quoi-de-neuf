@@ -25,26 +25,13 @@ languages = ["vi"]                     # ISO 639-1 codes of posts to keep (Engli
 min_words = 15                         # drop posts with fewer words after cleaning
 vietnamese_threshold = 0.2             # min share of words with Vietnamese-only letters
 
-# Time-based split of paths.input_csv (see docs/data-split.md).
-# Days are whole local days in `timezone`, both ends inclusive. Posts outside every block are skipped.
-# Validation is the last 2 days of each fold, split by time (not random) so same-day topics don't leak.
+# Three consecutive windows, each with its own train/val/test split.
+# Vertical keeps whole days together. Horizontal shuffles posts within each local day.
 [split]
-output_dir = "data"                    # writes fold{i}/train.csv, val.csv, test.csv (test copied to each fold)
+output_dir = "data"
 timezone = "Asia/Ho_Chi_Minh"
 date_column = "posted_at"
-test = ["2026-12-09", "2026-12-13"]
-
-[[split.folds]]
-train = ["2026-10-26", "2026-11-04"]
-val = ["2026-11-05", "2026-11-06"]
-
-[[split.folds]]
-train = ["2026-11-18", "2026-11-27"]
-val = ["2026-11-28", "2026-11-29"]
-
-[[split.folds]]
-train = ["2026-11-30", "2026-12-06"]
-val = ["2026-12-07", "2026-12-08"]
+ratios = [0.70, 0.15, 0.15]            # train, validation, test
 
 [features]
 english_stopwords = true                    # add scikit-learn's English stopwords to stopwords_vi.txt
@@ -92,8 +79,9 @@ n_iter = 10
 [hyperparams.kmeans]
 n_clusters = [3, 50]                   # same range as GMM and Agglomerative
 init = ["k-means++"]
-n_init = 20
+n_init = [5, 10, 20, 30, 50]
 max_iter = 300
+tol = [1e-6, 1e-2]
 
 # Optuna search spaces (src/models/). Ranges are inclusive.
 [hyperparams.gmm]
@@ -121,6 +109,13 @@ max_features = 5000
 top_k_words = 10
 coherence_metric = "npmi"
 
+# Rerank c-TF-IDF candidates for figure legends only. S0–S5 use [topic_extraction].
+[visualization.topic_extraction]
+candidate_words = 30
+top_k_words = 5
+semantic_weight = 0.5
+mmr_lambda = 0.7
+
 [evaluation]
 silhouette_metric = "cosine"
 target_min_topic_diversity = 0.5
@@ -136,13 +131,14 @@ calinski_harabasz = 0.2
 topic_coherence_npmi = 0.2
 topic_diversity = 0.2
 
-# Objective S0, shared by every model (src/hyperparam_tuning/objective.py):
+# Objective S0, shared by every model (src/pipeline/hyperparam_tuning/objective.py):
 #   S1..S5 = Silhouette (cosine), Davies-Bouldin, Calinski-Harabasz, Topic Diversity, Topic Coherence (NPMI),
 #   each mapped to [0, 1]: (s+1)/2, 1/(1+DB), CH/(CH+ch_norm_const), TD, (NPMI+1)/2
-#   S0 = (S1+S2+S3)/3 x cluster_weight + (S4+S5)/2 x topic_weight
+#   C = (S1+S2+S3)/3, T = (S4+S5)/2. Equal weights give S0 = sqrt(C*T).
 # Shared by the whole team: change these only by team agreement, or S0 of different models stops being comparable.
 [objective]
 ch_norm_const = 5
+between_group_aggregation = "geometric"  # "arithmetic" reproduces the previous objective
 cluster_weight = 0.5
 topic_weight = 0.5
 

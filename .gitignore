@@ -1,10 +1,13 @@
-# Data, models and local docs (regenerate with script/pipeline.sh and script/train.sh)
+# Data, models and local docs (regenerate with script/pipeline.sh)
 /data/*
 !/data/combined.csv
 /saved_model
-/docs
+/docs/*
+!/docs/report.md
 *.tex
-
+/results/figures/*
+/tests
+/results/archive
 # Python
 .venv/
 __pycache__/

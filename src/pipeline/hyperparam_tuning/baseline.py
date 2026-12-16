@@ -6,7 +6,7 @@ import optuna
 from threadpoolctl import threadpool_limits
 
 from src.config import load_config, resolve_path
-from src.hyperparam_tuning.objective import score_split
+from src.pipeline.hyperparam_tuning.objective import score_split
 from src.models import fit_model, kmeans, save_frozen
 from src.pipeline.embeddings import tfidf_svd
 from src.pipeline.embeddings.common import (

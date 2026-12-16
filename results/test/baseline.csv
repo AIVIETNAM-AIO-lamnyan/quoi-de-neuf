@@ -1,0 +1,2 @@
+model_name,embed_name,s1_mean,s2_mean,s3_mean,s4_mean,s5_mean
+kmeans,tfidf_svd,0.55810000,0.35350000,0.53953333,0.81640000,0.40620000
