@@ -7,16 +7,16 @@ the other trials):
     S1 = (Sil + 1) / 2        S2 = 1 / (1 + DB)        S3 = CH / (CH + c)
     S4 = TD                   S5 = (NPMI + 1) / 2
 
-    S0 = (S1 + S2 + S3) / 3 x cluster_weight + (S4 + S5) / 2 x topic_weight
-    Để là cluster_weight và topic_weight nhưng trong file config đã set 2 tham số này là 0.5
+    C = (S1 + S2 + S3) / 3    T = (S4 + S5) / 2
+    S0 = C ** cluster_weight * T ** topic_weight (geometric, sqrt(C*T) at equal weights)
 
-c (ch_norm_const), cluster_weight and topic_weight come from [objective] in config/CONFIG.toml, which the
-whole team shares (team choice: c = 5, weights 0.5 / 0.5). There are no defaults in the code: a config
-without them fails loudly instead of silently scoring with other values.
+The [objective] section of CONFIG.toml controls both validation and test scoring.
+Older configs without between_group_aggregation use the original arithmetic mean.
 """
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import numpy as np
@@ -42,14 +42,24 @@ def normalize_scores(raw: dict[str, float], ch_norm_const: float) -> dict[str, f
     }
 
 
-def combine_scores(norm: dict[str, float], cluster_weight: float, topic_weight: float) -> dict[str, float]:
-    """S0 = (S1 + S2 + S3) / 3 x cluster_weight + (S4 + S5) / 2 x topic_weight"""
+def combine_scores(
+    norm: dict[str, float], cluster_weight: float, topic_weight: float, aggregation: str = "geometric"
+) -> dict[str, float]:
+    """Average within each group, then combine the two unrounded group scores."""
+    if min(cluster_weight, topic_weight) < 0 or not math.isclose(cluster_weight + topic_weight, 1.0):
+        raise ValueError("Objective weights must be nonnegative and sum to 1.")
     cluster_score = (norm["S1_sil"] + norm["S2_db"] + norm["S3_ch"]) / 3.0
     topic_score = (norm["S4_td"] + norm["S5_tc"]) / 2.0
+    if aggregation == "geometric":
+        s0 = cluster_score ** cluster_weight * topic_score ** topic_weight
+    elif aggregation == "arithmetic":
+        s0 = cluster_score * cluster_weight + topic_score * topic_weight
+    else:
+        raise ValueError(f"Unknown between_group_aggregation: {aggregation!r}")
     return {
         "cluster_score": cluster_score,
         "topic_score": topic_score,
-        "S0": cluster_score * cluster_weight + topic_score * topic_weight,
+        "S0": s0,
     }
 
 
@@ -115,6 +125,7 @@ def score_split(
         norm,
         cluster_weight=float(obj_cfg["cluster_weight"]),
         topic_weight=float(obj_cfg["topic_weight"]),
+        aggregation=obj_cfg.get("between_group_aggregation", "arithmetic"),
     )
     result.update({k: round(v, 4) for k, v in combined.items()})
     return result

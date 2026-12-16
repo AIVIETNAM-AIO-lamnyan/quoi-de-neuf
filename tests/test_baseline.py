@@ -32,6 +32,9 @@ class BaselineTest(unittest.TestCase):
             pipe = load_fitted(config, "fold1")
             self.assertNotIn("unseenword", pipe["tfidf"].vocabulary_)
             model, meta = load_frozen_dir(fold / "kmean")
+            for name in ("n_init", "tol"):
+                self.assertEqual(model.get_params()[name], study.best_params[name])
+                self.assertEqual(meta["params"][name], study.best_params[name])
             X = pipe.transform(val)
             scores = score_split(X, model.predict(X), val, segmented_stopwords(config)[0], config)
             self.assertEqual(scores, meta["val"])

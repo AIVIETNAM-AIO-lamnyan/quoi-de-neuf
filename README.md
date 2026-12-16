@@ -62,6 +62,10 @@ Các thuật toán nằm trong [src/models/](src/models/). **KMeans** gán bài 
 
 [other_tuning.py](src/pipeline/hyperparam_tuning/other_tuning.py) chạy một study Optuna cho mỗi tổ hợp thuật toán, nhánh embedding và fold. Mỗi trial học trên train rồi được chấm bằng [điểm tổng hợp S₀](src/pipeline/hyperparam_tuning/objective.py) trên validation. Pipeline giữ mô hình tốt nhất của **từng tổ hợp** để có thể so sánh cả ba cách biểu diễn cho cùng một thuật toán.
 
+Trên cả validation và test, mỗi fold có hai điểm trung bình cộng $C=(S_1+S_2+S_3)/3$ và $T=(S_4+S_5)/2$. Với trọng số bằng nhau, điểm tổng hợp là **trung bình nhân** $S_0=\sqrt{CT}$. Điểm S₀ của một tổ hợp là trung bình cộng của ba giá trị S₀ theo fold trong `results/test/by_fold.csv`.
+
+Để dùng lại trung bình cộng giữa hai nhóm, đặt `between_group_aggregation = "arithmetic"` trong phần `[objective]` của [CONFIG.toml](config/CONFIG.toml). Khi đổi cách tính, chạy lại từ bước 4 vì Optuna có thể chọn cấu hình và phép chiếu SVD khác.
+
 ### 4. Đánh giá trên tập test
 
 [run_test.py](src/pipeline/run_test.py) nạp mô hình đã lưu và dự đoán trên vector test của đúng nhánh và fold. Bước này không huấn luyện lại mô hình. [evaluation.py](src/evaluation.py) gom văn bản theo nhãn cụm, dùng c-TF-IDF để chọn từ khóa đặc trưng và tính hai nhóm điểm.

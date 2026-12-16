@@ -4,7 +4,7 @@
 /saved_model
 /docs
 *.tex
-
+/results/figures/*
 # Python
 .venv/
 __pycache__/
