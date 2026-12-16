@@ -2,7 +2,8 @@
 /data/*
 !/data/combined.csv
 /saved_model
-/docs
+/docs/*
+!/docs/report.md
 *.tex
 /results/figures/*
 /tests

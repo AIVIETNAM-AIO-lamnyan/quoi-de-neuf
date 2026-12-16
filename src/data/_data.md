@@ -33,6 +33,44 @@ Số liệu ngày 16/12/2026, tính từ [combined.csv](../../data/combined.csv)
 
 Ba fold giữ **99,64%** số bài sau tiền xử lý, chênh tối đa 5 ngày và 96 bài. Sáu bài ngoài khung gồm một bài vào mỗi ngày 26/05, 09/09, 18/09, 24/10 và hai bài ngày 26/10.
 
+## Nội dung bài viết có thay đổi giữa các fold không?
+
+**Có sự dịch chuyển phân bố nội dung (data drift), rõ nhất giữa fold 1 và fold 3.** Một số chủ đề thay đổi mạnh trong vài ngày, nhưng chưa đủ bằng chứng để kết luận nội dung thay đổi mạnh và đồng đều qua cả ba giai đoạn. Fold 2 và fold 3 khó phân biệt nhất theo cả từ vựng và ngữ nghĩa.
+
+Phân tích ngày 17/12/2026 gộp train, validation và test trong từng fold, đối chiếu URL, thời điểm đăng và nội dung gốc của cả 1.673 bài với [combined.csv](../../data/combined.csv). Vì hai cách chia giữ nguyên các bài trong mỗi khung, nhận xét này áp dụng cho cả cắt dọc và cắt ngang.
+
+### Những thay đổi thấy trong bài gốc
+
+| Từ hoặc cụm từ xuất hiện trong bài | Fold 1 · 525 bài | Fold 2 · 527 bài | Fold 3 · 621 bài |
+|---|---:|---:|---:|
+| đọc sách, tự học, luyện thi, ôn thi, IELTS | 29 (5,5%) | 4 (0,8%) | 1 (0,2%) |
+| Ngày Văn hóa | 0 | 17 (3,2%) | 0 |
+| quà | 1 (0,2%) | 8 (1,5%) | 34 (5,5%) |
+| Giáng sinh, Noel | 0 | 3 (0,6%) | 17 (2,7%) |
+| mụn, da dầu, da khô, dưỡng da, skincare, kem chống nắng | 3 (0,6%) | 1 (0,2%) | 27 (4,3%) |
+
+Mỗi dòng đếm bài có ít nhất một từ hoặc cụm từ trong nhóm, không phân biệt hoa thường và thống nhất “hoá” với “hóa”. Một bài có thể thuộc nhiều dòng. Các nhóm được chọn sau khi đọc mẫu bài và xem tần suất từ, nên tỷ lệ chỉ phản ánh lượt nhắc đến các từ này.
+
+- **Fold 1** có các bài rủ lập nhóm đọc sách, hỏi tài liệu tự học và chia sẻ kinh nghiệm ôn thi. Nhóm từ này xuất hiện ở 7 ngày khác nhau.
+- **Fold 2** có một đợt thảo luận ngắn về chương trình nghệ thuật và pháo hoa nhân Ngày Văn hóa. Trong 17 bài nhắc cụm từ này, 16 bài đăng từ 23 đến 25/11.
+- **Fold 3** có nhiều bài xin gợi ý quà tặng và hỏi cách chăm sóc da. Chỉ 10 trong 34 bài nhắc “quà” có nhắc thêm Giáng sinh hoặc Noel. Cả 27 bài có từ khóa về da đều tập trung từ 09 đến 13/12.
+
+### Mức độ khác biệt trên toàn bộ bài viết
+
+Nhóm dùng hồi quy logistic để kiểm tra xem chỉ dựa vào nội dung có thể phân biệt hai giai đoạn đăng bài hay không. Nhóm thử hai cách biểu diễn gồm TF-IDF trên từ đơn của văn bản gốc (bỏ URL, lượt nhắc tài khoản, số và chữ “Translate”) và Bi-encoder cố định trên văn bản đã tách từ.
+
+Với mỗi cặp fold, nhóm chia ngẫu nhiên các ngày có bài của từng fold thành 4 phần, lần lượt giữ lại một phần để kiểm tra và lặp 30 lần với seed 42. Mỗi lần, các bài cùng ngày nằm trọn trong tập học hoặc tập kiểm tra. AUC bằng 0,5 tương ứng với xếp hạng ngẫu nhiên, càng gần 1 thì hai giai đoạn càng dễ phân biệt.
+
+| Cặp fold | AUC trung bình với TF-IDF | AUC trung bình với Bi-encoder | Bi-encoder sau khi loại bài chứa từ khóa trong bảng |
+|---|---:|---:|---:|
+| 1 và 2 | 0,714 | 0,736 | 0,724 |
+| 1 và 3 | 0,756 | 0,772 | 0,756 |
+| 2 và 3 | 0,650 | 0,655 | 0,614 |
+
+Khi phân ngẫu nhiên nguyên ngày vào hai nhóm và giữ nguyên số ngày mỗi nhóm, AUC trung bình của Bi-encoder qua 200 lần chỉ từ 0,499 đến 0,503 tùy cặp. Với các khung thời gian thực, ngay cả sau khi loại 134 bài khớp ít nhất một nhóm từ khóa, fold 1 và fold 3 vẫn dễ phân biệt nhất. Khác biệt có thể đến từ cả chủ đề lẫn cách diễn đạt. Kết luận giới hạn trong 37 ngày có bài vì cách thu thập cũng có thể ảnh hưởng đến loại nội dung xuất hiện trong mẫu.
+
+**Hệ quả cho thí nghiệm.** Ngay trong fold 3, khi cắt dọc, tỷ lệ bài có từ khóa về da tăng từ 8/468 (1,7%) trên train lên 10/78 (12,8%) trên test. Khi cắt ngang với seed 42, hai tỷ lệ tương ứng là 14/435 (3,2%) và 6/93 (6,5%). Trong ví dụ này, cắt ngang thu hẹp chênh lệch giữa train và test nhưng vẫn giữ nguyên khác biệt giữa ba khung thời gian.
+
 ## Cắt dọc theo ngày đăng
 
 Mỗi fold có hai mốc cắt. Train đứng trước validation, validation đứng trước test. Hai mốc được chọn để tổng bình phương sai lệch của ba tỷ lệ bài so với 70% / 15% / 15% nhỏ nhất. Mỗi tập có ít nhất một bài. Khi hòa điểm, ưu tiên mốc sớm hơn.

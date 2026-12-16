@@ -1,7 +1,7 @@
 model,embedding,mean_val_S0
-agglomerative,bi_encoder,0.47523333333333334
-agglomerative,phow2v,0.5366666666666667
-agglomerative,tfidf_svd,0.5387666666666667
-gmm,bi_encoder,0.46986666666666665
-gmm,phow2v,0.5337666666666666
-gmm,tfidf_svd,0.5480333333333333
+agglomerative,bi_encoder,0.4776
+agglomerative,phow2v,0.5273
+agglomerative,tfidf_svd,0.5552333333333334
+gmm,bi_encoder,0.4747333333333333
+gmm,phow2v,0.5267333333333334
+gmm,tfidf_svd,0.5389666666666667
